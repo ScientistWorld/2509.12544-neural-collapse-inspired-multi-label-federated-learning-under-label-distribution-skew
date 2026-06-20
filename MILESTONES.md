@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -9,5 +9,11 @@
 - Implemented a scaled FedNCA-ML reproduction path for multi-label CIFAR-10 with ETF queries/classifier, LADM cross-attention, dual regularization losses, and FedAvg aggregation.
 - Added an independent evaluator that reads prediction artifacts and writes `scoring/scores.json`.
 - Prepared a GPU smoke job; milestone remains `none` until that job completes successfully.
+
+### [2026-06-20 08:02] - method_runs
+- GPU smoke job `7fc2f793-b06` completed with exit code 0.
+- FedAvg and FedNCA-ML both trained for 2 communication rounds on a scaled multi-label CIFAR-10 split and wrote prediction artifacts.
+- `scripts/evaluate.sh` wrote real metrics to `scoring/scores.json`; the run is too small for the core claim but verifies the paper method executes end-to-end.
+- Prepared a larger 16-round CIFAR job to test whether FedNCA-ML improves over FedAvg.
 
 ## Stop Justification

@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "GPU smoke test for the newly implemented FedNCA-ML and FedAvg pipelines on scaled multi-label CIFAR-10; expected to produce scoring/scores.json if execution succeeds."
+test: false
+milestone: method_runs
+notes: "Larger CIFAR-10 run: FedAvg and FedNCA-ML for 16 communication rounds with more composite samples, then evaluate and compare against reference."

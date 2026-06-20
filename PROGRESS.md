@@ -8,18 +8,21 @@
 
 ## Results
 
-- No reproduced scores yet. A GPU smoke job is prepared to run FedAvg and FedNCA-ML at a small scale and write `scoring/scores.json`.
+- GPU smoke job `7fc2f793-b06` ran successfully at very small scale.
+- Smoke FedAvg: macro-AUC 55.03, macro-F1 11.44, micro-AUC 51.73, micro-F1 23.34.
+- Smoke FedNCA-ML: macro-AUC 52.88, macro-F1 16.93, micro-AUC 50.81, micro-F1 25.78.
+- These scores establish execution but not the core claim; the next job scales to 16 communication rounds and a larger composite dataset.
 
 ## Remaining
 
-- Run the prepared smoke job and inspect whether the method executes end-to-end.
-- If the smoke job passes, run a larger CIFAR-10 job and compare FedNCA-ML against FedAvg for the core claim.
+- Run the prepared larger CIFAR-10 job and compare FedNCA-ML against FedAvg for the core claim.
 - Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
 
 - Inherited workspace had no real implementation or evaluator.
 - Local login environment does not have PyTorch installed; actual execution is deferred to the container setup and compute job as required by the protocol.
+- The 2-round smoke run was near-random in AUC, so it cannot support `core_claim`.
 
 ## Deviations from Paper
 
