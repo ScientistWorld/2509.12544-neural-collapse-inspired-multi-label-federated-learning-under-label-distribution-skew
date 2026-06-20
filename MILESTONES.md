@@ -46,4 +46,9 @@
 - FedNCA-ML dropped to macro-AUC 76.70 and macro-F1 42.36, so the normalized variant remains the better reproduction path.
 - Restored `LayerNorm` and fixed the CIFAR Dirichlet partitioner to use stable per-class client proportions before preparing a paired FedAvg/FedNCA-ML rerun.
 
+### [2026-06-20 09:54] - method_runs
+- GPU job `5e373929-35f` completed with exit code 0 on the corrected stable-Dirichlet split.
+- FedAvg reached macro-AUC 76.32 and macro-F1 24.29; FedNCA-ML reached macro-AUC 74.51 and macro-F1 40.55.
+- FedNCA-ML supports the F1 side of the claim on the corrected split but not the macro-AUC side, so `core_claim` is still not reached. Prepared a FedNCA-ML continuation from the best checkpoint.
+
 ## Stop Justification

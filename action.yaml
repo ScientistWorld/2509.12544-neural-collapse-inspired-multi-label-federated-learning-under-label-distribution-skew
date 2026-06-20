@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Rerun both FedAvg and FedNCA-ML on CIFAR-10 beta=0.1,gamma=0.5 for 32 FL rounds using the corrected stable per-class Dirichlet client partition, then evaluate the paired artifacts."
+notes: "Continue FedNCA-ML on the corrected CIFAR-10 beta=0.1,gamma=0.5 split for 48 more FL rounds from its best checkpoint, then evaluate against the corrected FedAvg artifact."

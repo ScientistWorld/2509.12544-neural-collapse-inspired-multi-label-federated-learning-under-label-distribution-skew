@@ -13,21 +13,7 @@ set -e
 
 cd /home/user
 
-mkdir -p outputs/fedavg outputs/fednca_ml
-
-python -m method.train \
-  --method fedavg \
-  --experiment cifar10_beta01_gamma05 \
-  --output-dir outputs/fedavg \
-  --beta 0.1 \
-  --gamma 0.5 \
-  --rounds 32 \
-  --pairs-per-combo 60 \
-  --singles-per-class 150 \
-  --test-pairs-per-combo 20 \
-  --batch-size 32 \
-  --embed-dim 64 \
-  --selection-metric macro_auc
+mkdir -p outputs/fednca_ml
 
 python -m method.train \
   --method fednca_ml \
@@ -35,13 +21,14 @@ python -m method.train \
   --output-dir outputs/fednca_ml \
   --beta 0.1 \
   --gamma 0.5 \
-  --rounds 32 \
+  --rounds 48 \
   --pairs-per-combo 60 \
   --singles-per-class 150 \
   --test-pairs-per-combo 20 \
   --batch-size 32 \
   --embed-dim 64 \
-  --selection-metric macro_auc
+  --selection-metric macro_auc \
+  --init-checkpoint outputs/fednca_ml/cifar10_beta01_gamma05__fednca_ml.pt
 bash scripts/evaluate.sh \
   outputs/fedavg/cifar10_beta05_gamma05__fedavg.npz \
   outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz \

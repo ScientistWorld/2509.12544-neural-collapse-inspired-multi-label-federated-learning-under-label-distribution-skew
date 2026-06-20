@@ -32,10 +32,14 @@
 - GPU job `c9c1e668-334` tested the no-post-LADM-normalization variant.
 - No-LayerNorm Beta=0.1 FedNCA-ML: macro-AUC 76.70, macro-F1 42.36, micro-AUC 77.44, micro-F1 40.84.
 - Removing `LayerNorm` worsened the result, so the implementation has been restored to the better normalized LADM variant.
+- GPU job `5e373929-35f` reran both FedAvg and FedNCA-ML on the corrected stable-Dirichlet split for 32 rounds.
+- Corrected-split Beta=0.1 FedAvg: macro-AUC 76.32, macro-F1 24.29, micro-AUC 76.93, micro-F1 27.37.
+- Corrected-split Beta=0.1 FedNCA-ML: macro-AUC 74.51, macro-F1 40.55, micro-AUC 74.65, micro-F1 40.21.
+- FedNCA-ML strongly beats FedAvg on F1 but still trails on macro-AUC; its validation AUC was still improving near the end of the run.
 
 ## Remaining
 
-- Rerun FedAvg and FedNCA-ML on the `beta=0.1` setting after fixing the Dirichlet partitioner to use stable per-class client proportions rather than redrawing a new Dirichlet vector for every sample.
+- Continue FedNCA-ML from the corrected-split best checkpoint to test whether longer training closes the macro-AUC gap while preserving the F1 advantage.
 - Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
