@@ -1,5 +1,23 @@
 {
   "experiments": {
+    "cifar10_beta01_gamma05": {
+      "results": {
+        "fedavg": {
+          "macro_auc": 77.61986531986531,
+          "macro_f1": 32.41702199727281,
+          "micro_auc": 78.58809764309764,
+          "micro_f1": 34.535901926444836,
+          "prediction_rate_std": 3.2268943618008668
+        },
+        "fednca_ml": {
+          "macro_auc": 75.84199134199135,
+          "macro_f1": 39.75445579796414,
+          "micro_auc": 76.56159932659932,
+          "micro_f1": 38.99968344412789,
+          "prediction_rate_std": 10.637920248912481
+        }
+      }
+    },
     "cifar10_beta05_gamma05": {
       "results": {
         "fedavg": {
