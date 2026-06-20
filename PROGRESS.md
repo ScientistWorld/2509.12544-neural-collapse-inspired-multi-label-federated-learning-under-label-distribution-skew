@@ -36,10 +36,13 @@
 - Corrected-split Beta=0.1 FedAvg: macro-AUC 76.32, macro-F1 24.29, micro-AUC 76.93, micro-F1 27.37.
 - Corrected-split Beta=0.1 FedNCA-ML: macro-AUC 74.51, macro-F1 40.55, micro-AUC 74.65, micro-F1 40.21.
 - FedNCA-ML strongly beats FedAvg on F1 but still trails on macro-AUC; its validation AUC was still improving near the end of the run.
+- GPU job `54d836c9-35e` continued FedNCA-ML from the corrected-split checkpoint.
+- Continued corrected-split Beta=0.1 FedNCA-ML: macro-AUC 75.73, macro-F1 45.67, micro-AUC 76.21, micro-F1 45.45.
+- Longer training preserved the F1 advantage and improved macro-AUC by 1.22 points, but still did not exceed the corrected FedAvg macro-AUC.
 
 ## Remaining
 
-- Continue FedNCA-ML from the corrected-split best checkpoint to test whether longer training closes the macro-AUC gap while preserving the F1 advantage.
+- Run FedNCA-ML with uniform client aggregation, matching Algorithm 1's `1/K` model aggregation, to test whether the weighted aggregation used so far was suppressing the macro-AUC gain.
 - Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
@@ -53,6 +56,7 @@
 - The original reproduction averaged the negative rejection term only over threshold-active negative pairs and the positive contrastive term over all positives globally. The paper normalizes these terms per sample over eligible classes. `method/model.py` now applies that per-sample normalization and the next job tests the corrected objective from scratch.
 - The original implementation inserted a `LayerNorm` between LADM and the ETF classifier/regularizers. A no-`LayerNorm` variant was tested because the paper equations compute logits directly from `h_ic`, but it was worse on the reproduced setting, so `LayerNorm` is restored as a stabilizing implementation detail.
 - The initial Dirichlet client split redrew proportions independently for every sample, which weakens persistent label skew. `data/multilabel_cifar.py` now draws fixed per-class client proportions and assigns samples from those stable distributions.
+- Earlier runs used sample-weighted server averaging for FedNCA-ML. The paper describes FedAvg as weighted in the background, but Algorithm 1 for FedNCA-ML explicitly aggregates with `1/K`; `method/train.py` now exposes `--aggregation` and `scripts/method.sh` defaults the proposed method to uniform aggregation.
 
 ## Deviations from Paper
 

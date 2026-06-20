@@ -12,10 +12,19 @@ cd /home/user
 
 mkdir -p outputs/fednca_ml
 
+experiment="cifar10_beta05_gamma05"
+args=("$@")
+for ((i = 0; i < ${#args[@]}; i++)); do
+  if [ "${args[$i]}" = "--experiment" ] && [ $((i + 1)) -lt ${#args[@]} ]; then
+    experiment="${args[$((i + 1))]}"
+  fi
+done
+
 python -m method.train \
   --method fednca_ml \
-  --experiment cifar10_beta05_gamma05 \
+  --experiment "$experiment" \
   --output-dir outputs/fednca_ml \
+  --aggregation uniform \
   "${@}"
 
-bash scripts/evaluate.sh outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz
+bash scripts/evaluate.sh "outputs/fednca_ml/${experiment}__fednca_ml.npz"

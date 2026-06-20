@@ -51,4 +51,9 @@
 - FedAvg reached macro-AUC 76.32 and macro-F1 24.29; FedNCA-ML reached macro-AUC 74.51 and macro-F1 40.55.
 - FedNCA-ML supports the F1 side of the claim on the corrected split but not the macro-AUC side, so `core_claim` is still not reached. Prepared a FedNCA-ML continuation from the best checkpoint.
 
+### [2026-06-20 10:05] - method_runs
+- GPU job `54d836c9-35e` completed with exit code 0 after continuing FedNCA-ML on the corrected split.
+- FedNCA-ML improved to macro-AUC 75.73 and macro-F1 45.67, but still trailed the corrected FedAvg macro-AUC of 76.32.
+- Added an explicit aggregation switch after checking Algorithm 1, which uses uniform `1/K` aggregation for FedNCA-ML. Prepared a fresh uniform-aggregation run rather than continuing a weighted checkpoint.
+
 ## Stop Justification

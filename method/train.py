@@ -38,6 +38,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lambda-neg", type=float, default=1.0)
     parser.add_argument("--lambda-pos", type=float, default=1.0)
     parser.add_argument(
+        "--aggregation",
+        choices=["weighted", "uniform"],
+        default="weighted",
+        help="Server aggregation rule. FedAvg baselines use sample-weighted averaging; Algorithm 1 for FedNCA-ML uses uniform client averaging.",
+    )
+    parser.add_argument(
         "--selection-metric",
         choices=["macro_auc", "macro_f1", "micro_auc", "label_accuracy"],
         default="macro_auc",
@@ -60,16 +66,24 @@ def build_model(name: str, embed_dim: int) -> torch.nn.Module:
     return FedNCAML(embed_dim=embed_dim)
 
 
-def average_states(states: list[dict[str, torch.Tensor]], weights: list[int]) -> dict[str, torch.Tensor]:
-    total = float(sum(weights))
+def average_states(
+    states: list[dict[str, torch.Tensor]],
+    weights: list[int],
+    aggregation: str,
+) -> dict[str, torch.Tensor]:
+    if aggregation == "uniform":
+        coeffs = [1.0 / len(states)] * len(states)
+    else:
+        total = float(sum(weights))
+        coeffs = [weight / total for weight in weights]
     averaged = {}
     for key in states[0]:
         if not torch.is_floating_point(states[0][key]):
             averaged[key] = states[0][key].clone()
             continue
-        value = states[0][key].detach().float() * (weights[0] / total)
-        for state, weight in zip(states[1:], weights[1:]):
-            value = value + state[key].detach().float() * (weight / total)
+        value = states[0][key].detach().float() * coeffs[0]
+        for state, coeff in zip(states[1:], coeffs[1:]):
+            value = value + state[key].detach().float() * coeff
         averaged[key] = value
     return averaged
 
@@ -189,7 +203,7 @@ def main() -> None:
             states.append(state)
             weights.append(len(indices))
             losses.append(loss)
-        model.load_state_dict(average_states(states, weights))
+        model.load_state_dict(average_states(states, weights, args.aggregation))
         val_probs, val_labels = predict(model, val_dataset, device, args.batch_size)
         metrics = validation_metrics(val_probs, val_labels)
         val_score = metrics[args.selection_metric]

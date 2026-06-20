@@ -22,10 +22,19 @@ shift || true
 
 mkdir -p "outputs/${name}"
 
+experiment="cifar10_beta05_gamma05"
+args=("$@")
+for ((i = 0; i < ${#args[@]}; i++)); do
+  if [ "${args[$i]}" = "--experiment" ] && [ $((i + 1)) -lt ${#args[@]} ]; then
+    experiment="${args[$((i + 1))]}"
+  fi
+done
+
 python -m method.train \
   --method "$name" \
-  --experiment cifar10_beta05_gamma05 \
+  --experiment "$experiment" \
   --output-dir "outputs/${name}" \
+  --aggregation weighted \
   "$@"
 
-bash scripts/evaluate.sh "outputs/${name}/cifar10_beta05_gamma05__${name}.npz"
+bash scripts/evaluate.sh "outputs/${name}/${experiment}__${name}.npz"

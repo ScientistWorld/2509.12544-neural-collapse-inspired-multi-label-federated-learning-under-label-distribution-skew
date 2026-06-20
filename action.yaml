@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Continue FedNCA-ML on the corrected CIFAR-10 beta=0.1,gamma=0.5 split for 48 more FL rounds from its best checkpoint, then evaluate against the corrected FedAvg artifact."
+notes: "Run FedNCA-ML from scratch for 80 rounds on the corrected CIFAR-10 beta=0.1,gamma=0.5 split using Algorithm 1 uniform client aggregation, then evaluate against the corrected FedAvg artifact."
