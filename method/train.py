@@ -21,6 +21,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--experiment", default="cifar10_beta05_gamma05")
     parser.add_argument("--cifar-root", default="data/downloads/cifar-10")
     parser.add_argument("--output-dir", default="outputs/fednca_ml")
+    parser.add_argument("--init-checkpoint", default=None, help="Optional model state_dict checkpoint to resume global FL training from.")
     parser.add_argument("--rounds", type=int, default=8)
     parser.add_argument("--local-epochs", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -162,6 +163,24 @@ def main() -> None:
     history = []
     best_val = -1.0
     best_state = copy.deepcopy(model.state_dict())
+    if args.init_checkpoint:
+        checkpoint = torch.load(args.init_checkpoint, map_location="cpu")
+        model.load_state_dict(checkpoint)
+        val_probs, val_labels = predict(model, val_dataset, device, args.batch_size)
+        metrics = validation_metrics(val_probs, val_labels)
+        best_val = metrics[args.selection_metric]
+        best_state = copy.deepcopy(model.state_dict())
+        history.append(
+            {
+                "round": 0,
+                "train_loss": None,
+                "selection_metric": args.selection_metric,
+                "selection_score": best_val,
+                "init_checkpoint": args.init_checkpoint,
+                **{f"val_{key}": value for key, value in metrics.items()},
+            }
+        )
+        print(json.dumps(history[-1]), flush=True)
 
     for round_id in range(args.rounds):
         states, weights, losses = [], [], []

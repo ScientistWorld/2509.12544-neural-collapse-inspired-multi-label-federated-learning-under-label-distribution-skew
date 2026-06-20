@@ -26,4 +26,9 @@
 - FedNCA-ML improved over the previous AUC result (74.93 macro-AUC vs. 69.33) and continued to beat FedAvg on F1, but FedAvg remained higher on macro-AUC (77.79), so `core_claim` is still not reached.
 - Added the paper-reported `cifar10_beta01_gamma05` experiment to target the stronger skew setting from Table 1 and prepared a 32-round run.
 
+### [2026-06-20 08:49] - method_runs
+- GPU job `a58224c4-513` completed with exit code 0 on the stronger `beta=0.1, gamma=0.5` CIFAR-10 setting.
+- FedNCA-ML beat FedAvg on macro-F1 (39.75 vs. 32.42) and micro-F1 (39.00 vs. 34.54), but not macro-AUC (75.84 vs. 77.62), so `core_claim` is still not reached.
+- Added checkpoint resume support and prepared a continuation run from the saved FedNCA-ML global checkpoint.
+
 ## Stop Justification
