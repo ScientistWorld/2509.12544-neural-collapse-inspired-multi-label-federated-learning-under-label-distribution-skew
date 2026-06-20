@@ -41,4 +41,9 @@
 - FedNCA-ML reached macro-F1 45.55 and micro-F1 44.38, both above FedAvg, but macro-AUC remained below FedAvg (76.93 vs. 77.62).
 - Removed the extra post-LADM `LayerNorm` so logits and regularizers are computed directly from the class-specific features as described in the paper.
 
+### [2026-06-20 09:43] - method_runs
+- GPU job `c9c1e668-334` completed with exit code 0 after testing the no-`LayerNorm` LADM variant.
+- FedNCA-ML dropped to macro-AUC 76.70 and macro-F1 42.36, so the normalized variant remains the better reproduction path.
+- Restored `LayerNorm` and fixed the CIFAR Dirichlet partitioner to use stable per-class client proportions before preparing a paired FedAvg/FedNCA-ML rerun.
+
 ## Stop Justification

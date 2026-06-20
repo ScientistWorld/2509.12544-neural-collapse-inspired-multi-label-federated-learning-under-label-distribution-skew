@@ -198,15 +198,31 @@ def partition_label_skew(
         merged = list(dict.fromkeys(base + extra))[:classes_per_client]
         class_sets.append(set(merged))
 
+    class_probs = np.zeros((num_classes, num_clients), dtype=np.float64)
+    for class_id in range(num_classes):
+        eligible = [client_id for client_id, cls in enumerate(class_sets) if class_id in cls]
+        if not eligible:
+            eligible = list(range(num_clients))
+        class_probs[class_id, eligible] = rng.dirichlet(np.full(len(eligible), beta))
+
     buckets: list[list[int]] = [[] for _ in range(num_clients)]
     for idx, row in enumerate(labels):
         present = set(np.flatnonzero(row > 0.5).tolist())
-        eligible = [i for i, cls in enumerate(class_sets) if present.issubset(cls)]
+        eligible = [client_id for client_id, cls in enumerate(class_sets) if present.issubset(cls)]
         if not eligible:
-            eligible = [i for i, cls in enumerate(class_sets) if present & cls]
+            eligible = [client_id for client_id, cls in enumerate(class_sets) if present & cls]
         if not eligible:
             eligible = list(range(num_clients))
-        probs = rng.dirichlet(np.full(len(eligible), beta))
+        if present:
+            scores = np.asarray(
+                [np.mean([class_probs[class_id, client_id] for class_id in present]) for client_id in eligible],
+                dtype=np.float64,
+            )
+        else:
+            scores = np.ones(len(eligible), dtype=np.float64)
+        if scores.sum() <= 0:
+            scores = np.ones(len(eligible), dtype=np.float64)
+        probs = scores / scores.sum()
         buckets[int(rng.choice(eligible, p=probs))].append(idx)
 
     all_indices = np.arange(len(labels))

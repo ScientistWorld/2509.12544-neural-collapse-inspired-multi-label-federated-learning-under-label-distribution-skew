@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Rerun FedNCA-ML on CIFAR-10 beta=0.1,gamma=0.5 for 56 FL rounds after removing the extra post-LADM LayerNorm, then evaluate against saved FedAvg/FedNCA artifacts."
+notes: "Rerun both FedAvg and FedNCA-ML on CIFAR-10 beta=0.1,gamma=0.5 for 32 FL rounds using the corrected stable per-class Dirichlet client partition, then evaluate the paired artifacts."

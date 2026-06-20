@@ -29,10 +29,13 @@
 - GPU job `3dc1496b-194` reran FedNCA-ML from scratch with corrected per-sample regularizer normalization.
 - Corrected-loss Beta=0.1 FedNCA-ML: macro-AUC 76.93, macro-F1 45.55, micro-AUC 77.60, micro-F1 44.38.
 - The corrected loss improves F1 further but still does not clear FedAvg on macro-AUC, so `core_claim` is not reached.
+- GPU job `c9c1e668-334` tested the no-post-LADM-normalization variant.
+- No-LayerNorm Beta=0.1 FedNCA-ML: macro-AUC 76.70, macro-F1 42.36, micro-AUC 77.44, micro-F1 40.84.
+- Removing `LayerNorm` worsened the result, so the implementation has been restored to the better normalized LADM variant.
 
 ## Remaining
 
-- Rerun FedNCA-ML on the `beta=0.1` setting after removing the extra post-LADM `LayerNorm` that is not present in the paper equations.
+- Rerun FedAvg and FedNCA-ML on the `beta=0.1` setting after fixing the Dirichlet partitioner to use stable per-class client proportions rather than redrawing a new Dirichlet vector for every sample.
 - Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
@@ -44,7 +47,8 @@
 - The 24-round trajectory suggests the proposed method is still improving, but the current one-hour job cap makes a full 100-round CIFAR run impractical in one submission. The next job tests the stronger skew condition reported in the paper.
 - `method/train.py` now supports `--init-checkpoint` so completed global checkpoints can be continued without changing the FL procedure.
 - The original reproduction averaged the negative rejection term only over threshold-active negative pairs and the positive contrastive term over all positives globally. The paper normalizes these terms per sample over eligible classes. `method/model.py` now applies that per-sample normalization and the next job tests the corrected objective from scratch.
-- The original implementation inserted a `LayerNorm` between LADM and the ETF classifier/regularizers. The paper computes logits and regularizer similarities directly from the LADM feature `h_ic`, so the next job removes this normalization.
+- The original implementation inserted a `LayerNorm` between LADM and the ETF classifier/regularizers. A no-`LayerNorm` variant was tested because the paper equations compute logits directly from `h_ic`, but it was worse on the reproduced setting, so `LayerNorm` is restored as a stabilizing implementation detail.
+- The initial Dirichlet client split redrew proportions independently for every sample, which weakens persistent label skew. `data/multilabel_cifar.py` now draws fixed per-class client proportions and assigns samples from those stable distributions.
 
 ## Deviations from Paper
 
