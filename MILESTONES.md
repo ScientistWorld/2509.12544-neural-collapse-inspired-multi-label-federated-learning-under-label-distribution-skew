@@ -16,4 +16,9 @@
 - `scripts/evaluate.sh` wrote real metrics to `scoring/scores.json`; the run is too small for the core claim but verifies the paper method executes end-to-end.
 - Prepared a larger 16-round CIFAR job to test whether FedNCA-ML improves over FedAvg.
 
+### [2026-06-20 08:25] - method_runs
+- GPU job `98f3b1b1-857` completed with exit code 0 on the 16-round CIFAR-10 setting.
+- FedNCA-ML improved macro-F1 over FedAvg (38.33 vs. 29.01) but underperformed on macro-AUC (69.33 vs. 77.80), so `core_claim` is not reached.
+- Identified a checkpoint-selection issue: the trainer selected by raw label accuracy instead of the paper-aligned multi-label metrics. Updated training to select by validation macro-AUC for the next run.
+
 ## Stop Justification

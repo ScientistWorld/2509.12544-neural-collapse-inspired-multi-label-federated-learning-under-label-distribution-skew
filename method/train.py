@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from sklearn.metrics import f1_score, roc_auc_score
 from torch.utils.data import DataLoader, Subset
 
 from data.multilabel_cifar import ArrayDataset, make_multilabel_split
@@ -35,6 +36,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--val-fraction", type=float, default=0.15)
     parser.add_argument("--lambda-neg", type=float, default=1.0)
     parser.add_argument("--lambda-pos", type=float, default=1.0)
+    parser.add_argument(
+        "--selection-metric",
+        choices=["macro_auc", "macro_f1", "micro_auc", "label_accuracy"],
+        default="macro_auc",
+        help="Validation metric used to choose the saved checkpoint.",
+    )
     parser.add_argument("--seed", type=int, default=0)
     return parser.parse_args()
 
@@ -115,6 +122,22 @@ def predict(model: torch.nn.Module, dataset: ArrayDataset, device: torch.device,
     return np.concatenate(probs, axis=0), np.concatenate(labels, axis=0)
 
 
+def validation_metrics(y_score: np.ndarray, y_true: np.ndarray) -> dict[str, float]:
+    y_pred = (y_score >= 0.5).astype(np.float32)
+    out = {
+        "label_accuracy": float((y_pred == y_true).mean()),
+        "macro_f1": float(f1_score(y_true, y_pred, average="macro", zero_division=0) * 100.0),
+        "micro_f1": float(f1_score(y_true, y_pred, average="micro", zero_division=0) * 100.0),
+    }
+    try:
+        out["macro_auc"] = float(roc_auc_score(y_true, y_score, average="macro") * 100.0)
+        out["micro_auc"] = float(roc_auc_score(y_true, y_score, average="micro") * 100.0)
+    except ValueError:
+        out["macro_auc"] = 0.0
+        out["micro_auc"] = 0.0
+    return out
+
+
 def main() -> None:
     args = parse_args()
     set_seed(args.seed)
@@ -149,12 +172,20 @@ def main() -> None:
             losses.append(loss)
         model.load_state_dict(average_states(states, weights))
         val_probs, val_labels = predict(model, val_dataset, device, args.batch_size)
-        # Lightweight selection proxy; final metrics are computed by eval/.
-        val_score = float(((val_probs >= 0.5) == val_labels).mean())
+        metrics = validation_metrics(val_probs, val_labels)
+        val_score = metrics[args.selection_metric]
         if val_score > best_val:
             best_val = val_score
             best_state = copy.deepcopy(model.state_dict())
-        history.append({"round": round_id + 1, "train_loss": float(np.mean(losses)), "val_label_accuracy": val_score})
+        history.append(
+            {
+                "round": round_id + 1,
+                "train_loss": float(np.mean(losses)),
+                "selection_metric": args.selection_metric,
+                "selection_score": val_score,
+                **{f"val_{key}": value for key, value in metrics.items()},
+            }
+        )
         print(json.dumps(history[-1]), flush=True)
 
     model.load_state_dict(best_state)

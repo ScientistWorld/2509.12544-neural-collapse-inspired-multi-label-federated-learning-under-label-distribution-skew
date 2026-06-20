@@ -11,11 +11,14 @@
 - GPU smoke job `7fc2f793-b06` ran successfully at very small scale.
 - Smoke FedAvg: macro-AUC 55.03, macro-F1 11.44, micro-AUC 51.73, micro-F1 23.34.
 - Smoke FedNCA-ML: macro-AUC 52.88, macro-F1 16.93, micro-AUC 50.81, micro-F1 25.78.
-- These scores establish execution but not the core claim; the next job scales to 16 communication rounds and a larger composite dataset.
+- GPU job `98f3b1b1-857` ran the larger 16-round CIFAR-10 setting successfully.
+- 16-round FedAvg: macro-AUC 77.80, macro-F1 29.01, micro-AUC 78.37, micro-F1 30.92.
+- 16-round FedNCA-ML: macro-AUC 69.33, macro-F1 38.33, micro-AUC 68.55, micro-F1 36.94.
+- The 16-round run establishes that the method trains and improves F1, but it does not yet support the paper's core claim because the proposed method is below FedAvg on the primary AUC metrics.
 
 ## Remaining
 
-- Run the prepared larger CIFAR-10 job and compare FedNCA-ML against FedAvg for the core claim.
+- Rerun the CIFAR-10 setting with checkpoint selection based on validation macro-AUC instead of raw label accuracy. The previous selection proxy favored low-positive predictions and did not match the paper's reported metrics.
 - Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
@@ -23,8 +26,10 @@
 - Inherited workspace had no real implementation or evaluator.
 - Local login environment does not have PyTorch installed; actual execution is deferred to the container setup and compute job as required by the protocol.
 - The 2-round smoke run was near-random in AUC, so it cannot support `core_claim`.
+- The 16-round run selected checkpoints using per-label accuracy, a poor multi-label proxy under class imbalance. `method/train.py` now records validation macro/micro AUC and F1 and selects by macro-AUC by default.
 
 ## Deviations from Paper
 
 - The prepared smoke job scales CIFAR-10 training down to 2 communication rounds and a reduced composite sample count to verify the pipeline within the test budget. The algorithmic procedure is unchanged.
 - The paper uses 100 rounds and reports three seeds. Larger runs should increase `--rounds`, `--pairs-per-combo`, and `--singles-per-class`.
+- The active reproduction still uses a scaled sample count and fewer rounds than the paper to fit the available job budget; the model, losses, client partitioning, and evaluation metrics preserve the paper's procedure.
