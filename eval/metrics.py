@@ -15,8 +15,6 @@ def compute_metrics(y_true: np.ndarray, y_score: np.ndarray) -> dict[str, float]
     metrics["micro_auc"] = float(100.0 * roc_auc_score(y_true, y_score, average="micro"))
     metrics["macro_f1"] = float(100.0 * f1_score(y_true, y_pred, average="macro", zero_division=0))
     metrics["micro_f1"] = float(100.0 * f1_score(y_true, y_pred, average="micro", zero_division=0))
-    positive_rates = y_pred.mean(axis=0)
-    metrics["prediction_rate_std"] = float(100.0 * np.std(positive_rates))
     return metrics
 
 

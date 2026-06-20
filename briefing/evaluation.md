@@ -2,7 +2,7 @@
 
 ## Metrics
 
-The benchmark reports macro AUC, macro F1, micro AUC, and micro F1 in percent. Macro metrics average per-class performance and are the primary target because the task is label-skewed. Micro metrics measure aggregate instance-level behavior. `prediction_rate_std` is a constraint metric: lower values indicate less uneven positive prediction frequency across classes.
+The benchmark reports macro AUC, macro F1, micro AUC, and micro F1 in percent. Macro metrics average per-class performance and are the primary target because the task is label-skewed. Micro metrics measure aggregate instance-level behavior and are reported alongside macro metrics, matching the paper's tables.
 
 ## Baselines and Targets
 

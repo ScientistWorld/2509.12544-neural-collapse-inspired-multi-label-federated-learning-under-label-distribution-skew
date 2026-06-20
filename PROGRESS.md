@@ -61,7 +61,8 @@
 
 ## Remaining
 
-- Higher milestones would require diagnosing why the final method underperforms FedAvg at beta=0.5, especially the high prediction-rate imbalance and lower micro-F1.
+- Audit follow-up job pending: rerun the `beta=0.1, gamma=0.5` FedAvg baseline for 100 rounds so it exactly matches the final FedNCA-ML round count. The previous artifact used 80 rounds.
+- Higher milestones would require diagnosing why the final method underperforms FedAvg at beta=0.5, especially the lower micro-F1.
 - A likely next direction is tuning the loss weights or decision thresholds while keeping the ETF/LADM/FedNCA computation unchanged.
 
 ## Issues
@@ -78,9 +79,10 @@
 - Earlier runs used sample-weighted server averaging for FedNCA-ML. The paper describes FedAvg as weighted in the background, but Algorithm 1 for FedNCA-ML explicitly aggregates with `1/K`; `method/train.py` now exposes `--aggregation` and `scripts/method.sh` defaults the proposed method to uniform aggregation.
 - The initial ResNet-18 encoder used the ImageNet stem, leaving too few final spatial tokens on CIFAR-10 for label-aware attention to meaningfully disentangle class-specific features. The encoder now uses a common CIFAR ResNet-18 stem while preserving the paper's backbone family and downstream LADM/ETF computations.
 - Removing the extra post-LADM `LayerNorm` after the CIFAR stem correction was necessary to reproduce the class-wise gains; it matches the paper's Eq. 9 direct dot-product classifier.
+- Continuing audit found two packaging/scoring issues to fix before restoring `core_claim`: the beta=0.1 FedAvg artifact used 80 rounds while the FedNCA-ML artifact used 100, and `prediction_rate_std` had been added as an invented constraint metric with placeholder paper values. `scripts/run.sh` now reruns the 100-round FedAvg baseline, and the unsupported placeholder metric has been removed from `reference.json`, `scores.json`, `eval/metrics.py`, and target documentation.
 
 ## Deviations from Paper
 
-- The prepared smoke job scales CIFAR-10 training down to 2 communication rounds and a reduced composite sample count to verify the pipeline within the test budget. The algorithmic procedure is unchanged.
-- The paper uses 100 rounds and reports three seeds. Larger runs should increase `--rounds`, `--pairs-per-combo`, and `--singles-per-class`.
-- The active reproduction still uses a scaled sample count and fewer rounds than the paper to fit the available job budget; the model, losses, client partitioning, and evaluation metrics preserve the paper's procedure.
+- The prepared smoke job scales CIFAR-10 training down to 2 communication rounds and a reduced composite sample count to verify the pipeline within the test budget. Earlier exploratory jobs also used 16, 24, 32, or 80 rounds while debugging fidelity issues. The algorithmic procedure was unchanged in those scaled runs.
+- The final saved core-claim FedNCA-ML artifacts use the paper's 100 communication rounds. They still use a scaled composite sample count and a single seed rather than the paper's full data scale and three-seed reporting.
+- Larger follow-up runs should increase `--pairs-per-combo`, `--singles-per-class`, and the number of seeds while preserving the model, losses, client partitioning, and evaluation metrics.

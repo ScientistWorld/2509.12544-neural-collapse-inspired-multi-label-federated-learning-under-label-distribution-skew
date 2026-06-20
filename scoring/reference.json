@@ -5,11 +5,22 @@
       "weight": 0.45,
       "primary_metric": "macro_auc",
       "metrics": {
-        "macro_auc": {"higher_is_better": true, "coefficient": 1.0},
-        "macro_f1": {"higher_is_better": true, "coefficient": 0.8},
-        "micro_auc": {"higher_is_better": true, "coefficient": 0.3},
-        "micro_f1": {"higher_is_better": true, "coefficient": 0.3},
-        "prediction_rate_std": {"higher_is_better": false, "coefficient": -0.2}
+        "macro_auc": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "macro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.8
+        },
+        "micro_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "micro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        }
       },
       "results": {
         "fedavg": {
@@ -17,16 +28,14 @@
           "macro_auc": 82.29,
           "macro_f1": 39.47,
           "micro_auc": 81.48,
-          "micro_f1": 40.26,
-          "prediction_rate_std": 0.0
+          "micro_f1": 40.26
         },
         "fednca_ml": {
           "type": "proposed",
           "macro_auc": 87.55,
           "macro_f1": 48.17,
           "micro_auc": 87.0,
-          "micro_f1": 48.61,
-          "prediction_rate_std": 0.0
+          "micro_f1": 48.61
         }
       }
     },
@@ -35,11 +44,22 @@
       "weight": 0.35,
       "primary_metric": "macro_auc",
       "metrics": {
-        "macro_auc": {"higher_is_better": true, "coefficient": 1.0},
-        "macro_f1": {"higher_is_better": true, "coefficient": 0.8},
-        "micro_auc": {"higher_is_better": true, "coefficient": 0.3},
-        "micro_f1": {"higher_is_better": true, "coefficient": 0.3},
-        "prediction_rate_std": {"higher_is_better": false, "coefficient": -0.2}
+        "macro_auc": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "macro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.8
+        },
+        "micro_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "micro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        }
       },
       "results": {
         "fedavg": {
@@ -47,16 +67,14 @@
           "macro_auc": 78.92,
           "macro_f1": 31.17,
           "micro_auc": 77.62,
-          "micro_f1": 35.07,
-          "prediction_rate_std": 0.0
+          "micro_f1": 35.07
         },
         "fednca_ml": {
           "type": "proposed",
           "macro_auc": 83.8,
           "macro_f1": 38.09,
           "micro_auc": 78.9,
-          "micro_f1": 41.6,
-          "prediction_rate_std": 0.0
+          "micro_f1": 41.6
         }
       }
     },
@@ -65,11 +83,22 @@
       "weight": 0.2,
       "primary_metric": "macro_auc",
       "metrics": {
-        "macro_auc": {"higher_is_better": true, "coefficient": 1.0},
-        "macro_f1": {"higher_is_better": true, "coefficient": 0.8},
-        "micro_auc": {"higher_is_better": true, "coefficient": 0.2},
-        "micro_f1": {"higher_is_better": true, "coefficient": 0.2},
-        "prediction_rate_std": {"higher_is_better": false, "coefficient": -0.2}
+        "macro_auc": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "macro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.8
+        },
+        "micro_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "micro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        }
       },
       "results": {
         "fedavg": {
@@ -77,24 +106,21 @@
           "macro_auc": 82.46,
           "macro_f1": 40.65,
           "micro_auc": 81.83,
-          "micro_f1": 41.24,
-          "prediction_rate_std": 0.0
+          "micro_f1": 41.24
         },
         "fednca_no_reg": {
           "type": "proposed",
           "macro_auc": 85.84,
           "macro_f1": 44.64,
           "micro_auc": 85.1,
-          "micro_f1": 45.45,
-          "prediction_rate_std": 0.0
+          "micro_f1": 45.45
         },
         "fednca_ml": {
           "type": "proposed",
           "macro_auc": 87.72,
           "macro_f1": 49.22,
           "micro_auc": 87.13,
-          "micro_f1": 49.6,
-          "prediction_rate_std": 0.0
+          "micro_f1": 49.6
         }
       }
     }

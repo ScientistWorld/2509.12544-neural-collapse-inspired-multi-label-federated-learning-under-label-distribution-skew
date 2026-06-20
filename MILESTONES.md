@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -12,3 +12,7 @@
 - Reproduced the core claim on the stronger-skew multi-label CIFAR-10 setting (`beta=0.1`, `gamma=0.5`).
 - FedNCA-ML exceeded the FedAvg baseline on class-wise macro-AUC and macro-F1: 81.86/42.62 vs. 79.87/38.67.
 - Additional beta=0.5 and ablation targets were run, but they did not justify a milestone above `core_claim`.
+
+### [2026-06-20 13:05] - method_runs
+- Continuing audit found the beta=0.1 FedAvg comparison artifact used 80 rounds while the FedNCA-ML artifact used 100 rounds.
+- Temporarily reset current milestone to `method_runs` and submitted a focused 100-round FedAvg rerun to verify whether `core_claim` still holds under matched training rounds.
