@@ -36,4 +36,9 @@
 - FedNCA-ML improved to macro-F1 45.05 and micro-F1 43.84, above FedAvg, but macro-AUC remained below FedAvg (76.90 vs. 77.62), so `core_claim` is still not reached.
 - Corrected the FedNCA-ML positive and negative regularizer normalization to match the paper's per-sample objective and prepared a fresh rerun of the skewed setting.
 
+### [2026-06-20 09:34] - method_runs
+- GPU job `3dc1496b-194` completed with exit code 0 using the corrected FedNCA regularizer normalization from scratch.
+- FedNCA-ML reached macro-F1 45.55 and micro-F1 44.38, both above FedAvg, but macro-AUC remained below FedAvg (76.93 vs. 77.62).
+- Removed the extra post-LADM `LayerNorm` so logits and regularizers are computed directly from the class-specific features as described in the paper.
+
 ## Stop Justification

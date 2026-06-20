@@ -26,10 +26,13 @@
 - GPU job `5d6971d6-a43` continued FedNCA-ML on `beta=0.1, gamma=0.5` from the saved checkpoint.
 - Continued Beta=0.1 FedNCA-ML: macro-AUC 76.90, macro-F1 45.05, micro-AUC 77.95, micro-F1 43.84.
 - The continuation greatly improved F1 and nearly matched FedAvg on micro-AUC, but macro-AUC remained below the FedAvg baseline (76.90 vs. 77.62).
+- GPU job `3dc1496b-194` reran FedNCA-ML from scratch with corrected per-sample regularizer normalization.
+- Corrected-loss Beta=0.1 FedNCA-ML: macro-AUC 76.93, macro-F1 45.55, micro-AUC 77.60, micro-F1 44.38.
+- The corrected loss improves F1 further but still does not clear FedAvg on macro-AUC, so `core_claim` is not reached.
 
 ## Remaining
 
-- Rerun FedNCA-ML on the `beta=0.1` setting with the corrected per-sample positive and negative regularizer normalization.
+- Rerun FedNCA-ML on the `beta=0.1` setting after removing the extra post-LADM `LayerNorm` that is not present in the paper equations.
 - Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
@@ -41,6 +44,7 @@
 - The 24-round trajectory suggests the proposed method is still improving, but the current one-hour job cap makes a full 100-round CIFAR run impractical in one submission. The next job tests the stronger skew condition reported in the paper.
 - `method/train.py` now supports `--init-checkpoint` so completed global checkpoints can be continued without changing the FL procedure.
 - The original reproduction averaged the negative rejection term only over threshold-active negative pairs and the positive contrastive term over all positives globally. The paper normalizes these terms per sample over eligible classes. `method/model.py` now applies that per-sample normalization and the next job tests the corrected objective from scratch.
+- The original implementation inserted a `LayerNorm` between LADM and the ETF classifier/regularizers. The paper computes logits and regularizer similarities directly from the LADM feature `h_ic`, so the next job removes this normalization.
 
 ## Deviations from Paper
 
