@@ -62,7 +62,6 @@ class FedNCAML(nn.Module):
         super().__init__()
         self.encoder = ResNetSpatialEncoder(embed_dim)
         self.attn = nn.MultiheadAttention(embed_dim, heads, batch_first=True)
-        self.norm = nn.LayerNorm(embed_dim)
         self.register_buffer("etf", simplex_etf(num_classes, embed_dim))
 
     def forward(self, x: torch.Tensor, return_features: bool = False):
@@ -73,7 +72,6 @@ class FedNCAML(nn.Module):
         tokens = tokens + pos
         queries = self.etf.unsqueeze(0).expand(batch, -1, -1)
         features, attn_weights = self.attn(queries, tokens, tokens, need_weights=return_features)
-        features = self.norm(features)
         logits = (features * self.etf.unsqueeze(0)).sum(dim=-1)
         if return_features:
             return logits, features, attn_weights

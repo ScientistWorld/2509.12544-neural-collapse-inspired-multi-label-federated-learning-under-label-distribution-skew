@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run a paired 80-round beta=0.1,gamma=0.5 FedAvg/FedNCA-ML comparison after correcting the CIFAR ResNet-18 stem so LADM receives a spatial token grid."
+notes: "Run 100-round FedNCA-ML on beta=0.1,gamma=0.5 with the corrected CIFAR ResNet-18 stem and direct ETF logits without post-LADM LayerNorm; evaluate against the corrected-stem FedAvg artifact."

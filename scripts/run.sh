@@ -16,27 +16,12 @@ cd /home/user
 mkdir -p outputs/fednca_ml
 
 python -m method.train \
-  --method fedavg \
-  --experiment cifar10_beta01_gamma05 \
-  --output-dir outputs/fedavg \
-  --beta 0.1 \
-  --gamma 0.5 \
-  --rounds 80 \
-  --pairs-per-combo 60 \
-  --singles-per-class 150 \
-  --test-pairs-per-combo 20 \
-  --batch-size 32 \
-  --embed-dim 64 \
-  --selection-metric macro_auc \
-  --aggregation weighted
-
-python -m method.train \
   --method fednca_ml \
   --experiment cifar10_beta01_gamma05 \
   --output-dir outputs/fednca_ml \
   --beta 0.1 \
   --gamma 0.5 \
-  --rounds 80 \
+  --rounds 100 \
   --pairs-per-combo 60 \
   --singles-per-class 150 \
   --test-pairs-per-combo 20 \

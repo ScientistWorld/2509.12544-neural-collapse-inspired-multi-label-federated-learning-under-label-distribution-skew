@@ -61,4 +61,9 @@
 - FedNCA-ML reached macro-AUC 75.64 and macro-F1 45.10; it still beats FedAvg on F1 but does not beat the corrected FedAvg macro-AUC.
 - Identified and fixed a backbone fidelity issue: the ResNet-18 encoder used the ImageNet stem on CIFAR-10, collapsing the spatial map needed by LADM. Prepared a paired rerun with a CIFAR-style ResNet-18 stem.
 
+### [2026-06-20 10:36] - method_runs
+- GPU job `9c91e091-bca` completed with exit code 0 using the corrected CIFAR-style ResNet-18 stem.
+- FedAvg reached macro-AUC 79.87 and macro-F1 38.67, matching the paper baseline scale; FedNCA-ML reached macro-AUC 76.96 and macro-F1 34.13, so `core_claim` is not reached.
+- Removed the extra post-LADM `LayerNorm` to match the paper's direct `h_ic^T m_c` ETF classifier equations and prepared a longer FedNCA-ML rerun.
+
 ## Stop Justification
