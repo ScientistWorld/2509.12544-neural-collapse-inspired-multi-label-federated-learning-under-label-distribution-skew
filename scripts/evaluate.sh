@@ -15,8 +15,8 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   bash scripts/evaluate.sh                    # evaluate all outputs/*/*.npz artifacts
+#   bash scripts/evaluate.sh outputs/run/a.npz   # evaluate one or more explicit artifacts
 #
 # Called from run.sh after training, or independently.
 
@@ -27,7 +27,14 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -eq 0 ]; then
-  set -- outputs/*/*.npz
+  shopt -s nullglob
+  artifacts=(outputs/*/*.npz)
+  shopt -u nullglob
+  if [ "${#artifacts[@]}" -eq 0 ]; then
+    echo "No prediction artifacts found under outputs/*/*.npz; run scripts/method.sh or pass artifact paths." >&2
+    exit 1
+  fi
+  set -- "${artifacts[@]}"
 fi
 
 python -m eval.metrics "$@" --output scoring/scores.json

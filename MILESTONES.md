@@ -24,5 +24,10 @@
 - Cleaned the train/test slice evaluators so they deterministically split saved prediction artifacts without random-regeneration patterns.
 - Submitting a CPU-only packaging verification job to regenerate score files inside the container and run `python validate.py --compare`.
 
+### [2026-06-20 10:54] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Verified problem/evaluation separation, scorer coefficients, train/test evaluator wiring, and the CIFAR-10 download URL.
+- Hardened default artifact discovery in `scripts/evaluate.sh`; `python validate.py --compare`, shell syntax checks, and Python bytecode checks pass.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

@@ -4,9 +4,9 @@
 
 The benchmark reports macro AUC, macro F1, micro AUC, and micro F1 in percent. Macro metrics average per-class performance and are the primary target because the task is label-skewed. Micro metrics measure aggregate instance-level behavior and are reported alongside macro metrics, matching the paper's tables.
 
-## Baselines and Targets
+## Reference Comparisons
 
-The main reference is the paper's multi-label CIFAR-10 setting with 10 clients, Dirichlet beta 0.5, and class presence ratio gamma 0.5. Reference results include a standard federated baseline, the paper's reported method, and component-ablation targets from the paper's appendix.
+The reference setting is multi-label CIFAR-10 with 10 clients, Dirichlet beta 0.5, and class presence ratio gamma 0.5. Reference results include a standard federated baseline, the reported top-performing system, and reduced-variant comparisons from the appendix.
 
 ## Evaluation Protocol
 
