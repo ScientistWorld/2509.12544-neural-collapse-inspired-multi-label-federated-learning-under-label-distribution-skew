@@ -1,0 +1,22 @@
+{
+  "experiments": {
+    "cifar10_beta05_gamma05": {
+      "results": {
+        "fedavg": {
+          "macro_auc": 55.02659327387588,
+          "macro_f1": 11.43897504768133,
+          "micro_auc": 51.73219760312151,
+          "micro_f1": 23.342175066312997,
+          "prediction_rate_std": 46.044579662828184
+        },
+        "fednca_ml": {
+          "macro_auc": 52.88147993311038,
+          "macro_f1": 16.927264449219226,
+          "micro_auc": 50.80808714232627,
+          "micro_f1": 25.779235997187723,
+          "prediction_rate_std": 48.80406800228265
+        }
+      }
+    }
+  }
+}
