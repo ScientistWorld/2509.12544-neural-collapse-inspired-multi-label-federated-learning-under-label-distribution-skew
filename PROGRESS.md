@@ -49,11 +49,16 @@
 - GPU job `3a94271e-395` ran FedNCA-ML for 100 rounds with the corrected CIFAR-style stem and direct ETF logits.
 - Direct-ETF FedNCA-ML on `beta=0.1, gamma=0.5`: macro-AUC 81.86, macro-F1 42.62, micro-AUC 81.65, micro-F1 39.62.
 - Against the corrected-stem FedAvg baseline (macro-AUC 79.87, macro-F1 38.67, micro-AUC 80.63, micro-F1 42.78), this supports the core class-wise AUC/F1 claim while leaving a micro-F1 and prediction-balance gap for further work.
+- GPU job `43c00be8-acf` ran the `beta=0.5, gamma=0.5` appendix ablation group for 100 rounds.
+- Beta=0.5 FedAvg: macro-AUC 82.77, macro-F1 39.50, micro-AUC 83.12, micro-F1 44.91.
+- Beta=0.5 FedNCA-ML without dual regularization: macro-AUC 81.34, macro-F1 37.17, micro-AUC 81.60, micro-F1 42.45.
+- Beta=0.5 full FedNCA-ML: macro-AUC 81.99, macro-F1 39.20, micro-AUC 81.28, micro-F1 37.23.
+- The full method improved over the no-regularization variant on class-wise macro-AUC and macro-F1, but it did not beat FedAvg at this setting and worsened prediction balance. This is useful ablation evidence but does not justify a milestone above `core_claim`.
 
 ## Remaining
 
-- Run the beta=0.5 appendix ablation setting with FedAvg, FedNCA-ML without dual regularization, and full FedNCA-ML.
-- Add the CIFAR ablation experiment if budget remains.
+- Rerun the primary `beta=0.5, gamma=0.5` main comparison with the current corrected-stem/direct-ETF implementation so `scores.json` covers every experiment listed in `scoring/TARGETS.md`.
+- If the beta=0.5 rerun supports the paper's class-wise gains, promote to `core_claim_plus`; otherwise keep `core_claim` and document the setting-specific failure.
 
 ## Issues
 

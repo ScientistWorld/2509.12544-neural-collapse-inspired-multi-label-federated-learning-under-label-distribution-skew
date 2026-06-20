@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run the beta=0.5,gamma=0.5 CIFAR ablation group for 100 rounds: FedAvg, FedNCA-ML without dual regularization, and full FedNCA-ML, then evaluate alongside the successful beta=0.1 core artifacts."
+notes: "Rerun the missing beta=0.5,gamma=0.5 main FedAvg/FedNCA-ML comparison for 100 rounds with the current corrected-stem/direct-ETF implementation, then evaluate all target artifacts together."

@@ -71,4 +71,9 @@
 - On `cifar10_beta01_gamma05`, FedNCA-ML improved over the corrected FedAvg baseline on macro-AUC (81.86 vs. 79.87), macro-F1 (42.62 vs. 38.67), and micro-AUC (81.65 vs. 80.63).
 - The method still trails FedAvg on micro-F1 and has a higher prediction-rate imbalance, so the next job targets the beta=0.5 appendix ablation setting to test additional claims.
 
+### [2026-06-20 09:39] - core_claim
+- GPU job `43c00be8-acf` completed with exit code 0 on the beta=0.5 appendix ablation group.
+- Full FedNCA-ML improved over the no-regularization variant on macro-AUC (81.99 vs. 81.34) and macro-F1 (39.20 vs. 37.17), but remained below FedAvg on the main beta=0.5 class-wise metrics.
+- The milestone remains `core_claim`; the next job reruns the missing beta=0.5 main comparison with the current implementation to complete the scoring targets.
+
 ## Stop Justification
