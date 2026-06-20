@@ -2,7 +2,7 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run CPU train/test split scoring over existing final prediction artifacts; populate scores_train.json and scores_test.json."
+notes: "Deterministic stratified half split; 56 train metrics and 56 test metrics; primary macro-AUC train/test gaps <=0.47 points; caveat FedNCA-ML only beats FedAvg on beta01 primary metrics and shows poor calibration/cardinality guardrails."
