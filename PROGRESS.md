@@ -46,10 +46,13 @@
 - Corrected-stem FedAvg: macro-AUC 79.87, macro-F1 38.67, micro-AUC 80.63, micro-F1 42.78.
 - Corrected-stem FedNCA-ML with post-LADM `LayerNorm`: macro-AUC 76.96, macro-F1 34.13, micro-AUC 74.02, micro-F1 33.79.
 - The CIFAR-style stem made the FedAvg baseline match the paper's baseline scale but did not fix FedNCA-ML. The paper equations compute logits directly as `h_ic^T m_c`, so the extra post-LADM `LayerNorm` has been removed for the next run with the corrected spatial encoder.
+- GPU job `3a94271e-395` ran FedNCA-ML for 100 rounds with the corrected CIFAR-style stem and direct ETF logits.
+- Direct-ETF FedNCA-ML on `beta=0.1, gamma=0.5`: macro-AUC 81.86, macro-F1 42.62, micro-AUC 81.65, micro-F1 39.62.
+- Against the corrected-stem FedAvg baseline (macro-AUC 79.87, macro-F1 38.67, micro-AUC 80.63, micro-F1 42.78), this supports the core class-wise AUC/F1 claim while leaving a micro-F1 and prediction-balance gap for further work.
 
 ## Remaining
 
-- Run FedNCA-ML with the corrected CIFAR-style ResNet-18 stem and equation-faithful direct ETF logits without post-attention normalization.
+- Run the beta=0.5 appendix ablation setting with FedAvg, FedNCA-ML without dual regularization, and full FedNCA-ML.
 - Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
@@ -65,6 +68,7 @@
 - The initial Dirichlet client split redrew proportions independently for every sample, which weakens persistent label skew. `data/multilabel_cifar.py` now draws fixed per-class client proportions and assigns samples from those stable distributions.
 - Earlier runs used sample-weighted server averaging for FedNCA-ML. The paper describes FedAvg as weighted in the background, but Algorithm 1 for FedNCA-ML explicitly aggregates with `1/K`; `method/train.py` now exposes `--aggregation` and `scripts/method.sh` defaults the proposed method to uniform aggregation.
 - The initial ResNet-18 encoder used the ImageNet stem, leaving too few final spatial tokens on CIFAR-10 for label-aware attention to meaningfully disentangle class-specific features. The encoder now uses a common CIFAR ResNet-18 stem while preserving the paper's backbone family and downstream LADM/ETF computations.
+- Removing the extra post-LADM `LayerNorm` after the CIFAR stem correction was necessary to reproduce the class-wise gains; it matches the paper's Eq. 9 direct dot-product classifier.
 
 ## Deviations from Paper
 

@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run 100-round FedNCA-ML on beta=0.1,gamma=0.5 with the corrected CIFAR ResNet-18 stem and direct ETF logits without post-LADM LayerNorm; evaluate against the corrected-stem FedAvg artifact."
+milestone: core_claim
+notes: "Run the beta=0.5,gamma=0.5 CIFAR ablation group for 100 rounds: FedAvg, FedNCA-ML without dual regularization, and full FedNCA-ML, then evaluate alongside the successful beta=0.1 core artifacts."

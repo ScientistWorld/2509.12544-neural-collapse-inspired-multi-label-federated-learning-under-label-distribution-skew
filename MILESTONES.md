@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -65,5 +65,10 @@
 - GPU job `9c91e091-bca` completed with exit code 0 using the corrected CIFAR-style ResNet-18 stem.
 - FedAvg reached macro-AUC 79.87 and macro-F1 38.67, matching the paper baseline scale; FedNCA-ML reached macro-AUC 76.96 and macro-F1 34.13, so `core_claim` is not reached.
 - Removed the extra post-LADM `LayerNorm` to match the paper's direct `h_ic^T m_c` ETF classifier equations and prepared a longer FedNCA-ML rerun.
+
+### [2026-06-20 10:54] - core_claim
+- GPU job `3a94271e-395` completed with exit code 0 after 100 rounds using the corrected CIFAR-style stem and direct ETF logits.
+- On `cifar10_beta01_gamma05`, FedNCA-ML improved over the corrected FedAvg baseline on macro-AUC (81.86 vs. 79.87), macro-F1 (42.62 vs. 38.67), and micro-AUC (81.65 vs. 80.63).
+- The method still trails FedAvg on micro-F1 and has a higher prediction-rate imbalance, so the next job targets the beta=0.5 appendix ablation setting to test additional claims.
 
 ## Stop Justification
