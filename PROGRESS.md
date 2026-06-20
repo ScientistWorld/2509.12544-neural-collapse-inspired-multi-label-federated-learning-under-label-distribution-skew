@@ -23,10 +23,13 @@
 - Beta=0.1 FedAvg: macro-AUC 77.62, macro-F1 32.42, micro-AUC 78.59, micro-F1 34.54.
 - Beta=0.1 FedNCA-ML: macro-AUC 75.84, macro-F1 39.75, micro-AUC 76.56, micro-F1 39.00.
 - FedNCA-ML again improves F1 but remains below FedAvg on macro-AUC, so the core claim is not yet met.
+- GPU job `5d6971d6-a43` continued FedNCA-ML on `beta=0.1, gamma=0.5` from the saved checkpoint.
+- Continued Beta=0.1 FedNCA-ML: macro-AUC 76.90, macro-F1 45.05, micro-AUC 77.95, micro-F1 43.84.
+- The continuation greatly improved F1 and nearly matched FedAvg on micro-AUC, but macro-AUC remained below the FedAvg baseline (76.90 vs. 77.62).
 
 ## Remaining
 
-- Continue FedNCA-ML training from the saved `beta=0.1` global checkpoint. Validation macro-AUC was still increasing at round 32, while FedAvg had plateaued earlier.
+- Rerun FedNCA-ML on the `beta=0.1` setting with the corrected per-sample positive and negative regularizer normalization.
 - Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
@@ -37,6 +40,7 @@
 - The 16-round run selected checkpoints using per-label accuracy, a poor multi-label proxy under class imbalance. `method/train.py` now records validation macro/micro AUC and F1 and selects by macro-AUC by default.
 - The 24-round trajectory suggests the proposed method is still improving, but the current one-hour job cap makes a full 100-round CIFAR run impractical in one submission. The next job tests the stronger skew condition reported in the paper.
 - `method/train.py` now supports `--init-checkpoint` so completed global checkpoints can be continued without changing the FL procedure.
+- The original reproduction averaged the negative rejection term only over threshold-active negative pairs and the positive contrastive term over all positives globally. The paper normalizes these terms per sample over eligible classes. `method/model.py` now applies that per-sample normalization and the next job tests the corrected objective from scratch.
 
 ## Deviations from Paper
 

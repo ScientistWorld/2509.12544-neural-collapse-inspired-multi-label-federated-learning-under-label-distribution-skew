@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Continue FedNCA-ML on CIFAR-10 beta=0.1,gamma=0.5 for 48 more FL rounds from the saved checkpoint, then evaluate against the saved FedAvg baseline."
+notes: "Rerun FedNCA-ML on CIFAR-10 beta=0.1,gamma=0.5 for 56 FL rounds from scratch with corrected per-sample FedNCA loss normalization, then evaluate against saved FedAvg/FedNCA artifacts."

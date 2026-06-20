@@ -110,18 +110,16 @@ def fednca_loss(
     non_self = ~torch.eye(num_classes, dtype=torch.bool, device=labels.device).unsqueeze(0)
     negative = (labels < 0.5).unsqueeze(-1) & non_self
     active = negative & (probs > tau)
-    if active.any():
-        neg = -torch.log(torch.clamp(1.0 - probs[active], min=1e-6)).mean()
-    else:
-        neg = sims.new_zeros(())
+    neg_terms = -torch.log(torch.clamp(1.0 - probs, min=1e-6)) * active.float()
+    neg_den = negative.float().sum(dim=(1, 2)).clamp_min(1.0)
+    neg = (neg_terms.sum(dim=(1, 2)) / neg_den).mean()
 
     pos_mask = labels > 0.5
-    if pos_mask.any():
-        log_probs = F.log_softmax(sims, dim=-1)
-        target = torch.arange(num_classes, device=labels.device).view(1, num_classes)
-        pos = -log_probs.gather(-1, target.expand(labels.shape[0], -1).unsqueeze(-1)).squeeze(-1)
-        pos = pos[pos_mask].mean()
-    else:
-        pos = sims.new_zeros(())
+    log_probs = F.log_softmax(sims, dim=-1)
+    target = torch.arange(num_classes, device=labels.device).view(1, num_classes)
+    pos_terms = -log_probs.gather(-1, target.expand(labels.shape[0], -1).unsqueeze(-1)).squeeze(-1)
+    pos_terms = pos_terms * pos_mask.float()
+    pos_den = pos_mask.float().sum(dim=1).clamp_min(1.0)
+    pos = (pos_terms.sum(dim=1) / pos_den).mean()
     loss = bce + lambda_neg * neg + lambda_pos * pos
     return loss, {"bce": float(bce.detach().cpu()), "neg": float(neg.detach().cpu()), "pos": float(pos.detach().cpu())}

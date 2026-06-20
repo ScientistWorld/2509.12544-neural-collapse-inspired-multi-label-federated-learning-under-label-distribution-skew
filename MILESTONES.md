@@ -31,4 +31,9 @@
 - FedNCA-ML beat FedAvg on macro-F1 (39.75 vs. 32.42) and micro-F1 (39.00 vs. 34.54), but not macro-AUC (75.84 vs. 77.62), so `core_claim` is still not reached.
 - Added checkpoint resume support and prepared a continuation run from the saved FedNCA-ML global checkpoint.
 
+### [2026-06-20 09:06] - method_runs
+- GPU job `5d6971d6-a43` completed with exit code 0 after continuing FedNCA-ML on the `beta=0.1, gamma=0.5` setting.
+- FedNCA-ML improved to macro-F1 45.05 and micro-F1 43.84, above FedAvg, but macro-AUC remained below FedAvg (76.90 vs. 77.62), so `core_claim` is still not reached.
+- Corrected the FedNCA-ML positive and negative regularizer normalization to match the paper's per-sample objective and prepared a fresh rerun of the skewed setting.
+
 ## Stop Justification
