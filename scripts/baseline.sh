@@ -17,4 +17,15 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+name="${1:-fedavg}"
+shift || true
+
+mkdir -p "outputs/${name}"
+
+python -m method.train \
+  --method "$name" \
+  --experiment cifar10_beta05_gamma05 \
+  --output-dir "outputs/${name}" \
+  "$@"
+
+bash scripts/evaluate.sh "outputs/${name}/cifar10_beta05_gamma05__${name}.npz"

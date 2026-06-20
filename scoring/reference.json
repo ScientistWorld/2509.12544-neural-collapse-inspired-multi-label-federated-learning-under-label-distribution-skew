@@ -1,0 +1,72 @@
+{
+  "experiments": {
+    "cifar10_beta05_gamma05": {
+      "description": "Multi-label CIFAR-10 under 10-client label-skewed FL with beta=0.5 and gamma=0.5, corresponding to Table 1.",
+      "weight": 0.7,
+      "primary_metric": "macro_auc",
+      "metrics": {
+        "macro_auc": {"higher_is_better": true, "coefficient": 1.0},
+        "macro_f1": {"higher_is_better": true, "coefficient": 0.8},
+        "micro_auc": {"higher_is_better": true, "coefficient": 0.3},
+        "micro_f1": {"higher_is_better": true, "coefficient": 0.3},
+        "prediction_rate_std": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "fedavg": {
+          "type": "baseline",
+          "macro_auc": 82.29,
+          "macro_f1": 39.47,
+          "micro_auc": 81.48,
+          "micro_f1": 40.26,
+          "prediction_rate_std": 0.0
+        },
+        "fednca_ml": {
+          "type": "proposed",
+          "macro_auc": 87.55,
+          "macro_f1": 48.17,
+          "micro_auc": 87.0,
+          "micro_f1": 48.61,
+          "prediction_rate_std": 0.0
+        }
+      }
+    },
+    "cifar10_ablation_beta05_gamma05": {
+      "description": "CIFAR-10 component ablation from Appendix Table 7, beta=0.5 and gamma=0.5.",
+      "weight": 0.3,
+      "primary_metric": "macro_auc",
+      "metrics": {
+        "macro_auc": {"higher_is_better": true, "coefficient": 1.0},
+        "macro_f1": {"higher_is_better": true, "coefficient": 0.8},
+        "micro_auc": {"higher_is_better": true, "coefficient": 0.2},
+        "micro_f1": {"higher_is_better": true, "coefficient": 0.2},
+        "prediction_rate_std": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "fedavg": {
+          "type": "baseline",
+          "macro_auc": 82.46,
+          "macro_f1": 40.65,
+          "micro_auc": 81.83,
+          "micro_f1": 41.24,
+          "prediction_rate_std": 0.0
+        },
+        "fednca_no_reg": {
+          "type": "proposed",
+          "macro_auc": 85.84,
+          "macro_f1": 44.64,
+          "micro_auc": 85.1,
+          "micro_f1": 45.45,
+          "prediction_rate_std": 0.0
+        },
+        "fednca_ml": {
+          "type": "proposed",
+          "macro_auc": 87.72,
+          "macro_f1": 49.22,
+          "micro_auc": 87.13,
+          "micro_f1": 49.6,
+          "prediction_rate_std": 0.0
+        }
+      }
+    }
+  }
+}

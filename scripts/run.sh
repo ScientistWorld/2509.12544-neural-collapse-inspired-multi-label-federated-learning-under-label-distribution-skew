@@ -13,8 +13,6 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
-
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/baseline.sh fedavg --rounds 2 --pairs-per-combo 12 --singles-per-class 40 --test-pairs-per-combo 8 --batch-size 32 --embed-dim 32
+bash scripts/method.sh --rounds 2 --pairs-per-combo 12 --singles-per-class 40 --test-pairs-per-combo 8 --batch-size 32 --embed-dim 32
+bash scripts/evaluate.sh outputs/fedavg/cifar10_beta05_gamma05__fedavg.npz outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz

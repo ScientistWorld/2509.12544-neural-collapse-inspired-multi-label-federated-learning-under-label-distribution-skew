@@ -2,20 +2,12 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-20 07:50] - none
+- Audited the inherited workspace and found only templates: no method code, no evaluation code, no real scoring files.
+- Implemented a scaled FedNCA-ML reproduction path for multi-label CIFAR-10 with ETF queries/classifier, LADM cross-attention, dual regularization losses, and FedAvg aggregation.
+- Added an independent evaluator that reads prediction artifacts and writes `scoring/scores.json`.
+- Prepared a GPU smoke job; milestone remains `none` until that job completes successfully.
 
 ## Stop Justification
-- Completed at milestone `none`.

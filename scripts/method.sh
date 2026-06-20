@@ -10,5 +10,12 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+mkdir -p outputs/fednca_ml
+
+python -m method.train \
+  --method fednca_ml \
+  --experiment cifar10_beta05_gamma05 \
+  --output-dir outputs/fednca_ml \
+  "${@}"
+
+bash scripts/evaluate.sh outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz

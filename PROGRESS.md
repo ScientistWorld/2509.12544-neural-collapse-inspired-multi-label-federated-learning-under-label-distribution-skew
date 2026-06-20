@@ -2,36 +2,26 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- The workspace now contains an implementation of the paper's core algorithmic components for the multi-label CIFAR-10 setting: composite data generation, label-skewed client partitioning, FedAvg communication rounds, ResNet-18 spatial features, fixed simplex ETF prototypes, LADM cross-attention, BCE, negative rejection loss, and positive prototype contrastive loss.
+- `eval/` is independent from `method/` and evaluates saved `.npz` prediction artifacts.
+- `python validate.py --reference-only` passes.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced scores yet. A GPU smoke job is prepared to run FedAvg and FedNCA-ML at a small scale and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the prepared smoke job and inspect whether the method executes end-to-end.
+- If the smoke job passes, run a larger CIFAR-10 job and compare FedNCA-ML against FedAvg for the core claim.
+- Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Inherited workspace had no real implementation or evaluator.
+- Local login environment does not have PyTorch installed; actual execution is deferred to the container setup and compute job as required by the protocol.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The prepared smoke job scales CIFAR-10 training down to 2 communication rounds and a reduced composite sample count to verify the pipeline within the test budget. The algorithmic procedure is unchanged.
+- The paper uses 100 rounds and reports three seeds. Larger runs should increase `--rounds`, `--pairs-per-combo`, and `--singles-per-class`.

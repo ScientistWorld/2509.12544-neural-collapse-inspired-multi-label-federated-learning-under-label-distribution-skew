@@ -1,15 +1,13 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The benchmark reports macro AUC, macro F1, micro AUC, and micro F1 in percent. Macro metrics average per-class performance and are the primary target because the task is label-skewed. Micro metrics measure aggregate instance-level behavior. `prediction_rate_std` is a constraint metric: lower values indicate less uneven positive prediction frequency across classes.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The main reference is the paper's multi-label CIFAR-10 setting with 10 clients, Dirichlet beta 0.5, and class presence ratio gamma 0.5. The baseline is FedAvg. The proposed target is the paper's reported FedNCA-ML result in Table 1, with component-ablation targets from Appendix Table 7.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Methods write `.npz` prediction artifacts containing `y_true`, `y_score`, `experiment`, and `method`. `scripts/evaluate.sh` calls the independent evaluator in `eval/` and writes `scoring/scores.json`. Training and evaluation use the same multi-label CIFAR-10 composite construction and the same held-out test artifact format.

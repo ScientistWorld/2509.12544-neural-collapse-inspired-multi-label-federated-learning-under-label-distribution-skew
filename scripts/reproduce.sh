@@ -18,7 +18,6 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+bash scripts/baseline.sh fedavg --rounds "${ROUNDS:-8}" --pairs-per-combo "${PAIRS_PER_COMBO:-80}" --singles-per-class "${SINGLES_PER_CLASS:-250}"
+bash scripts/method.sh --rounds "${ROUNDS:-8}" --pairs-per-combo "${PAIRS_PER_COMBO:-80}" --singles-per-class "${SINGLES_PER_CLASS:-250}"
+bash scripts/evaluate.sh outputs/fedavg/cifar10_beta05_gamma05__fedavg.npz outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz
