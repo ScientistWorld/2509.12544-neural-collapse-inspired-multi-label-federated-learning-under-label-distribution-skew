@@ -42,6 +42,24 @@
           "prediction_rate_std": 22.81565769622062
         }
       }
+    },
+    "cifar10_beta05_gamma05": {
+      "results": {
+        "fedavg": {
+          "macro_auc": 82.76719576719577,
+          "macro_f1": 39.418065211426104,
+          "micro_auc": 82.9968734968735,
+          "micro_f1": 45.0775561886673,
+          "prediction_rate_std": 6.211151485656889
+        },
+        "fednca_ml": {
+          "macro_auc": 81.93318903318902,
+          "macro_f1": 39.02906276924385,
+          "micro_auc": 81.19476190476192,
+          "micro_f1": 37.130028406487675,
+          "prediction_rate_std": 19.536008420350353
+        }
+      }
     }
   }
 }
