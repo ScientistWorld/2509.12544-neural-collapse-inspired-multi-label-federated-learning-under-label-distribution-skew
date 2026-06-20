@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core claim supported on matched 100-round beta=0.1,gamma=0.5 CIFAR-10: FedNCA-ML beats FedAvg on macro-AUC 81.86 vs 79.66 and macro-F1 42.62 vs 37.51; split scores populated with 56 train and 56 test metrics."
+notes: "Added a verified public CIFAR-10 mirror fallback to scripts/download.sh and confirmed paths/validation for fresh-clone packaging."
