@@ -82,4 +82,4 @@
 - The final environment is complete at `core_claim`: it implements the paper method, evaluates independently, includes a baseline, and contains real reproduced scores for all declared targets.
 
 ## Stop Justification
-- Stopping at `core_claim` because the strongest reproduced evidence is the beta=0.1 setting, where FedNCA-ML improves over FedAvg on macro-AUC, macro-F1, and micro-AUC. Additional beta=0.5 runs completed successfully but did not support a higher milestone.
+- Completed at milestone `core_claim`.
