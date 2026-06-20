@@ -1,8 +1,14 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
-## Stop Justification
-- Completed at milestone `method_runs`.
+### [2026-06-20 07:44] - method_runs
+- Implemented FedNCA-ML with ResNet-18 spatial features, fixed simplex ETF prototypes, LADM cross-attention, BCE, negative rejection, positive prototype contrastive loss, and federated client aggregation.
+- Verified the training and evaluation pipeline on multi-label CIFAR-10 artifacts.
+
+### [2026-06-20 12:12] - core_claim
+- Reproduced the core claim on the stronger-skew multi-label CIFAR-10 setting (`beta=0.1`, `gamma=0.5`).
+- FedNCA-ML exceeded the FedAvg baseline on class-wise macro-AUC and macro-F1: 81.86/42.62 vs. 79.87/38.67.
+- Additional beta=0.5 and ablation targets were run, but they did not justify a milestone above `core_claim`.
