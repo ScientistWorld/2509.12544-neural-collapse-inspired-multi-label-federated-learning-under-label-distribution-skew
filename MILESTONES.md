@@ -14,5 +14,10 @@
 - Matched 100-round beta=0.1, gamma=0.5 comparison supports the central class-wise claim: FedNCA-ML improves over FedAvg on macro-AUC (81.86 vs. 79.66) and macro-F1 (42.62 vs. 37.51).
 - Packaged reusable data generation, method scripts, baseline script, evaluation artifacts, and scoring documentation.
 
+### [2026-06-20 10:46] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Tightened method-agnostic documentation, regenerated `scoring/scores.json` with all declared guardrail metrics, and verified the CIFAR-10 download URL.
+- `python validate.py --compare` passes; remaining train/test evaluator warnings were manually checked as artifact-splitting false positives.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

@@ -6,7 +6,7 @@ The benchmark reports macro AUC, macro F1, micro AUC, and micro F1 in percent. M
 
 ## Baselines and Targets
 
-The main reference is the paper's multi-label CIFAR-10 setting with 10 clients, Dirichlet beta 0.5, and class presence ratio gamma 0.5. The baseline is FedAvg. The proposed target is the paper's reported FedNCA-ML result in Table 1, with component-ablation targets from Appendix Table 7.
+The main reference is the paper's multi-label CIFAR-10 setting with 10 clients, Dirichlet beta 0.5, and class presence ratio gamma 0.5. Reference results include a standard federated baseline, the paper's reported method, and component-ablation targets from the paper's appendix.
 
 ## Evaluation Protocol
 

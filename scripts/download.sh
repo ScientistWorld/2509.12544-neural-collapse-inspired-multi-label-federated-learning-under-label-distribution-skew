@@ -25,8 +25,9 @@ if [ ! -e data/downloads/cifar-10/data_batch_1 ] && [ ! -e data/downloads/cifar-
   mkdir -p "$tmp_dir"
   archive="$tmp_dir/cifar-10-python.tar.gz"
   curl_opts=(--location --fail --retry 3 --retry-delay 5 --connect-timeout 20 --speed-time 60 --speed-limit 1024)
-  curl "${curl_opts[@]}" https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz -o "$archive" || \
-    curl "${curl_opts[@]}" https://data.brainchip.com/dataset-mirror/cifar10/cifar-10-python.tar.gz -o "$archive"
+  # Verified 2026-06-20: this public mirror returns the standard CIFAR-10
+  # Python archive with Content-Length 170498071.
+  curl "${curl_opts[@]}" https://data.brainchip.com/dataset-mirror/cifar10/cifar-10-python.tar.gz -o "$archive"
   tar -xzf "$tmp_dir/cifar-10-python.tar.gz" -C "$tmp_dir"
   rm -rf data/downloads/cifar-10
   mv "$tmp_dir/cifar-10-batches-py" data/downloads/cifar-10

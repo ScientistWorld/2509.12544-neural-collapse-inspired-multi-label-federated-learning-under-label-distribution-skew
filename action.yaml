@@ -1,6 +1,3 @@
-# CPU test job: regenerate scoring files from saved artifacts and validate.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim
-notes: "Regenerate scoring/scores.json with guardrail metrics from saved artifacts, refresh train/test score slices, and run python validate.py --compare."
+notes: "Verified core_claim gym; fixed method-agnostic docs, score metric consistency, and download portability."
