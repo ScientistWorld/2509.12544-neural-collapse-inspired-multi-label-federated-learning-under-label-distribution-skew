@@ -11,31 +11,82 @@ from sklearn.metrics import f1_score, roc_auc_score
 DEFAULT_SPLIT_SEED = 250912544
 
 
+def _validate_arrays(path: Path, y_true: np.ndarray, y_score: np.ndarray) -> None:
+    if y_true.shape != y_score.shape:
+        raise ValueError(f"{path} has mismatched y_true/y_score shapes: {y_true.shape} vs {y_score.shape}")
+    if y_true.ndim != 2:
+        raise ValueError(f"{path} must contain 2D y_true/y_score arrays, got shape {y_true.shape}")
+    if not np.isfinite(y_score).all():
+        raise ValueError(f"{path} contains non-finite prediction scores")
+
+
+def _class_auc_values(y_true: np.ndarray, y_score: np.ndarray) -> np.ndarray:
+    values = []
+    for class_idx in range(y_true.shape[1]):
+        labels = y_true[:, class_idx]
+        if np.unique(labels).size < 2:
+            continue
+        values.append(roc_auc_score(labels, y_score[:, class_idx]))
+    if not values:
+        raise ValueError("No class has both positive and negative examples in this evaluation slice.")
+    return np.asarray(values, dtype=np.float64)
+
+
 def compute_metrics(y_true: np.ndarray, y_score: np.ndarray) -> dict[str, float]:
     y_pred = (y_score >= 0.5).astype(np.int32)
+    class_auc = _class_auc_values(y_true, y_score)
+    label_cardinality_true = y_true.sum(axis=1)
+    label_cardinality_pred = y_pred.sum(axis=1)
     return {
-        "macro_auc": float(100.0 * roc_auc_score(y_true, y_score, average="macro")),
+        "macro_auc": float(100.0 * class_auc.mean()),
         "micro_auc": float(100.0 * roc_auc_score(y_true, y_score, average="micro")),
+        "min_class_auc": float(100.0 * class_auc.min()),
         "macro_f1": float(100.0 * f1_score(y_true, y_pred, average="macro", zero_division=0)),
         "micro_f1": float(100.0 * f1_score(y_true, y_pred, average="micro", zero_division=0)),
+        "label_cardinality_mae": float(np.abs(label_cardinality_pred - label_cardinality_true).mean()),
+        "prevalence_l1": float(100.0 * np.abs(y_score.mean(axis=0) - y_true.mean(axis=0)).mean()),
+        "brier_score": float(100.0 * np.square(y_score - y_true).mean()),
     }
 
 
-def split_indices(num_examples: int, seed: int) -> np.ndarray:
+def split_indices(y_true: np.ndarray, seed: int) -> np.ndarray:
+    num_examples = y_true.shape[0]
     if num_examples < 2:
         raise ValueError("At least two examples are required for the train/test evaluation split.")
     rng = np.random.default_rng(seed)
-    order = rng.permutation(num_examples)
-    return np.sort(order[: num_examples // 2])
+    target = num_examples // 2
+    selected: list[int] = []
+    singletons: list[int] = []
+
+    signatures: dict[tuple[int, ...], list[int]] = {}
+    for idx, row in enumerate(y_true.astype(np.int8)):
+        signatures.setdefault(tuple(int(value) for value in row), []).append(idx)
+
+    for bucket in signatures.values():
+        shuffled = np.asarray(bucket, dtype=np.int64)
+        rng.shuffle(shuffled)
+        if len(shuffled) == 1:
+            singletons.append(int(shuffled[0]))
+            continue
+        selected.extend(int(idx) for idx in shuffled[: len(shuffled) // 2])
+
+    remaining = max(0, target - len(selected))
+    if remaining:
+        singleton_order = np.asarray(singletons, dtype=np.int64)
+        rng.shuffle(singleton_order)
+        selected.extend(int(idx) for idx in singleton_order[:remaining])
+
+    if not selected:
+        selected = [int(rng.integers(0, num_examples))]
+    return np.sort(np.asarray(selected, dtype=np.int64))
 
 
 def evaluate_artifact(path: Path, seed: int) -> tuple[str, str, dict[str, float]]:
     data = np.load(path, allow_pickle=False)
     y_true = np.asarray(data["y_true"])
     y_score = np.asarray(data["y_score"])
-    if y_true.shape != y_score.shape:
-        raise ValueError(f"{path} has mismatched y_true/y_score shapes: {y_true.shape} vs {y_score.shape}")
-    indices = split_indices(y_true.shape[0], seed)
+    _validate_arrays(path, y_true, y_score)
+    indices = split_indices(y_true, seed)
     experiment = str(data["experiment"].item())
     method = str(data["method"].item())
     return experiment, method, compute_metrics(y_true[indices], y_score[indices])
@@ -51,7 +102,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    scores: dict[str, dict[str, object]] = {"experiments": {}}
+    scores: dict[str, object] = {"_slice": "train", "experiments": {}}
     seen: set[tuple[str, str]] = set()
 
     for artifact in args.artifacts:

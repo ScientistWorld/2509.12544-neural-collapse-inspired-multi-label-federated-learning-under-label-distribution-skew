@@ -7,19 +7,43 @@
       "metrics": {
         "macro_auc": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Class-wise AUC, the paper's headline metric for balanced recognition across labels."
         },
         "macro_f1": {
           "higher_is_better": true,
-          "coefficient": 0.8
+          "coefficient": 0.8,
+          "description": "Class-wise F1 at the fixed 0.5 threshold, guarding against ranking-only improvements."
         },
         "micro_auc": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Instance-wise AUC over all label decisions, tracking aggregate multi-label ranking quality."
         },
         "micro_f1": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Instance-wise F1 at the fixed 0.5 threshold, tracking aggregate binary decision quality."
+        },
+        "min_class_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Worst per-class AUC, penalizing methods that improve the average by sacrificing a hard label."
+        },
+        "label_cardinality_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute error in the number of predicted labels per image, catching threshold shortcuts that distort multi-label cardinality."
+        },
+        "prevalence_l1": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean class-prevalence error from predicted probabilities, catching methods that miscalibrate class frequency under skew."
+        },
+        "brier_score": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean squared probability error, rewarding calibrated multi-label confidence rather than only rank ordering."
         }
       },
       "results": {
@@ -46,19 +70,43 @@
       "metrics": {
         "macro_auc": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Class-wise AUC, the paper's headline metric for balanced recognition across labels."
         },
         "macro_f1": {
           "higher_is_better": true,
-          "coefficient": 0.8
+          "coefficient": 0.8,
+          "description": "Class-wise F1 at the fixed 0.5 threshold, guarding against ranking-only improvements."
         },
         "micro_auc": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Instance-wise AUC over all label decisions, tracking aggregate multi-label ranking quality."
         },
         "micro_f1": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Instance-wise F1 at the fixed 0.5 threshold, tracking aggregate binary decision quality."
+        },
+        "min_class_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Worst per-class AUC, penalizing methods that improve the average by sacrificing a hard label."
+        },
+        "label_cardinality_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute error in the number of predicted labels per image, catching threshold shortcuts that distort multi-label cardinality."
+        },
+        "prevalence_l1": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean class-prevalence error from predicted probabilities, catching methods that miscalibrate class frequency under skew."
+        },
+        "brier_score": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean squared probability error, rewarding calibrated multi-label confidence rather than only rank ordering."
         }
       },
       "results": {
@@ -85,19 +133,43 @@
       "metrics": {
         "macro_auc": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Class-wise AUC, the paper's headline metric for balanced recognition across labels."
         },
         "macro_f1": {
           "higher_is_better": true,
-          "coefficient": 0.8
+          "coefficient": 0.8,
+          "description": "Class-wise F1 at the fixed 0.5 threshold, guarding against ranking-only improvements."
         },
         "micro_auc": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Instance-wise AUC over all label decisions, tracking aggregate multi-label ranking quality."
         },
         "micro_f1": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Instance-wise F1 at the fixed 0.5 threshold, tracking aggregate binary decision quality."
+        },
+        "min_class_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Worst per-class AUC, penalizing methods that improve the average by sacrificing a hard label."
+        },
+        "label_cardinality_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute error in the number of predicted labels per image, catching threshold shortcuts that distort multi-label cardinality."
+        },
+        "prevalence_l1": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean class-prevalence error from predicted probabilities, catching methods that miscalibrate class frequency under skew."
+        },
+        "brier_score": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean squared probability error, rewarding calibrated multi-label confidence rather than only rank ordering."
         }
       },
       "results": {
