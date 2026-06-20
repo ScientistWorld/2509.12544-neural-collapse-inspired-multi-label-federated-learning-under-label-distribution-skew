@@ -76,4 +76,10 @@
 - Full FedNCA-ML improved over the no-regularization variant on macro-AUC (81.99 vs. 81.34) and macro-F1 (39.20 vs. 37.17), but remained below FedAvg on the main beta=0.5 class-wise metrics.
 - The milestone remains `core_claim`; the next job reruns the missing beta=0.5 main comparison with the current implementation to complete the scoring targets.
 
+### [2026-06-20 09:45] - core_claim
+- GPU job `3693edf5-13b` completed with exit code 0 and filled the missing `cifar10_beta05_gamma05` target in `scoring/scores.json`.
+- FedNCA-ML did not beat FedAvg at beta=0.5 (macro-AUC 81.93 vs. 82.77; macro-F1 39.03 vs. 39.42), so `core_claim_plus` is not supported.
+- The final environment is complete at `core_claim`: it implements the paper method, evaluates independently, includes a baseline, and contains real reproduced scores for all declared targets.
+
 ## Stop Justification
+- Stopping at `core_claim` because the strongest reproduced evidence is the beta=0.1 setting, where FedNCA-ML improves over FedAvg on macro-AUC, macro-F1, and micro-AUC. Additional beta=0.5 runs completed successfully but did not support a higher milestone.

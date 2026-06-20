@@ -54,11 +54,15 @@
 - Beta=0.5 FedNCA-ML without dual regularization: macro-AUC 81.34, macro-F1 37.17, micro-AUC 81.60, micro-F1 42.45.
 - Beta=0.5 full FedNCA-ML: macro-AUC 81.99, macro-F1 39.20, micro-AUC 81.28, micro-F1 37.23.
 - The full method improved over the no-regularization variant on class-wise macro-AUC and macro-F1, but it did not beat FedAvg at this setting and worsened prediction balance. This is useful ablation evidence but does not justify a milestone above `core_claim`.
+- GPU job `3693edf5-13b` reran the primary `beta=0.5, gamma=0.5` main comparison for 100 rounds with the final corrected-stem/direct-ETF implementation.
+- Beta=0.5 main FedAvg: macro-AUC 82.77, macro-F1 39.42, micro-AUC 83.00, micro-F1 45.08.
+- Beta=0.5 main FedNCA-ML: macro-AUC 81.93, macro-F1 39.03, micro-AUC 81.19, micro-F1 37.13.
+- This completes all declared scoring targets. The additional beta=0.5 setting does not reproduce the paper's improvement over FedAvg, so the final milestone remains `core_claim` based on the successful stronger-skew beta=0.1 result.
 
 ## Remaining
 
-- Rerun the primary `beta=0.5, gamma=0.5` main comparison with the current corrected-stem/direct-ETF implementation so `scores.json` covers every experiment listed in `scoring/TARGETS.md`.
-- If the beta=0.5 rerun supports the paper's class-wise gains, promote to `core_claim_plus`; otherwise keep `core_claim` and document the setting-specific failure.
+- Higher milestones would require diagnosing why the final method underperforms FedAvg at beta=0.5, especially the high prediction-rate imbalance and lower micro-F1.
+- A likely next direction is tuning the loss weights or decision thresholds while keeping the ETF/LADM/FedNCA computation unchanged.
 
 ## Issues
 
