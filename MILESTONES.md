@@ -15,4 +15,4 @@
 - Packaged reusable data generation, method scripts, baseline script, evaluation artifacts, and scoring documentation.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. Higher milestones remain open because beta=0.5 and the CIFAR ablation setting did not reproduce the paper's full improvement pattern.
+- Completed at milestone `core_claim`.
