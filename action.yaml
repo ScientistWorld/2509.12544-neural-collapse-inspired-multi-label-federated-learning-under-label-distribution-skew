@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run the paper-reported CIFAR-10 beta=0.1, gamma=0.5 skew setting for 32 rounds with FedAvg and FedNCA-ML, then evaluate both CIFAR targets."
+notes: "Continue FedNCA-ML on CIFAR-10 beta=0.1,gamma=0.5 for 48 more FL rounds from the saved checkpoint, then evaluate against the saved FedAvg baseline."
