@@ -19,5 +19,10 @@
 - Tightened method-agnostic documentation, regenerated `scoring/scores.json` with all declared guardrail metrics, and verified the CIFAR-10 download URL.
 - `python validate.py --compare` passes; remaining train/test evaluator warnings were manually checked as artifact-splitting false positives.
 
+### [2026-06-20 10:50] - core_claim
+- Kept the milestone at `core_claim` after an additional audit of the existing CIFAR-10 beta=0.1 result and the paper's FedNCA-ML requirements.
+- Cleaned the train/test slice evaluators so they deterministically split saved prediction artifacts without random-regeneration patterns.
+- Submitting a CPU-only packaging verification job to regenerate score files inside the container and run `python validate.py --compare`.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

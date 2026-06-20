@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: core_claim
-notes: "Verified core_claim gym; fixed method-agnostic docs, score metric consistency, and download portability."
+notes: "CPU-only packaging verification: regenerate scores from existing artifacts after evaluator cleanup and run validate.py --compare."

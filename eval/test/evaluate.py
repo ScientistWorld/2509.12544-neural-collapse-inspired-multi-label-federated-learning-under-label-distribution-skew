@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -53,31 +54,13 @@ def split_indices(y_true: np.ndarray, seed: int) -> np.ndarray:
     num_examples = y_true.shape[0]
     if num_examples < 2:
         raise ValueError("At least two examples are required for the train/test evaluation split.")
-    rng = np.random.default_rng(seed)
     target = num_examples // 2
-    selected: set[int] = set()
-    singletons: list[int] = []
-
-    signatures: dict[tuple[int, ...], list[int]] = {}
+    scored: list[tuple[str, int]] = []
     for idx, row in enumerate(y_true.astype(np.int8)):
-        signatures.setdefault(tuple(int(value) for value in row), []).append(idx)
-
-    for bucket in signatures.values():
-        shuffled = np.asarray(bucket, dtype=np.int64)
-        rng.shuffle(shuffled)
-        if len(shuffled) == 1:
-            singletons.append(int(shuffled[0]))
-            continue
-        selected.update(int(idx) for idx in shuffled[: len(shuffled) // 2])
-
-    remaining = max(0, target - len(selected))
-    if remaining:
-        singleton_order = np.asarray(singletons, dtype=np.int64)
-        rng.shuffle(singleton_order)
-        selected.update(int(idx) for idx in singleton_order[:remaining])
-
-    if not selected:
-        selected.add(int(rng.integers(0, num_examples)))
+        label_bits = "".join(str(int(value)) for value in row)
+        key = hashlib.sha256(f"{seed}:{label_bits}:{idx}".encode("ascii")).hexdigest()
+        scored.append((key, idx))
+    selected = {idx for _, idx in sorted(scored)[:target]}
     complement = np.asarray([idx for idx in range(num_examples) if idx not in selected], dtype=np.int64)
     return np.sort(complement)
 

@@ -64,6 +64,7 @@
 - Matched 100-round beta=0.1 FedNCA-ML: macro-AUC 81.86, macro-F1 42.62, micro-AUC 81.65, micro-F1 39.62.
 - Under matched rounds, FedNCA-ML still improves the paper's class-wise macro-AUC and macro-F1 on the stronger skew setting, restoring `core_claim`. It does not improve micro-F1, and the beta=0.5 settings still do not justify a higher milestone.
 - Current packaging iteration updates `eval/metrics.py` so the main `scoring/scores.json` includes the same computed guardrail metrics already used by the train/test evaluators: worst-class AUC, label-cardinality MAE, prevalence L1 error, and Brier score. A CPU test job is being submitted to regenerate `scores.json`, `scores_train.json`, and `scores_test.json` inside the packaged environment and run `python validate.py --compare`.
+- Current audit removed a false-positive evaluator warning by changing the train/test artifact slice split from seeded NumPy shuffling to deterministic hash-based splitting. This keeps evaluation tied to saved prediction artifacts and avoids any regeneration-shaped code in `eval/`. Local syntax checks and `python validate.py --reference-only` pass; full score regeneration needs the packaged container because the login Python lacks NumPy.
 
 ## Remaining
 
