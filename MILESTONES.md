@@ -21,4 +21,9 @@
 - FedNCA-ML improved macro-F1 over FedAvg (38.33 vs. 29.01) but underperformed on macro-AUC (69.33 vs. 77.80), so `core_claim` is not reached.
 - Identified a checkpoint-selection issue: the trainer selected by raw label accuracy instead of the paper-aligned multi-label metrics. Updated training to select by validation macro-AUC for the next run.
 
+### [2026-06-20 08:38] - method_runs
+- GPU job `f7240712-e87` completed with exit code 0 after 24 rounds and validation macro-AUC checkpoint selection.
+- FedNCA-ML improved over the previous AUC result (74.93 macro-AUC vs. 69.33) and continued to beat FedAvg on F1, but FedAvg remained higher on macro-AUC (77.79), so `core_claim` is still not reached.
+- Added the paper-reported `cifar10_beta01_gamma05` experiment to target the stronger skew setting from Table 1 and prepared a 32-round run.
+
 ## Stop Justification

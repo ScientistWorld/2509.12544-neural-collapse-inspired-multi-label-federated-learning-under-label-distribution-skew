@@ -15,10 +15,14 @@
 - 16-round FedAvg: macro-AUC 77.80, macro-F1 29.01, micro-AUC 78.37, micro-F1 30.92.
 - 16-round FedNCA-ML: macro-AUC 69.33, macro-F1 38.33, micro-AUC 68.55, micro-F1 36.94.
 - The 16-round run establishes that the method trains and improves F1, but it does not yet support the paper's core claim because the proposed method is below FedAvg on the primary AUC metrics.
+- GPU job `f7240712-e87` reran the same setting for 24 rounds with validation macro-AUC checkpoint selection.
+- 24-round FedAvg: macro-AUC 77.79, macro-F1 30.86, micro-AUC 78.56, micro-F1 32.79.
+- 24-round FedNCA-ML: macro-AUC 74.93, macro-F1 36.60, micro-AUC 75.63, micro-F1 36.34.
+- Validation AUC selection improved FedNCA-ML substantially but still did not pass FedAvg on the primary macro-AUC metric.
 
 ## Remaining
 
-- Rerun the CIFAR-10 setting with checkpoint selection based on validation macro-AUC instead of raw label accuracy. The previous selection proxy favored low-positive predictions and did not match the paper's reported metrics.
+- Run the paper's second CIFAR-10 setting, `beta=0.1, gamma=0.5`, where client label proportions are more skewed and the paper reports a larger FedNCA-ML advantage over FedAvg.
 - Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
@@ -27,6 +31,7 @@
 - Local login environment does not have PyTorch installed; actual execution is deferred to the container setup and compute job as required by the protocol.
 - The 2-round smoke run was near-random in AUC, so it cannot support `core_claim`.
 - The 16-round run selected checkpoints using per-label accuracy, a poor multi-label proxy under class imbalance. `method/train.py` now records validation macro/micro AUC and F1 and selects by macro-AUC by default.
+- The 24-round trajectory suggests the proposed method is still improving, but the current one-hour job cap makes a full 100-round CIFAR run impractical in one submission. The next job tests the stronger skew condition reported in the paper.
 
 ## Deviations from Paper
 

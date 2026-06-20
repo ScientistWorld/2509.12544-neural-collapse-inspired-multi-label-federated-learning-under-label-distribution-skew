@@ -18,6 +18,19 @@ set -e
 
 cd /home/user
 
-bash scripts/baseline.sh fedavg --rounds "${ROUNDS:-8}" --pairs-per-combo "${PAIRS_PER_COMBO:-80}" --singles-per-class "${SINGLES_PER_CLASS:-250}"
-bash scripts/method.sh --rounds "${ROUNDS:-8}" --pairs-per-combo "${PAIRS_PER_COMBO:-80}" --singles-per-class "${SINGLES_PER_CLASS:-250}"
-bash scripts/evaluate.sh outputs/fedavg/cifar10_beta05_gamma05__fedavg.npz outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz
+rounds="${ROUNDS:-24}"
+pairs="${PAIRS_PER_COMBO:-60}"
+singles="${SINGLES_PER_CLASS:-150}"
+test_pairs="${TEST_PAIRS_PER_COMBO:-20}"
+
+bash scripts/baseline.sh fedavg --experiment cifar10_beta05_gamma05 --beta 0.5 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc
+bash scripts/method.sh --experiment cifar10_beta05_gamma05 --beta 0.5 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc
+
+bash scripts/baseline.sh fedavg --experiment cifar10_beta01_gamma05 --beta 0.1 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc
+bash scripts/method.sh --experiment cifar10_beta01_gamma05 --beta 0.1 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc
+
+bash scripts/evaluate.sh \
+  outputs/fedavg/cifar10_beta05_gamma05__fedavg.npz \
+  outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz \
+  outputs/fedavg/cifar10_beta01_gamma05__fedavg.npz \
+  outputs/fednca_ml/cifar10_beta01_gamma05__fednca_ml.npz

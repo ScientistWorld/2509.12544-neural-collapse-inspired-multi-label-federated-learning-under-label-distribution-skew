@@ -13,7 +13,11 @@ set -e
 
 cd /home/user
 
-bash scripts/baseline.sh fedavg --rounds 24 --pairs-per-combo 60 --singles-per-class 150 --test-pairs-per-combo 20 --batch-size 32 --embed-dim 64 --selection-metric macro_auc
-bash scripts/method.sh --rounds 24 --pairs-per-combo 60 --singles-per-class 150 --test-pairs-per-combo 20 --batch-size 32 --embed-dim 64 --selection-metric macro_auc
-bash scripts/evaluate.sh outputs/fedavg/cifar10_beta05_gamma05__fedavg.npz outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz
+bash scripts/baseline.sh fedavg --experiment cifar10_beta01_gamma05 --beta 0.1 --gamma 0.5 --rounds 32 --pairs-per-combo 60 --singles-per-class 150 --test-pairs-per-combo 20 --batch-size 32 --embed-dim 64 --selection-metric macro_auc
+bash scripts/method.sh --experiment cifar10_beta01_gamma05 --beta 0.1 --gamma 0.5 --rounds 32 --pairs-per-combo 60 --singles-per-class 150 --test-pairs-per-combo 20 --batch-size 32 --embed-dim 64 --selection-metric macro_auc
+bash scripts/evaluate.sh \
+  outputs/fedavg/cifar10_beta05_gamma05__fedavg.npz \
+  outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz \
+  outputs/fedavg/cifar10_beta01_gamma05__fedavg.npz \
+  outputs/fednca_ml/cifar10_beta01_gamma05__fednca_ml.npz
 python validate.py --compare

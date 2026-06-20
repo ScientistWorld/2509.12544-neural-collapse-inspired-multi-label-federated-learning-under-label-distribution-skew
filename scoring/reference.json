@@ -2,7 +2,7 @@
   "experiments": {
     "cifar10_beta05_gamma05": {
       "description": "Multi-label CIFAR-10 under 10-client label-skewed FL with beta=0.5 and gamma=0.5, corresponding to Table 1.",
-      "weight": 0.7,
+      "weight": 0.45,
       "primary_metric": "macro_auc",
       "metrics": {
         "macro_auc": {"higher_is_better": true, "coefficient": 1.0},
@@ -30,9 +30,39 @@
         }
       }
     },
+    "cifar10_beta01_gamma05": {
+      "description": "Multi-label CIFAR-10 under 10-client label-skewed FL with beta=0.1 and gamma=0.5, corresponding to Table 1.",
+      "weight": 0.35,
+      "primary_metric": "macro_auc",
+      "metrics": {
+        "macro_auc": {"higher_is_better": true, "coefficient": 1.0},
+        "macro_f1": {"higher_is_better": true, "coefficient": 0.8},
+        "micro_auc": {"higher_is_better": true, "coefficient": 0.3},
+        "micro_f1": {"higher_is_better": true, "coefficient": 0.3},
+        "prediction_rate_std": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "fedavg": {
+          "type": "baseline",
+          "macro_auc": 78.92,
+          "macro_f1": 31.17,
+          "micro_auc": 77.62,
+          "micro_f1": 35.07,
+          "prediction_rate_std": 0.0
+        },
+        "fednca_ml": {
+          "type": "proposed",
+          "macro_auc": 83.8,
+          "macro_f1": 38.09,
+          "micro_auc": 78.9,
+          "micro_f1": 41.6,
+          "prediction_rate_std": 0.0
+        }
+      }
+    },
     "cifar10_ablation_beta05_gamma05": {
       "description": "CIFAR-10 component ablation from Appendix Table 7, beta=0.5 and gamma=0.5.",
-      "weight": 0.3,
+      "weight": 0.2,
       "primary_metric": "macro_auc",
       "metrics": {
         "macro_auc": {"higher_is_better": true, "coefficient": 1.0},
