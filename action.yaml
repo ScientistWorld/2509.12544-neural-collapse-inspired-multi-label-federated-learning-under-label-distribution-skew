@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: method_runs
-notes: "Audit found the beta=0.1 FedAvg baseline artifact used 80 rounds while FedNCA-ML used 100. Rerun FedAvg for 100 rounds and regenerate scores to verify the core-claim comparison fairly."
+milestone: core_claim
+notes: "Matched 100-round beta=0.1 rerun completed and validation passed. FedNCA-ML improves class-wise macro-AUC and macro-F1 over FedAvg under stronger skew; beta=0.5 remains below baseline, so milestone is core_claim."

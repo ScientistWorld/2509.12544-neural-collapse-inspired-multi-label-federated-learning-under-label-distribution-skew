@@ -58,10 +58,14 @@
 - Beta=0.5 main FedAvg: macro-AUC 82.77, macro-F1 39.42, micro-AUC 83.00, micro-F1 45.08.
 - Beta=0.5 main FedNCA-ML: macro-AUC 81.93, macro-F1 39.03, micro-AUC 81.19, micro-F1 37.13.
 - This completes all declared scoring targets. The additional beta=0.5 setting does not reproduce the paper's improvement over FedAvg, so the final milestone remains `core_claim` based on the successful stronger-skew beta=0.1 result.
+- Continuing audit found the saved beta=0.1 FedAvg artifact used 80 rounds while the FedNCA-ML artifact used 100 rounds. The unsupported placeholder `prediction_rate_std` metric was also removed from scoring because it was not reported by the paper.
+- GPU job `dbaac0e6-756` reran beta=0.1 FedAvg for 100 rounds and regenerated `scoring/scores.json`.
+- Matched 100-round beta=0.1 FedAvg: macro-AUC 79.66, macro-F1 37.51, micro-AUC 79.96, micro-F1 42.64.
+- Matched 100-round beta=0.1 FedNCA-ML: macro-AUC 81.86, macro-F1 42.62, micro-AUC 81.65, micro-F1 39.62.
+- Under matched rounds, FedNCA-ML still improves the paper's class-wise macro-AUC and macro-F1 on the stronger skew setting, restoring `core_claim`. It does not improve micro-F1, and the beta=0.5 settings still do not justify a higher milestone.
 
 ## Remaining
 
-- Audit follow-up job pending: rerun the `beta=0.1, gamma=0.5` FedAvg baseline for 100 rounds so it exactly matches the final FedNCA-ML round count. The previous artifact used 80 rounds.
 - Higher milestones would require diagnosing why the final method underperforms FedAvg at beta=0.5, especially the lower micro-F1.
 - A likely next direction is tuning the loss weights or decision thresholds while keeping the ETF/LADM/FedNCA computation unchanged.
 
@@ -79,7 +83,7 @@
 - Earlier runs used sample-weighted server averaging for FedNCA-ML. The paper describes FedAvg as weighted in the background, but Algorithm 1 for FedNCA-ML explicitly aggregates with `1/K`; `method/train.py` now exposes `--aggregation` and `scripts/method.sh` defaults the proposed method to uniform aggregation.
 - The initial ResNet-18 encoder used the ImageNet stem, leaving too few final spatial tokens on CIFAR-10 for label-aware attention to meaningfully disentangle class-specific features. The encoder now uses a common CIFAR ResNet-18 stem while preserving the paper's backbone family and downstream LADM/ETF computations.
 - Removing the extra post-LADM `LayerNorm` after the CIFAR stem correction was necessary to reproduce the class-wise gains; it matches the paper's Eq. 9 direct dot-product classifier.
-- Continuing audit found two packaging/scoring issues to fix before restoring `core_claim`: the beta=0.1 FedAvg artifact used 80 rounds while the FedNCA-ML artifact used 100, and `prediction_rate_std` had been added as an invented constraint metric with placeholder paper values. `scripts/run.sh` now reruns the 100-round FedAvg baseline, and the unsupported placeholder metric has been removed from `reference.json`, `scores.json`, `eval/metrics.py`, and target documentation.
+- Continuing audit found two packaging/scoring issues before restoring `core_claim`: the beta=0.1 FedAvg artifact used 80 rounds while the FedNCA-ML artifact used 100, and `prediction_rate_std` had been added as an invented constraint metric with placeholder paper values. The 100-round FedAvg rerun completed in job `dbaac0e6-756`, and the unsupported placeholder metric has been removed from `reference.json`, `scores.json`, `eval/metrics.py`, and target documentation.
 
 ## Deviations from Paper
 
