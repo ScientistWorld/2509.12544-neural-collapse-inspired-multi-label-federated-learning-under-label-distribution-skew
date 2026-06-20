@@ -56,7 +56,7 @@ The benchmark reports macro AUC, macro F1, micro AUC, and micro F1 in percent. M
 
 ## Baselines and Targets
 
-The main reference is the paper's multi-label CIFAR-10 setting with 10 clients, Dirichlet beta 0.5, and class presence ratio gamma 0.5. The baseline is FedAvg. The proposed target is the paper's reported FedNCA-ML result in Table 1, with component-ablation targets from Appendix Table 7.
+The main reference is the paper's multi-label CIFAR-10 setting with 10 clients, Dirichlet beta 0.5, and class presence ratio gamma 0.5. Reference results include a standard federated baseline, the paper's reported method, and component-ablation targets from the paper's appendix.
 
 ## Evaluation Protocol
 
@@ -305,6 +305,31 @@ Methods write `.npz` prediction artifacts containing `y_true`, `y_score`, `exper
 - Implemented and ran the paper's FedNCA-ML computation on scaled multi-label CIFAR-10: ResNet-18 spatial encoder, fixed simplex ETF query/classifier, LADM cross-attention, BCE, negative rejection, positive prototype contrastive loss, and federated client aggregation.
 - Matched 100-round beta=0.1, gamma=0.5 comparison supports the central class-wise claim: FedNCA-ML improves over FedAvg on macro-AUC (81.86 vs. 79.66) and macro-F1 (42.62 vs. 37.51).
 - Packaged reusable data generation, method scripts, baseline script, evaluation artifacts, and scoring documentation.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 16 total (16 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-20 10:19] - core_claim
+- Continuing audit verified that the method implementation contains the paper's actual FedNCA-ML computation: fixed simplex ETF prototypes, class-query attention over spatial image tokens, direct ETF logits, BCE plus negative rejection and positive prototype contrastive losses, and federated client aggregation.
+- `eval/` remains independent from `method/`, reads saved prediction artifacts, and `python validate.py --compare` passes.
+- Restored `core_claim` based on the matched 100-round beta=0.1, gamma=0.5 comparison where FedNCA-ML improves over FedAvg on macro-AUC (81.86 vs. 79.66) and macro-F1 (42.62 vs. 37.51).
+
+### [2026-06-20 10:20] - core_claim
+- Implemented and ran the paper's FedNCA-ML computation on scaled multi-label CIFAR-10: ResNet-18 spatial encoder, fixed simplex ETF query/classifier, LADM cross-attention, BCE, negative rejection, positive prototype contrastive loss, and federated client aggregation.
+- Matched 100-round beta=0.1, gamma=0.5 comparison supports the central class-wise claim: FedNCA-ML improves over FedAvg on macro-AUC (81.86 vs. 79.66) and macro-F1 (42.62 vs. 37.51).
+- Packaged reusable data generation, method scripts, baseline script, evaluation artifacts, and scoring documentation.
+
+### [2026-06-20 10:46] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Tightened method-agnostic documentation, regenerated `scoring/scores.json` with all declared guardrail metrics, and verified the CIFAR-10 download URL.
+- `python validate.py --compare` passes; remaining train/test evaluator warnings were manually checked as artifact-splitting false positives.
 
 </details>
 
