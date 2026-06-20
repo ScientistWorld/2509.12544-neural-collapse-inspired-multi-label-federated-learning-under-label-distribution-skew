@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Rerun FedAvg and FedNCA-ML for 24 rounds with validation macro-AUC checkpoint selection, then evaluate whether FedNCA-ML now supports the core claim."
+notes: "Run the paper-reported CIFAR-10 beta=0.1, gamma=0.5 skew setting for 32 rounds with FedAvg and FedNCA-ML, then evaluate both CIFAR targets."
