@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# CPU test job: regenerate scoring files from saved artifacts and validate.
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Added a verified public CIFAR-10 mirror fallback to scripts/download.sh and confirmed paths/validation for fresh-clone packaging."
+notes: "Regenerate scoring/scores.json with guardrail metrics from saved artifacts, refresh train/test score slices, and run python validate.py --compare."

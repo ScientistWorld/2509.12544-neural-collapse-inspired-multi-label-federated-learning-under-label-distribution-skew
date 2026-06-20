@@ -13,5 +13,17 @@ set -e
 
 cd /home/user
 
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+artifacts=(
+  outputs/fedavg/cifar10_beta05_gamma05__fedavg.npz
+  outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz
+  outputs/fedavg/cifar10_beta01_gamma05__fedavg.npz
+  outputs/fednca_ml/cifar10_beta01_gamma05__fednca_ml.npz
+  outputs/fedavg/cifar10_ablation_beta05_gamma05__fedavg.npz
+  outputs/fednca_no_reg/cifar10_ablation_beta05_gamma05__fednca_no_reg.npz
+  outputs/fednca_ml/cifar10_ablation_beta05_gamma05__fednca_ml.npz
+)
+
+bash scripts/evaluate.sh "${artifacts[@]}"
+bash scripts/evaluate_train.sh "${artifacts[@]}"
+bash scripts/evaluate_test.sh "${artifacts[@]}"
+python validate.py --compare
