@@ -1,8 +1,9 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+# This iteration writes files only — do NOT submit compute jobs.
+# Once you set action to 'done', STOP immediately.
+# Do NOT sleep, poll, or wait. The system reads this file
+# only after your turn ends.
+action: pending
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Continuing audit restored core_claim: the implementation is the paper's FedNCA-ML algorithm, evaluation is independent and validate.py --compare passes. Matched 100-round beta=0.1 CIFAR-10 results support the class-wise claim; beta=0.5 gaps prevent a higher milestone."
+notes: ""
