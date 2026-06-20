@@ -39,6 +39,8 @@ class ResNetSpatialEncoder(nn.Module):
     def __init__(self, embed_dim: int):
         super().__init__()
         net = resnet18(weights=None)
+        net.conv1 = nn.Conv2d(3, 64, kernel_size=3, stride=1, padding=1, bias=False)
+        net.maxpool = nn.Identity()
         self.stem = nn.Sequential(
             net.conv1,
             net.bn1,

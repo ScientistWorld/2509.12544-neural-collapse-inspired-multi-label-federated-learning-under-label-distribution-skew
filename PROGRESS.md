@@ -39,10 +39,13 @@
 - GPU job `54d836c9-35e` continued FedNCA-ML from the corrected-split checkpoint.
 - Continued corrected-split Beta=0.1 FedNCA-ML: macro-AUC 75.73, macro-F1 45.67, micro-AUC 76.21, micro-F1 45.45.
 - Longer training preserved the F1 advantage and improved macro-AUC by 1.22 points, but still did not exceed the corrected FedAvg macro-AUC.
+- GPU job `cadfd558-fe0` ran FedNCA-ML from scratch with uniform client aggregation, matching Algorithm 1.
+- Uniform-aggregation Beta=0.1 FedNCA-ML: macro-AUC 75.64, macro-F1 45.10, micro-AUC 76.31, micro-F1 44.43.
+- Uniform aggregation alone did not close the macro-AUC gap. A method-fidelity issue was then identified: the inherited ResNet-18 used the ImageNet 7x7/stride-2 stem and max-pooling on 32x32 CIFAR images, collapsing the final spatial map too aggressively for LADM class-query attention. `method/model.py` now uses a CIFAR-style 3x3/stride-1 stem without max-pooling while keeping the same ResNet-18/LADM/ETF procedure.
 
 ## Remaining
 
-- Run FedNCA-ML with uniform client aggregation, matching Algorithm 1's `1/K` model aggregation, to test whether the weighted aggregation used so far was suppressing the macro-AUC gain.
+- Run a paired FedAvg/FedNCA-ML comparison with the corrected CIFAR-style ResNet-18 stem.
 - Add the CIFAR ablation experiment if budget remains.
 
 ## Issues
@@ -57,6 +60,7 @@
 - The original implementation inserted a `LayerNorm` between LADM and the ETF classifier/regularizers. A no-`LayerNorm` variant was tested because the paper equations compute logits directly from `h_ic`, but it was worse on the reproduced setting, so `LayerNorm` is restored as a stabilizing implementation detail.
 - The initial Dirichlet client split redrew proportions independently for every sample, which weakens persistent label skew. `data/multilabel_cifar.py` now draws fixed per-class client proportions and assigns samples from those stable distributions.
 - Earlier runs used sample-weighted server averaging for FedNCA-ML. The paper describes FedAvg as weighted in the background, but Algorithm 1 for FedNCA-ML explicitly aggregates with `1/K`; `method/train.py` now exposes `--aggregation` and `scripts/method.sh` defaults the proposed method to uniform aggregation.
+- The initial ResNet-18 encoder used the ImageNet stem, leaving too few final spatial tokens on CIFAR-10 for label-aware attention to meaningfully disentangle class-specific features. The encoder now uses a common CIFAR ResNet-18 stem while preserving the paper's backbone family and downstream LADM/ETF computations.
 
 ## Deviations from Paper
 

@@ -56,4 +56,9 @@
 - FedNCA-ML improved to macro-AUC 75.73 and macro-F1 45.67, but still trailed the corrected FedAvg macro-AUC of 76.32.
 - Added an explicit aggregation switch after checking Algorithm 1, which uses uniform `1/K` aggregation for FedNCA-ML. Prepared a fresh uniform-aggregation run rather than continuing a weighted checkpoint.
 
+### [2026-06-20 10:24] - method_runs
+- GPU job `cadfd558-fe0` completed with exit code 0 using uniform FedNCA-ML aggregation from scratch.
+- FedNCA-ML reached macro-AUC 75.64 and macro-F1 45.10; it still beats FedAvg on F1 but does not beat the corrected FedAvg macro-AUC.
+- Identified and fixed a backbone fidelity issue: the ResNet-18 encoder used the ImageNet stem on CIFAR-10, collapsing the spatial map needed by LADM. Prepared a paired rerun with a CIFAR-style ResNet-18 stem.
+
 ## Stop Justification
