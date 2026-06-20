@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Larger CIFAR-10 run: FedAvg and FedNCA-ML for 16 communication rounds with more composite samples, then evaluate and compare against reference."
+notes: "Rerun FedAvg and FedNCA-ML for 24 rounds with validation macro-AUC checkpoint selection, then evaluate whether FedNCA-ML now supports the core claim."
