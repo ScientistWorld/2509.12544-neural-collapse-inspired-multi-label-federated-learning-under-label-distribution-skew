@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Run the packaged scaled CIFAR reproduction end-to-end.
 #
 # This script runs inside the compute container and should call
 # scripts/baseline.sh and scripts/method.sh to run baselines and
@@ -10,9 +10,9 @@
 #   - Data and models are downloaded (via scripts/download.sh)
 #   - Working directory is /home/user
 #
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# This is the standard reproduction loop for this gym. It preserves the
+# paper's training/evaluation procedure while using the scaled CIFAR sample
+# counts documented in PROGRESS.md, so it is not an exact full-table run.
 
 set -e
 
