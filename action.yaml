@@ -2,8 +2,7 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Improvements: stratified multi-label train/test split, added calibration/cardinality/worst-class guardrail metrics, fixed stale train-score artifact filtering, added handoff notes. Notes: runtime runner should verify probability-scale y_score and class coverage."
+notes: "Run CPU train/test split scoring over existing final prediction artifacts; populate scores_train.json and scores_test.json."
