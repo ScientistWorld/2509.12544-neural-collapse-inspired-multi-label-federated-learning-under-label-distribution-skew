@@ -16,4 +16,8 @@
 
 set -e
 
-uv pip install --system torch torchvision scikit-learn numpy
+uv pip install --system \
+  torch==2.12.1 \
+  torchvision==0.27.1 \
+  scikit-learn==1.9.0 \
+  numpy==2.4.6

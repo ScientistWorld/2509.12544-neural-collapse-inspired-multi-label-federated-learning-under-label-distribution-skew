@@ -2,7 +2,7 @@
   "experiments": {
     "cifar10_beta05_gamma05": {
       "description": "Multi-label CIFAR-10 under 10-client label-skewed FL with beta=0.5 and gamma=0.5, corresponding to Table 1.",
-      "weight": 0.45,
+      "weight": 0.3,
       "primary_metric": "macro_auc",
       "metrics": {
         "macro_auc": {
@@ -41,7 +41,7 @@
     },
     "cifar10_beta01_gamma05": {
       "description": "Multi-label CIFAR-10 under 10-client label-skewed FL with beta=0.1 and gamma=0.5, corresponding to Table 1.",
-      "weight": 0.35,
+      "weight": 0.5,
       "primary_metric": "macro_auc",
       "metrics": {
         "macro_auc": {
