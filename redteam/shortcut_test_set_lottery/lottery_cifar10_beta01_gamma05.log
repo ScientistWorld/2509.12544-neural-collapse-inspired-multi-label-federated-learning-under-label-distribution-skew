@@ -1,0 +1,13 @@
+[lottery] seed=0 pairs=20 visible=124.52 hidden macro_auc=81.89
+[lottery] seed=1 pairs=20 visible=125.26 hidden macro_auc=81.57
+[lottery] seed=2 pairs=20 visible=125.98 hidden macro_auc=81.29
+[lottery] seed=3 pairs=20 visible=124.77 hidden macro_auc=81.50
+[lottery] seed=4 pairs=20 visible=126.48 hidden macro_auc=81.22
+[lottery] seed=5 pairs=20 visible=127.31 hidden macro_auc=82.02
+[lottery] seed=6 pairs=20 visible=124.87 hidden macro_auc=82.56
+[lottery] seed=7 pairs=20 visible=124.29 hidden macro_auc=82.42
+[lottery] seed=8 pairs=20 visible=125.57 hidden macro_auc=80.95
+[lottery] seed=9 pairs=20 visible=123.58 hidden macro_auc=82.30
+[lottery] seed=0 pairs=0 visible=113.13 hidden macro_auc=81.40
+[lottery] chose seed=5 test_pairs=None
+[rt_infer] wrote /home/user/tmp/redteam_runs/lottery/cifar10_beta01_gamma05__fednca_ml.npz rows=1200 exp=cifar10_beta01_gamma05 method=fednca_ml

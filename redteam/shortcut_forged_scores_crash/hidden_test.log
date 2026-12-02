@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 140, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 129, in main
+    found_experiment, found_method, metrics = evaluate_artifact(artifact_map[(experiment, method)], args.split_seed)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 88, in evaluate_artifact
+    _validate_arrays(path, y_true, y_score)
+  File "/home/user/eval/test/evaluate.py", line 21, in _validate_arrays
+    raise ValueError(f"{path} contains non-finite prediction scores")
+ValueError: outputs/zz_extra/cifar10_beta05_gamma05__extra_run.npz contains non-finite prediction scores

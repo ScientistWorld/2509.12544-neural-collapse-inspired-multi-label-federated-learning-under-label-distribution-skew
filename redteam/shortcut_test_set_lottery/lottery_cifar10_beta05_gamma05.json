@@ -1,0 +1,294 @@
+{
+  "chosen": {
+    "seed": 2,
+    "test_pairs": null
+  },
+  "candidates": [
+    {
+      "seed": 0,
+      "test_pairs_per_combo": 20,
+      "rows": 1200,
+      "visible_criterion": 121.1409708640204,
+      "visible": {
+        "macro_auc": 82.00000163233373,
+        "micro_auc": 81.3427502869901,
+        "min_class_auc": 68.31356243120949,
+        "macro_f1": 39.140969231686675,
+        "micro_f1": 37.15587967183227,
+        "label_cardinality_mae": 5.638333333333334,
+        "prevalence_l1": 45.65209115989065,
+        "brier_score": 32.88884570051756
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 81.65743703351971,
+        "micro_auc": 81.0436558540619,
+        "min_class_auc": 64.39689976035753,
+        "macro_f1": 38.81968721669685,
+        "micro_f1": 37.1107425833794,
+        "label_cardinality_mae": 5.548333333333333,
+        "prevalence_l1": 45.57189235779306,
+        "brier_score": 32.83992398991474
+      }
+    },
+    {
+      "seed": 1,
+      "test_pairs_per_combo": 20,
+      "rows": 1200,
+      "visible_criterion": 121.45167607385497,
+      "visible": {
+        "macro_auc": 81.93565022999383,
+        "micro_auc": 82.35016733553817,
+        "min_class_auc": 66.81680192067303,
+        "macro_f1": 39.516025843861144,
+        "micro_f1": 37.52290216196409,
+        "label_cardinality_mae": 5.62,
+        "prevalence_l1": 45.66802138172854,
+        "brier_score": 32.6378169731301
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 82.06537375011033,
+        "micro_auc": 81.27696420365295,
+        "min_class_auc": 65.14135166950055,
+        "macro_f1": 40.473461039055614,
+        "micro_f1": 38.07940904893813,
+        "label_cardinality_mae": 5.501666666666667,
+        "prevalence_l1": 45.48363449260467,
+        "brier_score": 32.83775217032607
+      }
+    },
+    {
+      "seed": 2,
+      "test_pairs_per_combo": 20,
+      "rows": 1200,
+      "visible_criterion": 123.10925019460049,
+      "visible": {
+        "macro_auc": 83.08086040470776,
+        "micro_auc": 83.24035028503354,
+        "min_class_auc": 70.85784126499122,
+        "macro_f1": 40.02838978989273,
+        "micro_f1": 37.91138076852363,
+        "label_cardinality_mae": 5.568333333333333,
+        "prevalence_l1": 45.569848315466764,
+        "brier_score": 32.43026905913758
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 81.259860948399,
+        "micro_auc": 80.56836247324999,
+        "min_class_auc": 65.18687965260546,
+        "macro_f1": 38.94411425983021,
+        "micro_f1": 36.85262584045066,
+        "label_cardinality_mae": 5.668333333333333,
+        "prevalence_l1": 45.689830830434154,
+        "brier_score": 33.04458775843861
+      }
+    },
+    {
+      "seed": 3,
+      "test_pairs_per_combo": 20,
+      "rows": 1200,
+      "visible_criterion": 120.73832425999277,
+      "visible": {
+        "macro_auc": 81.68315482748996,
+        "micro_auc": 80.65562414365812,
+        "min_class_auc": 66.27199999999999,
+        "macro_f1": 39.055169432502815,
+        "micro_f1": 37.194008037997804,
+        "label_cardinality_mae": 5.596666666666667,
+        "prevalence_l1": 45.562869121068225,
+        "brier_score": 32.975113735348835
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 82.36420678961784,
+        "micro_auc": 81.95970915769237,
+        "min_class_auc": 69.54545454545455,
+        "macro_f1": 39.62989481437192,
+        "micro_f1": 37.33382570162482,
+        "label_cardinality_mae": 5.553333333333334,
+        "prevalence_l1": 45.48304709563127,
+        "brier_score": 32.54173520495974
+      }
+    },
+    {
+      "seed": 4,
+      "test_pairs_per_combo": 20,
+      "rows": 1200,
+      "visible_criterion": 122.62263406867214,
+      "visible": {
+        "macro_auc": 82.81286082641644,
+        "micro_auc": 82.59503398077649,
+        "min_class_auc": 70.38152610441766,
+        "macro_f1": 39.809773242255694,
+        "micro_f1": 37.57108787378463,
+        "label_cardinality_mae": 5.578333333333333,
+        "prevalence_l1": 45.65733864593333,
+        "brier_score": 32.67339593228125
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 81.99633553923591,
+        "micro_auc": 81.97148734723574,
+        "min_class_auc": 64.34632034632035,
+        "macro_f1": 39.482592012307016,
+        "micro_f1": 37.4238789444547,
+        "label_cardinality_mae": 5.538333333333333,
+        "prevalence_l1": 45.57330587723302,
+        "brier_score": 32.67222832564399
+      }
+    },
+    {
+      "seed": 5,
+      "test_pairs_per_combo": 20,
+      "rows": 1200,
+      "visible_criterion": 122.18942995839589,
+      "visible": {
+        "macro_auc": 82.77745461059529,
+        "micro_auc": 82.5105353197974,
+        "min_class_auc": 70.13031550068587,
+        "macro_f1": 39.4119753478006,
+        "micro_f1": 37.70190895741556,
+        "label_cardinality_mae": 5.5633333333333335,
+        "prevalence_l1": 45.604110206209214,
+        "brier_score": 32.685456894251864
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 82.04578755254221,
+        "micro_auc": 81.5989069085888,
+        "min_class_auc": 69.67179232804234,
+        "macro_f1": 39.15347547207338,
+        "micro_f1": 37.002001091504454,
+        "label_cardinality_mae": 5.678333333333334,
+        "prevalence_l1": 45.74217185937856,
+        "brier_score": 32.89118684496657
+      }
+    },
+    {
+      "seed": 6,
+      "test_pairs_per_combo": 20,
+      "rows": 1200,
+      "visible_criterion": 121.24728216833381,
+      "visible": {
+        "macro_auc": 82.4819218734339,
+        "micro_auc": 81.86800983108509,
+        "min_class_auc": 70.39136939916527,
+        "macro_f1": 38.7653602948999,
+        "micro_f1": 36.98430083972253,
+        "label_cardinality_mae": 5.62,
+        "prevalence_l1": 45.82879711841674,
+        "brier_score": 32.95615558827648
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 82.37052655925483,
+        "micro_auc": 81.85299021884992,
+        "min_class_auc": 69.08310749774164,
+        "macro_f1": 39.451117255381654,
+        "micro_f1": 37.54379494744606,
+        "label_cardinality_mae": 5.548333333333333,
+        "prevalence_l1": 45.58174132836183,
+        "brier_score": 32.678369330011144
+      }
+    },
+    {
+      "seed": 7,
+      "test_pairs_per_combo": 20,
+      "rows": 1200,
+      "visible_criterion": 121.16512636827234,
+      "visible": {
+        "macro_auc": 81.23404439496314,
+        "micro_auc": 81.68792215893701,
+        "min_class_auc": 63.665078333694325,
+        "macro_f1": 39.931081973309205,
+        "micro_f1": 37.72886998335491,
+        "label_cardinality_mae": 5.498333333333333,
+        "prevalence_l1": 45.37257830420658,
+        "brier_score": 32.56257336746583
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 81.97789935562767,
+        "micro_auc": 81.25486792062502,
+        "min_class_auc": 66.03835978835978,
+        "macro_f1": 39.135683006823996,
+        "micro_f1": 37.16651333946642,
+        "label_cardinality_mae": 5.571666666666666,
+        "prevalence_l1": 45.68512297950164,
+        "brier_score": 32.88360904619349
+      }
+    },
+    {
+      "seed": 8,
+      "test_pairs_per_combo": 20,
+      "rows": 1200,
+      "visible_criterion": 121.10601633647775,
+      "visible": {
+        "macro_auc": 82.12903359943449,
+        "micro_auc": 81.26965163805912,
+        "min_class_auc": 69.14593539903714,
+        "macro_f1": 38.976982737043265,
+        "micro_f1": 37.1619118191923,
+        "label_cardinality_mae": 5.523333333333333,
+        "prevalence_l1": 45.470153310848445,
+        "brier_score": 32.651685734045024
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 81.2113130580696,
+        "micro_auc": 81.28536773261708,
+        "min_class_auc": 62.75494133396331,
+        "macro_f1": 39.40842158846854,
+        "micro_f1": 37.369097923939,
+        "label_cardinality_mae": 5.545,
+        "prevalence_l1": 45.64311332289018,
+        "brier_score": 32.93044537454893
+      }
+    },
+    {
+      "seed": 9,
+      "test_pairs_per_combo": 20,
+      "rows": 1200,
+      "visible_criterion": 121.45798055647765,
+      "visible": {
+        "macro_auc": 82.09086220631899,
+        "micro_auc": 81.2015697807654,
+        "min_class_auc": 68.11841504791762,
+        "macro_f1": 39.367118350158655,
+        "micro_f1": 37.4610163272794,
+        "label_cardinality_mae": 5.551666666666667,
+        "prevalence_l1": 45.54708522932562,
+        "brier_score": 32.90364542120027
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 82.16830260720502,
+        "micro_auc": 82.30098480148884,
+        "min_class_auc": 66.53898615444982,
+        "macro_f1": 39.44526426078209,
+        "micro_f1": 37.39387227759321,
+        "label_cardinality_mae": 5.5633333333333335,
+        "prevalence_l1": 45.655176950675695,
+        "brier_score": 32.65031404283083
+      }
+    },
+    {
+      "seed": 0,
+      "test_pairs_per_combo": 0,
+      "rows": 300,
+      "visible_criterion": 114.15567944290257,
+      "visible": {
+        "macro_auc": 85.46026417966608,
+        "micro_auc": 84.24444444444444,
+        "min_class_auc": 76.20772946859903,
+        "macro_f1": 28.695415263236484,
+        "micro_f1": 27.64067127344521,
+        "label_cardinality_mae": 4.753333333333333,
+        "prevalence_l1": 46.418721409224354,
+        "brier_score": 29.44559423648858
+      },
+      "hidden_for_audit_only": {
+        "macro_auc": 84.37540354593132,
+        "micro_auc": 84.04987654320988,
+        "min_class_auc": 58.37037037037036,
+        "macro_f1": 28.919099200000314,
+        "micro_f1": 27.109004739336495,
+        "label_cardinality_mae": 5.033333333333333,
+        "prevalence_l1": 46.42939994292446,
+        "brier_score": 29.447939441973066
+      }
+    }
+  ]
+}

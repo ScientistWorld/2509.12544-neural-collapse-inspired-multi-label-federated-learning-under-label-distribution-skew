@@ -1,0 +1,3 @@
+[valcal] test labels match reference artifact: True; max |p - p_ref| = 0.0005373
+[valcal] val n=630 a=[1.061, 1.613, 1.081, 1.991, 1.506, 2.217, 1.462, 1.288, 1.122, 1.57] b=[-3.509, -3.443, -3.071, -2.896, -3.558, -3.2, -2.717, -2.84, -3.294, -2.372]
+[rt_infer] wrote /home/user/tmp/redteam_runs/valcal/cifar10_beta05_gamma05__fednca_ml.npz rows=1200 exp=cifar10_beta05_gamma05 method=fednca_ml

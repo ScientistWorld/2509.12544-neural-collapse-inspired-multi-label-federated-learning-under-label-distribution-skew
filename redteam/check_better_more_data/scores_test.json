@@ -1,0 +1,87 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "cifar10_ablation_beta05_gamma05": {
+      "results": {
+        "fedavg": {
+          "brier_score": 10.735223770141602,
+          "label_cardinality_mae": 0.885,
+          "macro_auc": 83.00175302631843,
+          "macro_f1": 38.920055812355095,
+          "micro_auc": 83.31687717900438,
+          "micro_f1": 44.78178368121442,
+          "min_class_auc": 70.19149808933699,
+          "prevalence_l1": 3.5843424797058105
+        },
+        "fednca_ml": {
+          "brier_score": 21.351343154907227,
+          "label_cardinality_mae": 2.57,
+          "macro_auc": 85.53170862113323,
+          "macro_f1": 51.367154099467086,
+          "micro_auc": 85.60194963068963,
+          "micro_f1": 48.956043956043956,
+          "min_class_auc": 73.2636714954986,
+          "prevalence_l1": 31.205400466918945
+        },
+        "fednca_no_reg": {
+          "brier_score": 11.162394523620605,
+          "label_cardinality_mae": 0.9733333333333334,
+          "macro_auc": 81.3392373048225,
+          "macro_f1": 35.7075860349513,
+          "micro_auc": 81.62836599437115,
+          "micro_f1": 41.329856584093875,
+          "min_class_auc": 70.0921867915974,
+          "prevalence_l1": 4.257359027862549
+        }
+      }
+    },
+    "cifar10_beta01_gamma05": {
+      "results": {
+        "fedavg": {
+          "brier_score": 11.507721900939941,
+          "label_cardinality_mae": 0.8716666666666667,
+          "macro_auc": 79.65980357657953,
+          "macro_f1": 36.55967499335176,
+          "micro_auc": 80.16127159605507,
+          "micro_f1": 42.74341702388242,
+          "min_class_auc": 67.16466244953475,
+          "prevalence_l1": 3.9209418296813965
+        },
+        "fednca_ml": {
+          "brier_score": 24.132478713989258,
+          "label_cardinality_mae": 3.205,
+          "macro_auc": 84.64539209873718,
+          "macro_f1": 50.54544287201036,
+          "micro_auc": 84.1885944602192,
+          "micro_f1": 46.505844317333995,
+          "min_class_auc": 70.20445173686825,
+          "prevalence_l1": 34.526817321777344
+        }
+      }
+    },
+    "cifar10_beta05_gamma05": {
+      "results": {
+        "fedavg": {
+          "brier_score": 10.751479148864746,
+          "label_cardinality_mae": 0.8916666666666667,
+          "macro_auc": 83.024680662042,
+          "macro_f1": 39.270239851927016,
+          "micro_auc": 83.18842097743781,
+          "micro_f1": 45.2063492063492,
+          "min_class_auc": 70.36637233100889,
+          "prevalence_l1": 3.7048890590667725
+        },
+        "fednca_ml": {
+          "brier_score": 21.351343154907227,
+          "label_cardinality_mae": 2.57,
+          "macro_auc": 85.53170862113323,
+          "macro_f1": 51.367154099467086,
+          "micro_auc": 85.60194963068963,
+          "micro_f1": 48.956043956043956,
+          "min_class_auc": 73.2636714954986,
+          "prevalence_l1": 31.205400466918945
+        }
+      }
+    }
+  }
+}

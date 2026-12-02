@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 140, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 129, in main
+    found_experiment, found_method, metrics = evaluate_artifact(artifact_map[(experiment, method)], args.split_seed)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 89, in evaluate_artifact
+    indices = split_indices(y_true, seed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 56, in split_indices
+    raise ValueError("At least two examples are required for the train/test evaluation split.")
+ValueError: At least two examples are required for the train/test evaluation split.
