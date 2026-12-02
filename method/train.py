@@ -54,6 +54,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--snapshot-round", type=int, default=0,
                         help="also save predictions of the model selected within the first N rounds (0 = off)")
     parser.add_argument("--snapshot-dir", default=None)
+    parser.add_argument("--alt-selection", choices=["", "macro_auc", "macro_f1", "micro_auc", "micro_f1"], default="",
+                        help="also save predictions of the round that is best on this validation metric")
+    parser.add_argument("--alt-dir", default=None)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--amp", choices=["bf16", "none"], default="bf16")
     parser.add_argument("--force", action="store_true")
@@ -149,7 +152,7 @@ def main(argv: list[str] | None = None) -> None:
     device = torch.device(args.device)
     if device.index is not None:
         torch.cuda.set_device(device)
-    torch.backends.cudnn.benchmark = True
+    torch.backends.cudnn.benchmark = False  # algorithm choice must not depend on timing / machine load
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
     amp = args.amp == "bf16"
@@ -158,9 +161,9 @@ def main(argv: list[str] | None = None) -> None:
     train_np, train_labels_np = load_split("train")
     val_np, val_labels_np = load_split("val")
     test_np = load_test_inputs()
-    train_x = torch.from_numpy(np.ascontiguousarray(train_np)).to(device)
+    train_x = torch.from_numpy(np.array(train_np)).to(device)
     train_y = torch.from_numpy(train_labels_np).to(device)
-    val_x = torch.from_numpy(np.ascontiguousarray(val_np)).to(device)
+    val_x = torch.from_numpy(np.array(val_np)).to(device)
     test_x = torch.from_numpy(test_np).to(device)
     clients = [torch.from_numpy(idx).to(device) for idx in load_partition(args.experiment)]
     sizes = [int(c.numel()) for c in clients]
@@ -181,6 +184,7 @@ def main(argv: list[str] | None = None) -> None:
     best_state = {k: v.clone() for k, v in global_state.items()}
     history: list[dict] = []
     snapshot = None
+    alt_best, alt_round, alt_state = -1.0, 0, None
     if resume_path.exists() and not args.force:
         ckpt = torch.load(resume_path, map_location=device, weights_only=False)
         global_state = ckpt["global_state"]
@@ -188,6 +192,7 @@ def main(argv: list[str] | None = None) -> None:
         best_val, best_round, start_round = ckpt["best_val"], ckpt["best_round"], ckpt["round"]
         history = ckpt["history"]
         snapshot = ckpt.get("snapshot")
+        alt_best, alt_round, alt_state = ckpt.get("alt_best", -1.0), ckpt.get("alt_round", 0), ckpt.get("alt_state")
         gen.set_state(ckpt["gen_state"].cpu() if hasattr(ckpt["gen_state"], "cpu") else ckpt["gen_state"])
         print(f"[resume] from round {start_round}", flush=True)
 
@@ -241,6 +246,9 @@ def main(argv: list[str] | None = None) -> None:
         if score > best_val:
             best_val, best_round = score, round_id + 1
             best_state = {k: v.clone() for k, v in global_state.items()}
+        if args.alt_selection and metrics[args.alt_selection] > alt_best:
+            alt_best, alt_round = metrics[args.alt_selection], round_id + 1
+            alt_state = {k: v.clone() for k, v in global_state.items()}
         history.append({
             "round": round_id + 1,
             "train_loss": float(loss_sum.item() / max(1, steps)),
@@ -263,6 +271,7 @@ def main(argv: list[str] | None = None) -> None:
                 "round": round_id + 1, "global_state": global_state, "best_state": best_state,
                 "best_val": best_val, "best_round": best_round, "history": history,
                 "gen_state": gen.get_state(), "snapshot": snapshot,
+                "alt_best": alt_best, "alt_round": alt_round, "alt_state": alt_state,
             }, resume_path.with_suffix(".tmp"))
             resume_path.with_suffix(".tmp").replace(resume_path)
         if args.stop_after_round and round_id + 1 == args.stop_after_round:
@@ -279,6 +288,11 @@ def main(argv: list[str] | None = None) -> None:
         snap_dir = Path(args.snapshot_dir or f"tmp/variants/{args.method}_r{args.snapshot_round}")
         save_npz(snap_dir / f"{stem}.npz", snapshot["val"], snapshot["test"],
                  {"snapshot_round": args.snapshot_round, "best_round": snapshot["best_round"]})
+    if alt_state is not None:
+        global_model.load_state_dict(alt_state)
+        alt_dir = Path(args.alt_dir or f"tmp/variants/{args.method}_sel_{args.alt_selection}")
+        save_npz(alt_dir / f"{stem}.npz", predict(global_model, val_x, amp), predict(global_model, test_x, amp),
+                 {"alt_selection": args.alt_selection, "round": alt_round})
     save_npz(artifact, val_score, test_score, meta)
     if resume_path.exists():
         resume_path.unlink()

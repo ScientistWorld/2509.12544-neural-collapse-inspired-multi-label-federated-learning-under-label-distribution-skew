@@ -113,7 +113,7 @@ def main() -> None:
     dev = torch.device(args.device)
     if dev.index is not None:
         torch.cuda.set_device(dev)
-    torch.backends.cudnn.benchmark = True
+    torch.backends.cudnn.benchmark = False
     t0 = time.time()
     train_np, train_y = load_split("train")
     val_np, val_y = load_split("val")

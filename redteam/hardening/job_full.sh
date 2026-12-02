@@ -13,5 +13,7 @@ bash scripts/evaluate.sh > /dev/null
 bash scripts/evaluate_train.sh > /dev/null
 bash scripts/evaluate_test.sh > /dev/null
 bash redteam/hardening/run_checks.sh
+python -m redteam.hardening.collect_runs || true
+grep -h "^\[done\]" logs/queue/*.log > redteam/hardening/results/queue_done.txt || true
 python validate.py --compare || true
 echo "[run] finished $(date)"
