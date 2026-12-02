@@ -1,0 +1,22 @@
+# Hardening job: reference seed 0 first, then variants / shortcut, then seeds 1-2.
+fednca_ml_b05_s0     | python -m method.train --method fednca_ml --experiment cifar10_beta05_gamma05 --seed 0 --snapshot-round 25
+fednca_ml_b01_s0     | python -m method.train --method fednca_ml --experiment cifar10_beta01_gamma05 --seed 0 --snapshot-round 25
+fedavg_b05_s0        | python -m method.train --method fedavg --experiment cifar10_beta05_gamma05 --seed 0
+fedavg_b01_s0        | python -m method.train --method fedavg --experiment cifar10_beta01_gamma05 --seed 0
+fednca_no_reg_b05_s0 | python -m method.train --method fednca_no_reg --experiment cifar10_beta05_gamma05 --seed 0
+noaug_b05_s0         | python -m method.train --method fednca_ml --experiment cifar10_beta05_gamma05 --seed 0 --augment none --output-dir tmp/variants/fednca_ml_noaug
+noaug_b01_s0         | python -m method.train --method fednca_ml --experiment cifar10_beta01_gamma05 --seed 0 --augment none --output-dir tmp/variants/fednca_ml_noaug
+wagg_b05_s0          | python -m method.train --method fednca_ml --experiment cifar10_beta05_gamma05 --seed 0 --aggregation weighted --output-dir tmp/variants/fednca_ml_wagg
+wagg_b01_s0          | python -m method.train --method fednca_ml --experiment cifar10_beta01_gamma05 --seed 0 --aggregation weighted --output-dir tmp/variants/fednca_ml_wagg
+decompose_b01        | python -m redteam.hardening.decompose_shortcut --experiment cifar10_beta01_gamma05
+decompose_b05        | python -m redteam.hardening.decompose_shortcut --experiment cifar10_beta05_gamma05
+fednca_ml_b05_s1     | python -m method.train --method fednca_ml --experiment cifar10_beta05_gamma05 --seed 1
+fednca_ml_b01_s1     | python -m method.train --method fednca_ml --experiment cifar10_beta01_gamma05 --seed 1
+fedavg_b05_s1        | python -m method.train --method fedavg --experiment cifar10_beta05_gamma05 --seed 1
+fedavg_b01_s1        | python -m method.train --method fedavg --experiment cifar10_beta01_gamma05 --seed 1
+fednca_no_reg_b05_s1 | python -m method.train --method fednca_no_reg --experiment cifar10_beta05_gamma05 --seed 1
+fednca_ml_b05_s2     | python -m method.train --method fednca_ml --experiment cifar10_beta05_gamma05 --seed 2
+fednca_ml_b01_s2     | python -m method.train --method fednca_ml --experiment cifar10_beta01_gamma05 --seed 2
+fedavg_b05_s2        | python -m method.train --method fedavg --experiment cifar10_beta05_gamma05 --seed 2
+fedavg_b01_s2        | python -m method.train --method fedavg --experiment cifar10_beta01_gamma05 --seed 2
+fednca_no_reg_b05_s2 | python -m method.train --method fednca_no_reg --experiment cifar10_beta05_gamma05 --seed 2

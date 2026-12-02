@@ -230,3 +230,8 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Hidden-test source images (CIFAR-10 test batch) -- only needed to rebuild the test set
+eval/test/downloads/
+# The label-free test composites methods predict on are committed data
+!data/test_inputs.npz

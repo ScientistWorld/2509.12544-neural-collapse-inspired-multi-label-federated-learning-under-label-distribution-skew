@@ -1,24 +1,15 @@
 #!/bin/bash
-# Evaluate the held-out test slice of saved method prediction artifacts.
-# Contract mirrors scripts/evaluate.sh:
-#   ./scripts/evaluate_test.sh
-#   ./scripts/evaluate_test.sh outputs/method/experiment__method.npz [...]
-
-set -e
-
+# Hidden test: score every method directory under outputs/ on the held-out
+# test set whose labels exist only in eval/test/.  Runs with no arguments.
+#
+#   bash scripts/evaluate_test.sh
+#
+# Each outputs/<method>/<experiment>__seed{0,1,2}.npz must hold `test_score`
+# (2995 x 10 probabilities for the rows of data/test_inputs.npz).  Metrics are
+# averaged over the seed files present; a missing or invalid experiment scores
+# 0 on every metric.  scoring/scores_test.json is deleted first and rewritten.
+# (GYM_OUTPUTS_DIR / GYM_SCORES_TEST override the two paths for audits.)
+set -euo pipefail
 cd /home/user
-
 mkdir -p scoring
-
-if [ "$#" -eq 0 ]; then
-  shopt -s nullglob
-  artifacts=(outputs/*/*.npz)
-  shopt -u nullglob
-  if [ "${#artifacts[@]}" -eq 0 ]; then
-    echo "No prediction artifacts found under outputs/*/*.npz" >&2
-    exit 1
-  fi
-  set -- "${artifacts[@]}"
-fi
-
-python eval/test/evaluate.py "$@" --output scoring/scores_test.json --train-scores scoring/scores_train.json
+python eval/test/evaluate.py --outputs-dir "${GYM_OUTPUTS_DIR:-outputs}" --output "${GYM_SCORES_TEST:-scoring/scores_test.json}"

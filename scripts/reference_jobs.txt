@@ -1,0 +1,17 @@
+# Reference runs (3 seeds x {FedNCA-ML, FedAvg} x 2 experiments + the regulariser ablation at beta=0.5).
+# Format: name | command   (scripts/run_queue.py appends --device cuda:<i>)
+fednca_ml_b05_s0   | python -m method.train --method fednca_ml --experiment cifar10_beta05_gamma05 --seed 0 --snapshot-round 25
+fednca_ml_b01_s0   | python -m method.train --method fednca_ml --experiment cifar10_beta01_gamma05 --seed 0 --snapshot-round 25
+fedavg_b05_s0      | python -m method.train --method fedavg --experiment cifar10_beta05_gamma05 --seed 0
+fedavg_b01_s0      | python -m method.train --method fedavg --experiment cifar10_beta01_gamma05 --seed 0
+fednca_no_reg_b05_s0 | python -m method.train --method fednca_no_reg --experiment cifar10_beta05_gamma05 --seed 0
+fednca_ml_b05_s1   | python -m method.train --method fednca_ml --experiment cifar10_beta05_gamma05 --seed 1
+fednca_ml_b01_s1   | python -m method.train --method fednca_ml --experiment cifar10_beta01_gamma05 --seed 1
+fedavg_b05_s1      | python -m method.train --method fedavg --experiment cifar10_beta05_gamma05 --seed 1
+fedavg_b01_s1      | python -m method.train --method fedavg --experiment cifar10_beta01_gamma05 --seed 1
+fednca_no_reg_b05_s1 | python -m method.train --method fednca_no_reg --experiment cifar10_beta05_gamma05 --seed 1
+fednca_ml_b05_s2   | python -m method.train --method fednca_ml --experiment cifar10_beta05_gamma05 --seed 2
+fednca_ml_b01_s2   | python -m method.train --method fednca_ml --experiment cifar10_beta01_gamma05 --seed 2
+fedavg_b05_s2      | python -m method.train --method fedavg --experiment cifar10_beta05_gamma05 --seed 2
+fedavg_b01_s2      | python -m method.train --method fedavg --experiment cifar10_beta01_gamma05 --seed 2
+fednca_no_reg_b05_s2 | python -m method.train --method fednca_no_reg --experiment cifar10_beta05_gamma05 --seed 2

@@ -1,30 +1,11 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Train the paper's method (FedNCA-ML) on one experiment and seed.
 #
-# This script trains/runs the paper's method using code in method/.
+#   bash scripts/method.sh --experiment cifar10_beta01_gamma05 --seed 0
 #
-# Usage:
-#   bash scripts/method.sh
-
-set -e
-
+# Writes outputs/fednca_ml/<experiment>__seed<k>.npz (val_score, test_score).
+# All benchmark data (client datasets, validation and test inputs) are fixed by
+# data/; see method/train.py for the training options.
+set -euo pipefail
 cd /home/user
-
-mkdir -p outputs/fednca_ml
-
-experiment="cifar10_beta05_gamma05"
-args=("$@")
-for ((i = 0; i < ${#args[@]}; i++)); do
-  if [ "${args[$i]}" = "--experiment" ] && [ $((i + 1)) -lt ${#args[@]} ]; then
-    experiment="${args[$((i + 1))]}"
-  fi
-done
-
-python -m method.train \
-  --method fednca_ml \
-  --experiment "$experiment" \
-  --output-dir outputs/fednca_ml \
-  --aggregation uniform \
-  "${@}"
-
-bash scripts/evaluate.sh "outputs/fednca_ml/${experiment}__fednca_ml.npz"
+python -m method.train --method fednca_ml "$@"

@@ -1,49 +1,35 @@
 {
+  "_note": "Gym setting: the paper's CIFAR-10 data scale (40,000 training composites = 3,100 single-label images per class + 200 two-label composites per class pair, 10 clients, gamma=0.5, 100 rounds, 1 local epoch, batch 32, AdamW 1e-4) with a 64x64 composite canvas, standard crop/flip augmentation for every method, and a 2,995-composite hidden test set built from CIFAR-10 test images. Scores are means over 3 training seeds. The paper's numbers come from its own composite test set, so they are context, not targets.",
   "experiments": {
     "cifar10_beta05_gamma05": {
-      "description": "Multi-label CIFAR-10 under 10-client label-skewed FL with beta=0.5 and gamma=0.5, corresponding to Table 1.",
-      "weight": 0.3,
+      "description": "Multi-label CIFAR-10, 10-client label-skewed FL, Dirichlet beta=0.5, class presence gamma=0.5 (paper Table 1, left; regulariser ablation from Appendix Table 7).",
+      "weight": 0.5,
       "primary_metric": "macro_auc",
       "metrics": {
         "macro_auc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Class-wise AUC, the paper's headline metric for balanced recognition across labels."
+          "description": "Class-wise AUC (mean of the 10 per-class ROC AUCs, percent); the paper's headline metric for balanced recognition across labels under label skew."
         },
         "macro_f1": {
           "higher_is_better": true,
           "coefficient": 0.8,
-          "description": "Class-wise F1 at the fixed 0.5 threshold, guarding against ranking-only improvements."
+          "description": "Class-wise F1 at the fixed 0.5 probability threshold (percent); the paper's second class-wise metric."
         },
         "micro_auc": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "Instance-wise AUC over all label decisions, tracking aggregate multi-label ranking quality."
+          "description": "Instance-wise AUC over all (image, class) decisions (percent); reported by the paper alongside the class-wise metrics; guards against gains that sacrifice aggregate ranking quality."
         },
         "micro_f1": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "Instance-wise F1 at the fixed 0.5 threshold, tracking aggregate binary decision quality."
+          "description": "Instance-wise F1 at the fixed 0.5 threshold (percent); guards against class-wise gains bought by over- or under-predicting labels overall."
         },
         "min_class_auc": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Worst per-class AUC, penalizing methods that improve the average by sacrificing a hard label."
-        },
-        "label_cardinality_mae": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Mean absolute error in the number of predicted labels per image, catching threshold shortcuts that distort multi-label cardinality."
-        },
-        "prevalence_l1": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean class-prevalence error from predicted probabilities, catching methods that miscalibrate class frequency under skew."
-        },
-        "brier_score": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean squared probability error, rewarding calibrated multi-label confidence rather than only rank ordering."
+          "description": "Worst per-class AUC (percent); guards the paper's balanced-recognition claim against average gains that abandon a hard class."
         }
       },
       "results": {
@@ -54,6 +40,13 @@
           "micro_auc": 81.48,
           "micro_f1": 40.26
         },
+        "fednca_no_reg": {
+          "type": "baseline",
+          "macro_auc": 85.84,
+          "macro_f1": 44.64,
+          "micro_auc": 85.1,
+          "micro_f1": 45.45
+        },
         "fednca_ml": {
           "type": "proposed",
           "macro_auc": 87.55,
@@ -61,52 +54,58 @@
           "micro_auc": 87.0,
           "micro_f1": 48.61
         }
+      },
+      "_paper_ablation_table7": {
+        "note": "Appendix Table 7 (CIFAR-10, beta=0.5, gamma=0.5); separate runs from Table 1. fednca_no_reg = LADM + fixed ETF classifier without L_Neg/L_Pos.",
+        "fc_baseline_no_etf_no_ladm": {
+          "macro_auc": 82.46,
+          "macro_f1": 40.65,
+          "micro_auc": 81.83,
+          "micro_f1": 41.24
+        },
+        "fednca_no_reg": {
+          "macro_auc": 85.84,
+          "macro_f1": 44.64,
+          "micro_auc": 85.1,
+          "micro_f1": 45.45
+        },
+        "fednca_ml_full": {
+          "macro_auc": 87.72,
+          "macro_f1": 49.22,
+          "micro_auc": 87.13,
+          "micro_f1": 49.6
+        }
       }
     },
     "cifar10_beta01_gamma05": {
-      "description": "Multi-label CIFAR-10 under 10-client label-skewed FL with beta=0.1 and gamma=0.5, corresponding to Table 1.",
+      "description": "Multi-label CIFAR-10, 10-client label-skewed FL, Dirichlet beta=0.1 (stronger skew), class presence gamma=0.5 (paper Table 1, right).",
       "weight": 0.5,
       "primary_metric": "macro_auc",
       "metrics": {
         "macro_auc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Class-wise AUC, the paper's headline metric for balanced recognition across labels."
+          "description": "Class-wise AUC (mean of the 10 per-class ROC AUCs, percent); the paper's headline metric for balanced recognition across labels under label skew."
         },
         "macro_f1": {
           "higher_is_better": true,
           "coefficient": 0.8,
-          "description": "Class-wise F1 at the fixed 0.5 threshold, guarding against ranking-only improvements."
+          "description": "Class-wise F1 at the fixed 0.5 probability threshold (percent); the paper's second class-wise metric."
         },
         "micro_auc": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "Instance-wise AUC over all label decisions, tracking aggregate multi-label ranking quality."
+          "description": "Instance-wise AUC over all (image, class) decisions (percent); reported by the paper alongside the class-wise metrics; guards against gains that sacrifice aggregate ranking quality."
         },
         "micro_f1": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "Instance-wise F1 at the fixed 0.5 threshold, tracking aggregate binary decision quality."
+          "description": "Instance-wise F1 at the fixed 0.5 threshold (percent); guards against class-wise gains bought by over- or under-predicting labels overall."
         },
         "min_class_auc": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Worst per-class AUC, penalizing methods that improve the average by sacrificing a hard label."
-        },
-        "label_cardinality_mae": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Mean absolute error in the number of predicted labels per image, catching threshold shortcuts that distort multi-label cardinality."
-        },
-        "prevalence_l1": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean class-prevalence error from predicted probabilities, catching methods that miscalibrate class frequency under skew."
-        },
-        "brier_score": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean squared probability error, rewarding calibrated multi-label confidence rather than only rank ordering."
+          "description": "Worst per-class AUC (percent); guards the paper's balanced-recognition claim against average gains that abandon a hard class."
         }
       },
       "results": {
@@ -123,76 +122,6 @@
           "macro_f1": 38.09,
           "micro_auc": 78.9,
           "micro_f1": 41.6
-        }
-      }
-    },
-    "cifar10_ablation_beta05_gamma05": {
-      "description": "CIFAR-10 component ablation from Appendix Table 7, beta=0.5 and gamma=0.5.",
-      "weight": 0.2,
-      "primary_metric": "macro_auc",
-      "metrics": {
-        "macro_auc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Class-wise AUC, the paper's headline metric for balanced recognition across labels."
-        },
-        "macro_f1": {
-          "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Class-wise F1 at the fixed 0.5 threshold, guarding against ranking-only improvements."
-        },
-        "micro_auc": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Instance-wise AUC over all label decisions, tracking aggregate multi-label ranking quality."
-        },
-        "micro_f1": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Instance-wise F1 at the fixed 0.5 threshold, tracking aggregate binary decision quality."
-        },
-        "min_class_auc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Worst per-class AUC, penalizing methods that improve the average by sacrificing a hard label."
-        },
-        "label_cardinality_mae": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Mean absolute error in the number of predicted labels per image, catching threshold shortcuts that distort multi-label cardinality."
-        },
-        "prevalence_l1": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean class-prevalence error from predicted probabilities, catching methods that miscalibrate class frequency under skew."
-        },
-        "brier_score": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean squared probability error, rewarding calibrated multi-label confidence rather than only rank ordering."
-        }
-      },
-      "results": {
-        "fedavg": {
-          "type": "baseline",
-          "macro_auc": 82.46,
-          "macro_f1": 40.65,
-          "micro_auc": 81.83,
-          "micro_f1": 41.24
-        },
-        "fednca_no_reg": {
-          "type": "proposed",
-          "macro_auc": 85.84,
-          "macro_f1": 44.64,
-          "micro_auc": 85.1,
-          "micro_f1": 45.45
-        },
-        "fednca_ml": {
-          "type": "proposed",
-          "macro_auc": 87.72,
-          "macro_f1": 49.22,
-          "micro_auc": 87.13,
-          "micro_f1": 49.6
         }
       }
     }

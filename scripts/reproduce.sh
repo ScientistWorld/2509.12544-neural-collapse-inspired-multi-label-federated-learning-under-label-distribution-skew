@@ -1,43 +1,23 @@
 #!/bin/bash
-# Run the packaged scaled CIFAR reproduction end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the standard reproduction loop for this gym. It preserves the
-# paper's training/evaluation procedure while using the scaled CIFAR sample
-# counts documented in PROGRESS.md, so it is not an exact full-table run.
-
-set -e
-
+# Reproduce the gym's reference end to end (inside the container, no internet):
+#   1. render the canonical training / validation composites (cached under data/downloads/fl_cache);
+#   2. train FedNCA-ML, FedAvg (both experiments) and the no-regulariser ablation
+#      (beta=0.5) for seeds 0, 1, 2 -- 15 runs, one per visible GPU at a time;
+#   3. score them: scoring/scores.json and scores_train.json (validation set),
+#      scoring/scores_test.json (hidden test).
+# Data must already be downloaded (scripts/download.sh).
+set -euo pipefail
 cd /home/user
-
-rounds="${ROUNDS:-100}"
-pairs="${PAIRS_PER_COMBO:-60}"
-singles="${SINGLES_PER_CLASS:-150}"
-test_pairs="${TEST_PAIRS_PER_COMBO:-20}"
-
-bash scripts/baseline.sh fedavg --experiment cifar10_beta05_gamma05 --beta 0.5 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc
-bash scripts/method.sh --experiment cifar10_beta05_gamma05 --beta 0.5 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc
-
-bash scripts/baseline.sh fedavg --experiment cifar10_beta01_gamma05 --beta 0.1 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc
-bash scripts/method.sh --experiment cifar10_beta01_gamma05 --beta 0.1 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc
-
-bash scripts/baseline.sh fedavg --experiment cifar10_ablation_beta05_gamma05 --beta 0.5 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc
-bash scripts/baseline.sh fednca_no_reg --experiment cifar10_ablation_beta05_gamma05 --beta 0.5 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc --aggregation uniform
-bash scripts/method.sh --experiment cifar10_ablation_beta05_gamma05 --beta 0.5 --gamma 0.5 --rounds "$rounds" --pairs-per-combo "$pairs" --singles-per-class "$singles" --test-pairs-per-combo "$test_pairs" --selection-metric macro_auc
-
-bash scripts/evaluate.sh \
-  outputs/fedavg/cifar10_beta05_gamma05__fedavg.npz \
-  outputs/fednca_ml/cifar10_beta05_gamma05__fednca_ml.npz \
-  outputs/fedavg/cifar10_beta01_gamma05__fedavg.npz \
-  outputs/fednca_ml/cifar10_beta01_gamma05__fednca_ml.npz \
-  outputs/fedavg/cifar10_ablation_beta05_gamma05__fedavg.npz \
-  outputs/fednca_no_reg/cifar10_ablation_beta05_gamma05__fednca_no_reg.npz \
-  outputs/fednca_ml/cifar10_ablation_beta05_gamma05__fednca_ml.npz
+python -m data.fl_cifar
+python scripts/run_queue.py scripts/reference_jobs.txt
+bash scripts/evaluate.sh > /dev/null
+bash scripts/evaluate_train.sh > /dev/null
+bash scripts/evaluate_test.sh > /dev/null
+python - <<'PY'
+import json
+for name in ("scores_train", "scores_test"):
+    d = json.load(open(f"scoring/{name}.json"))
+    for exp, e in d["experiments"].items():
+        for m, r in e["results"].items():
+            print(name, exp, m, {k: round(v, 2) for k, v in r.items()})
+PY

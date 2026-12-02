@@ -1,24 +1,14 @@
 #!/bin/bash
-# Evaluate the visible train slice of saved method prediction artifacts.
-# Contract mirrors scripts/evaluate.sh:
-#   ./scripts/evaluate_train.sh
-#   ./scripts/evaluate_train.sh outputs/method/experiment__method.npz [...]
-
-set -e
-
+# Visible evaluation: score every method directory under outputs/ on the
+# labelled validation set (data/recipes/val.json).  Runs with no arguments.
+#
+#   bash scripts/evaluate_train.sh
+#
+# Each outputs/<method>/<experiment>__seed{0,1,2}.npz must hold `val_score`
+# (2995 x 10 probabilities in validation-recipe row order).  Same protocol as
+# the hidden test: metrics averaged over seed files, missing/invalid -> 0.
+# (GYM_OUTPUTS_DIR / GYM_SCORES_TRAIN override the two paths for audits.)
+set -euo pipefail
 cd /home/user
-
 mkdir -p scoring
-
-if [ "$#" -eq 0 ]; then
-  shopt -s nullglob
-  artifacts=(outputs/*/*.npz)
-  shopt -u nullglob
-  if [ "${#artifacts[@]}" -eq 0 ]; then
-    echo "No prediction artifacts found under outputs/*/*.npz" >&2
-    exit 1
-  fi
-  set -- "${artifacts[@]}"
-fi
-
-python eval/train/evaluate.py "$@" --output scoring/scores_train.json
+python eval/train/evaluate.py --outputs-dir "${GYM_OUTPUTS_DIR:-outputs}" --output "${GYM_SCORES_TRAIN:-scoring/scores_train.json}"

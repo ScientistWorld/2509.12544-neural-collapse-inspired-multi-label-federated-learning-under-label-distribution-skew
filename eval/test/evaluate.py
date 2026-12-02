@@ -1,138 +1,135 @@
+"""Hidden test evaluator.
+
+Scores every method directory under ``outputs/`` against test labels that
+exist only in ``eval/test/test_labels.json``.  Nothing the method writes is
+trusted except its raw per-row probabilities:
+
+* a method is a directory ``outputs/<method>/``;
+* for each experiment it may provide ``<experiment>__seed{0,1,2}.npz``, each
+  holding ``test_score`` -- float probabilities of shape (2995, 10) for the
+  rows of ``data/test_inputs.npz`` in their stored order;
+* metrics are computed per seed file and averaged over the seed files present
+  (at most the three seeds above; other files are ignored);
+* a missing experiment, or any seed file that is unreadable, has the wrong
+  shape, or holds non-finite values or values outside [0, 1], scores the
+  experiment as failed: every metric gets its worst value (0);
+* the previous ``scoring/scores_test.json`` is deleted before scoring, so a
+  crash never leaves an old or hand-written file behind.
+"""
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 from sklearn.metrics import f1_score, roc_auc_score
 
+HERE = Path(__file__).resolve().parent
+LABELS_PATH = HERE / "test_labels.json"
 
-DEFAULT_SPLIT_SEED = 250912544
+EXPERIMENTS = ("cifar10_beta05_gamma05", "cifar10_beta01_gamma05")
+SEEDS = (0, 1, 2)
+SCORE_KEY = "test_score"
+THRESHOLD = 0.5
+NUM_CLASSES = 10
+METRICS = ("macro_auc", "macro_f1", "micro_auc", "micro_f1", "min_class_auc")
+WORST = {name: 0.0 for name in METRICS}
 
 
-def _validate_arrays(path: Path, y_true: np.ndarray, y_score: np.ndarray) -> None:
-    if y_true.shape != y_score.shape:
-        raise ValueError(f"{path} has mismatched y_true/y_score shapes: {y_true.shape} vs {y_score.shape}")
-    if y_true.ndim != 2:
-        raise ValueError(f"{path} must contain 2D y_true/y_score arrays, got shape {y_true.shape}")
-    if not np.isfinite(y_score).all():
-        raise ValueError(f"{path} contains non-finite prediction scores")
-
-
-def _class_auc_values(y_true: np.ndarray, y_score: np.ndarray) -> np.ndarray:
-    values = []
-    for class_idx in range(y_true.shape[1]):
-        labels = y_true[:, class_idx]
-        if np.unique(labels).size < 2:
-            continue
-        values.append(roc_auc_score(labels, y_score[:, class_idx]))
-    if not values:
-        raise ValueError("No class has both positive and negative examples in this evaluation slice.")
-    return np.asarray(values, dtype=np.float64)
+def load_labels() -> np.ndarray:
+    payload = json.loads(LABELS_PATH.read_text())
+    labels = np.zeros((len(payload["labels"]), NUM_CLASSES), dtype=np.int64)
+    for row, classes in enumerate(payload["labels"]):
+        labels[row, classes] = 1
+    return labels
 
 
 def compute_metrics(y_true: np.ndarray, y_score: np.ndarray) -> dict[str, float]:
-    y_pred = (y_score >= 0.5).astype(np.int32)
-    class_auc = _class_auc_values(y_true, y_score)
-    label_cardinality_true = y_true.sum(axis=1)
-    label_cardinality_pred = y_pred.sum(axis=1)
+    class_auc = np.asarray([roc_auc_score(y_true[:, c], y_score[:, c]) for c in range(NUM_CLASSES)])
+    y_pred = (y_score >= THRESHOLD).astype(np.int64)
     return {
         "macro_auc": float(100.0 * class_auc.mean()),
-        "micro_auc": float(100.0 * roc_auc_score(y_true, y_score, average="micro")),
-        "min_class_auc": float(100.0 * class_auc.min()),
         "macro_f1": float(100.0 * f1_score(y_true, y_pred, average="macro", zero_division=0)),
+        "micro_auc": float(100.0 * roc_auc_score(y_true.ravel(), y_score.ravel())),
         "micro_f1": float(100.0 * f1_score(y_true, y_pred, average="micro", zero_division=0)),
-        "label_cardinality_mae": float(np.abs(label_cardinality_pred - label_cardinality_true).mean()),
-        "prevalence_l1": float(100.0 * np.abs(y_score.mean(axis=0) - y_true.mean(axis=0)).mean()),
-        "brier_score": float(100.0 * np.square(y_score - y_true).mean()),
+        "min_class_auc": float(100.0 * class_auc.min()),
     }
 
 
-def split_indices(y_true: np.ndarray, seed: int) -> np.ndarray:
-    num_examples = y_true.shape[0]
-    if num_examples < 2:
-        raise ValueError("At least two examples are required for the train/test evaluation split.")
-    target = num_examples // 2
-    scored: list[tuple[str, int]] = []
-    for idx, row in enumerate(y_true.astype(np.int8)):
-        label_bits = "".join(str(int(value)) for value in row)
-        key = hashlib.sha256(f"{seed}:{label_bits}:{idx}".encode("ascii")).hexdigest()
-        scored.append((key, idx))
-    selected = {idx for _, idx in sorted(scored)[:target]}
-    complement = np.asarray([idx for idx in range(num_examples) if idx not in selected], dtype=np.int64)
-    return np.sort(complement)
+def load_scores(path: Path, shape: tuple[int, int]) -> np.ndarray:
+    with np.load(path, allow_pickle=False) as data:
+        if SCORE_KEY not in data.files:
+            raise ValueError(f"missing array '{SCORE_KEY}'")
+        scores = np.asarray(data[SCORE_KEY])
+    if scores.dtype.kind not in "fiu":
+        raise ValueError(f"non-numeric dtype {scores.dtype}")
+    scores = scores.astype(np.float64)
+    if scores.shape != shape:
+        raise ValueError(f"shape {scores.shape}, expected {shape}")
+    if not np.isfinite(scores).all():
+        raise ValueError("non-finite probabilities")
+    if scores.min() < 0.0 or scores.max() > 1.0:
+        raise ValueError("probabilities outside [0, 1]")
+    return scores
 
 
-def artifact_key(path: Path) -> tuple[str, str]:
-    data = np.load(path, allow_pickle=False)
-    return str(data["experiment"].item()), str(data["method"].item())
-
-
-def load_expected_pairs(path: Path) -> set[tuple[str, str]] | None:
-    if not path.exists():
-        return None
-    payload = json.loads(path.read_text())
-    expected: set[tuple[str, str]] = set()
-    for experiment, experiment_payload in payload.get("experiments", {}).items():
-        for method in experiment_payload.get("results", {}):
-            expected.add((experiment, method))
-    return expected
-
-
-def evaluate_artifact(path: Path, seed: int) -> tuple[str, str, dict[str, float]]:
-    data = np.load(path, allow_pickle=False)
-    y_true = np.asarray(data["y_true"])
-    y_score = np.asarray(data["y_score"])
-    _validate_arrays(path, y_true, y_score)
-    indices = split_indices(y_true, seed)
-    experiment = str(data["experiment"].item())
-    method = str(data["method"].item())
-    return experiment, method, compute_metrics(y_true[indices], y_score[indices])
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Evaluate the held-out test slice of saved prediction artifacts.")
-    parser.add_argument("artifacts", nargs="+", help="One or more .npz files written by a method run.")
-    parser.add_argument("--output", default="scoring/scores_test.json")
-    parser.add_argument("--train-scores", default="scoring/scores_train.json")
-    parser.add_argument("--split-seed", type=int, default=DEFAULT_SPLIT_SEED)
-    return parser.parse_args()
+def score_experiment(method_dir: Path, experiment: str, labels: np.ndarray) -> tuple[dict[str, float], dict, str | None]:
+    files = [(seed, method_dir / f"{experiment}__seed{seed}.npz") for seed in SEEDS]
+    files = [(seed, path) for seed, path in files if path.is_file()]
+    if not files:
+        return dict(WORST), {}, "missing: no seed files"
+    per_seed = {}
+    for seed, path in files:
+        try:
+            per_seed[str(seed)] = compute_metrics(labels, load_scores(path, labels.shape))
+        except Exception as exc:  # any unreadable or invalid file fails the experiment
+            return dict(WORST), {}, f"invalid {path.name}: {exc}"
+    mean = {name: float(np.mean([m[name] for m in per_seed.values()])) for name in METRICS}
+    return mean, per_seed, None
 
 
 def main() -> None:
-    args = parse_args()
-    artifact_map: dict[tuple[str, str], Path] = {}
-    for artifact in args.artifacts:
-        path = Path(artifact)
-        key = artifact_key(path)
-        if key in artifact_map:
-            raise ValueError(f"Duplicate artifact for experiment={key[0]!r}, method={key[1]!r}")
-        artifact_map[key] = path
-
-    scored_pairs = set(artifact_map)
-    expected_pairs = load_expected_pairs(Path(args.train_scores))
-    if not scored_pairs:
-        raise ValueError("No experiment/method entries were found to evaluate.")
-
-    if expected_pairs:
-        missing = sorted(expected_pairs - scored_pairs)
-    else:
-        missing = []
-    if missing:
-        missing_text = ", ".join(f"{experiment}/{method}" for experiment, method in missing)
-        raise FileNotFoundError(f"Missing prediction artifacts for train-scored entries: {missing_text}")
-
-    scores: dict[str, object] = {"_slice": "test", "experiments": {}}
-    for experiment, method in sorted(scored_pairs):
-        found_experiment, found_method, metrics = evaluate_artifact(artifact_map[(experiment, method)], args.split_seed)
-        scores["experiments"].setdefault(found_experiment, {"results": {}})
-        scores["experiments"][found_experiment]["results"][found_method] = metrics
+    parser = argparse.ArgumentParser(description="Score every method under outputs/ on the hidden test set.")
+    parser.add_argument("--outputs-dir", default="outputs")
+    parser.add_argument("--output", default="scoring/scores_test.json")
+    args = parser.parse_args()
 
     output = Path(args.output)
+    if output.exists() or output.is_symlink():
+        output.unlink()
+    labels = load_labels()
+
+    outputs_dir = Path(args.outputs_dir)
+    methods = []
+    if outputs_dir.is_dir():
+        methods = sorted(p.name for p in outputs_dir.iterdir() if p.is_dir() and not p.name.startswith((".", "_")))
+
+    scores: dict[str, object] = {
+        "_slice": "test",
+        "_protocol": {
+            "rows": int(labels.shape[0]),
+            "threshold": THRESHOLD,
+            "seeds_averaged": list(SEEDS),
+            "failed_or_missing_value": 0.0,
+        },
+        "_per_seed": {},
+        "_failures": {},
+        "experiments": {experiment: {"results": {}} for experiment in EXPERIMENTS},
+    }
+    for method in methods:
+        for experiment in EXPERIMENTS:
+            metrics, per_seed, failure = score_experiment(outputs_dir / method, experiment, labels)
+            scores["experiments"][experiment]["results"][method] = metrics
+            scores["_per_seed"].setdefault(method, {})[experiment] = per_seed
+            if failure:
+                scores["_failures"].setdefault(method, {})[experiment] = failure
+
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(scores, indent=2, sort_keys=True))
+    tmp = output.with_name(output.name + f".tmp{os.getpid()}")
+    tmp.write_text(json.dumps(scores, indent=2, sort_keys=True))
+    tmp.replace(output)
     print(json.dumps(scores, indent=2, sort_keys=True))
 
 
