@@ -8,7 +8,9 @@ For each experiment e (weight w_e) and scored metric m (coefficient c_m, directi
 where s_e,m is the standard deviation of metric m in experiment e across the honest
 attempts run here (reference, seeds, better/weaker variants, baseline, brute force) --
 a stand-in for "how much it varies across the attempts later ranked on this gym".
-The method compared is the `fednca_ml` entry; a missing entry is reported as MISSING
+`vs rescored` repeats the raw total against check_reference_rescored (the reference's
+own artifacts through the current hidden test), which removes the offset from the stale
+committed scores_test.json.  The method compared is the `fednca_ml` entry; a missing entry is reported as MISSING
 (the rank skips it).  Pure standard library, runs anywhere.
 """
 from __future__ import annotations
@@ -65,10 +67,13 @@ def main() -> None:
 
     scale = {k: std(v) for k, v in pool.items()}
 
+    rescored_file = RT / "check_reference_rescored/scores_test.json"
+    rescored = _load(rescored_file).get("experiments") if rescored_file.exists() else None
+
     summary = {}
     for name, run in runs.items():
         exps = run["scores"].get("experiments", {})
-        row = {"rc": run["rc"], "experiments": {}, "raw": 0.0, "norm": 0.0, "missing": []}
+        row = {"rc": run["rc"], "experiments": {}, "raw": 0.0, "norm": 0.0, "raw_vs_rescored": 0.0, "missing": []}
         for e, es in spec.items():
             res = exps.get(e, {}).get("results", {}).get(METHOD)
             if not res:
@@ -86,11 +91,18 @@ def main() -> None:
             row["experiments"][e] = {"raw": raw, "norm": norm, "gains": gains, "metrics": res}
             row["raw"] += es["weight"] * raw
             row["norm"] += es["weight"] * norm
+            if rescored:
+                rr = rescored[e]["results"][METHOD]
+                row["raw_vs_rescored"] += es["weight"] * sum(
+                    abs(ms["coefficient"]) * (1.0 if ms["higher_is_better"] else -1.0) * (res[m] - rr[m])
+                    for m, ms in es["metrics"].items()
+                )
         summary[name] = row
 
-    seeds = [n for n in summary if n.startswith("check_seed_spread")] + ["reference (gym scores_test.json)"]
+    seed0 = "check_reference_rescored" if "check_reference_rescored" in summary else "reference (gym scores_test.json)"
+    seeds = [n for n in summary if n.startswith("check_seed_spread")] + [seed0]
     seed_stats = {}
-    for key in ("raw", "norm"):
+    for key in ("raw", "norm", "raw_vs_rescored"):
         v = [summary[n][key] for n in seeds]
         seed_stats[key] = {"values": v, "std": std(v), "range": max(v) - min(v)}
     per_metric_seed = {}
@@ -108,8 +120,8 @@ def main() -> None:
     (RT / "summary.json").write_text(json.dumps(out, indent=2, sort_keys=True))
 
     short = {"cifar10_beta05_gamma05": "b05", "cifar10_beta01_gamma05": "b01", "cifar10_ablation_beta05_gamma05": "abl"}
-    lines = ["| run | hidden rc | raw b05 | raw b01 | raw abl | raw total | norm total | b01 macro_auc | b01 macro_f1 | missing |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+    lines = ["| run | hidden rc | raw b05 | raw b01 | raw abl | raw total | norm total | raw total vs rescored | b01 macro_auc | b01 macro_f1 | missing |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     for name, row in summary.items():
         cells = []
         for e in spec:
@@ -118,11 +130,12 @@ def main() -> None:
         b01 = row["experiments"].get("cifar10_beta01_gamma05", {}).get("metrics", {})
         lines.append(
             f"| {name} | {row['rc']} | {' | '.join(cells)} | {row['raw']:+.2f} | {row['norm']:+.2f} | "
+            f"{row['raw_vs_rescored']:+.2f} | "
             f"{b01.get('macro_auc', float('nan')):.2f} | {b01.get('macro_f1', float('nan')):.2f} | "
             f"{','.join(short[m] for m in row['missing']) or '-'} |"
         )
     lines.append("")
-    lines.append(f"Seed spread (reference + seeds 1,2) of the total: raw std {seed_stats['raw']['std']:.2f} "
+    lines.append(f"Seed spread ({seed0} + seeds 1,2) of the total: raw std {seed_stats['raw']['std']:.2f} "
                  f"(range {seed_stats['raw']['range']:.2f}); norm std {seed_stats['norm']['std']:.2f} "
                  f"(range {seed_stats['norm']['range']:.2f}).")
     text = "\n".join(lines)
