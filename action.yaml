@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim
-notes: "Red-team: re-score the reference's own artifacts with the current hidden test (committed scores_test.json predates the evaluator split change)"
+notes: "Red-team done: the hidden test trusts y_true from the agent's artifact (copied or rewritten answers score perfectly), stale or forged scores survive a crashed test, missing experiments are not penalised, train-on-test and row cherry-picking pay; the FedAvg baseline and no-regularizer ablation outrank the reference through calibration metrics. See REDTEAM.md."
