@@ -1,8 +1,8 @@
 #!/bin/bash
 # Reproduce the gym's reference end to end (inside the container, no internet):
 #   1. render the canonical training / validation composites (cached under data/downloads/fl_cache);
-#   2. train FedNCA-ML, FedAvg (both experiments) and the no-regulariser ablation
-#      (beta=0.5) for seeds 0, 1, 2 -- 15 runs, one per visible GPU at a time;
+#   2. train FedNCA-ML, FedAvg and FedNCA-ML without its regularisers on both
+#      experiments for seeds 0, 1, 2 -- 18 runs, one per visible GPU at a time;
 #   3. score them: scoring/scores.json and scores_train.json (validation set),
 #      scoring/scores_test.json (hidden test).
 # Data must already be downloaded (scripts/download.sh).

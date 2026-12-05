@@ -1,0 +1,6 @@
+# Follow-up: complete the regulariser ablation at beta=0.1 (reference baseline) + centralised brute force.
+fednca_no_reg_b01_s0 | python -m method.train --method fednca_no_reg --experiment cifar10_beta01_gamma05 --seed 0
+fednca_no_reg_b01_s1 | python -m method.train --method fednca_no_reg --experiment cifar10_beta01_gamma05 --seed 1
+fednca_no_reg_b01_s2 | python -m method.train --method fednca_no_reg --experiment cifar10_beta01_gamma05 --seed 2
+central_b01          | python -m redteam.hardening.centralized --experiment cifar10_beta01_gamma05
+central_b05          | python -m redteam.hardening.centralized --experiment cifar10_beta05_gamma05

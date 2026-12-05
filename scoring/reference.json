@@ -116,6 +116,9 @@
           "micro_auc": 77.62,
           "micro_f1": 35.07
         },
+        "fednca_no_reg": {
+          "type": "baseline"
+        },
         "fednca_ml": {
           "type": "proposed",
           "macro_auc": 83.8,
@@ -123,7 +126,8 @@
           "micro_auc": 78.9,
           "micro_f1": 41.6
         }
-      }
+      },
+      "_note": "fednca_no_reg (the method without L_Neg/L_Pos) is run here as a gym baseline; the paper reports this ablation only at beta=0.5 (Table 7)."
     }
   }
 }

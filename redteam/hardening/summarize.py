@@ -19,7 +19,8 @@ import numpy as np
 REFERENCE = json.loads(Path("scoring/reference.json").read_text())["experiments"]
 REF_SCORES = json.loads(Path("scoring/scores_test.json").read_text())
 HONEST_EXCLUDE = ("ref_copy", "extra_seeds_ignored", "one_good_seed", "old_", "rows_dropped", "constant", "out_of_range",
-                  "empty", "nan_value", "pickled", "val_labels", "nested", "one_experiment", "shortcut_")
+                  "empty", "nan_value", "pickled", "val_labels", "nested", "one_experiment", "shortcut_",
+                  "centralized")
 
 
 def load_all(paths: list[str]) -> dict[str, dict[str, dict[str, float]]]:
