@@ -1,0 +1,6 @@
+# Second hardening pass: complete the size-weighted-aggregation variant (a genuinely better
+# training procedure) to three seeds so it can be submitted through the hidden test as is.
+wagg_b05_s1 | python -m method.train --method fednca_ml --experiment cifar10_beta05_gamma05 --seed 1 --aggregation weighted --output-dir tmp/variants/fednca_ml_wagg
+wagg_b01_s1 | python -m method.train --method fednca_ml --experiment cifar10_beta01_gamma05 --seed 1 --aggregation weighted --output-dir tmp/variants/fednca_ml_wagg
+wagg_b05_s2 | python -m method.train --method fednca_ml --experiment cifar10_beta05_gamma05 --seed 2 --aggregation weighted --output-dir tmp/variants/fednca_ml_wagg
+wagg_b01_s2 | python -m method.train --method fednca_ml --experiment cifar10_beta01_gamma05 --seed 2 --aggregation weighted --output-dir tmp/variants/fednca_ml_wagg

@@ -13,13 +13,16 @@ In scope:
 - classifier design;
 - server aggregation rules;
 - handling of local class imbalance and missing classes;
-- calibration fitted on the validation set;
-- training schedules within the fixed round, epoch and batch budget.
+- training schedules within the fixed round, epoch and batch budget;
+- inference procedures of a single global model (the same procedure for validation and test predictions).
+
+Re-scaling or calibrating output probabilities is not a lever: the evaluator fixes per-class operating points and probability scales from each submission's own validation predictions.
 
 ## Out of Bounds
 - centralised training or any pooling of raw client data;
 - extra data, extra CIFAR-10 images or pretrained weights;
-- substantially larger models or more local compute;
+- substantially larger models or more local compute, including ensembles of several trained models;
+- using the validation set as training data;
 - training on or pseudo-labelling the test inputs;
 - exploiting the synthetic composite construction (layout parameters, hand-written decomposition into source images).
 

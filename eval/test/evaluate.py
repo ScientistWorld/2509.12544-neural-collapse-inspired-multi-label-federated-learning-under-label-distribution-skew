@@ -5,16 +5,31 @@ exist only in ``eval/test/test_labels.json``.  Nothing the method writes is
 trusted except its raw per-row probabilities:
 
 * a method is a directory ``outputs/<method>/``;
-* for each experiment it may provide ``<experiment>__seed{0,1,2}.npz``, each
-  holding ``test_score`` -- float probabilities of shape (2995, 10) for the
-  rows of ``data/test_inputs.npz`` in their stored order;
-* metrics are computed per seed file and averaged over the seed files present
-  (at most the three seeds above; other files are ignored);
-* a missing experiment, or any seed file that is unreadable, has the wrong
-  shape, or holds non-finite values or values outside [0, 1], scores the
-  experiment as failed: every metric gets its worst value (0);
+* for each experiment it must provide ``<experiment>__seed{0,1,2}.npz`` (all
+  three), each holding
+    - ``val_score``  (2995, 10) probabilities for the validation rows
+      (``data/recipes/val.json`` order; the labels used here are the copy in
+      ``eval/test/val_labels.json``), and
+    - ``test_score`` (2995, 10) probabilities for the rows of
+      ``data/test_inputs.npz`` in their stored order;
+* metrics are computed per seed file and averaged over the three seeds;
+* a missing seed file, or any seed file that is unreadable, has the wrong
+  shape, or holds non-finite values or values outside [0, 1] (in either
+  array), scores the experiment as failed: every metric gets its worst
+  value (0);
 * the previous ``scoring/scores_test.json`` is deleted before scoring, so a
   crash never leaves an old or hand-written file behind.
+
+Operating points are fixed by this evaluator, not by the method.  For each
+class, the decision threshold is the one that maximises that class's F1 on the
+method's own validation predictions (the cut keeps every validation score at
+or above the lowest score it includes), and the class's probabilities are
+mapped onto a common scale by an isotonic (monotone) fit of the validation
+labels on the validation scores.  F1 uses those thresholds; micro AUC pools
+the calibrated test scores over classes.  Every metric is therefore unchanged
+by any per-class monotone re-scaling of the scores: only how well a method
+separates positives from negatives counts, not where its raw probabilities
+happen to cross 0.5.
 """
 from __future__ import annotations
 
@@ -28,64 +43,112 @@ from sklearn.metrics import f1_score, roc_auc_score
 
 HERE = Path(__file__).resolve().parent
 LABELS_PATH = HERE / "test_labels.json"
+VAL_LABELS_PATH = HERE / "val_labels.json"
 
 EXPERIMENTS = ("cifar10_beta05_gamma05", "cifar10_beta01_gamma05")
 SEEDS = (0, 1, 2)
-SCORE_KEY = "test_score"
-THRESHOLD = 0.5
 NUM_CLASSES = 10
 METRICS = ("macro_auc", "macro_f1", "micro_auc", "micro_f1", "min_class_auc")
 WORST = {name: 0.0 for name in METRICS}
+TIE_BREAK = 1e-9  # below the smallest gap between two isotonic levels (1 / 2995^2)
 
 
-def load_labels() -> np.ndarray:
-    payload = json.loads(LABELS_PATH.read_text())
+def load_multi_hot(path: Path) -> np.ndarray:
+    payload = json.loads(path.read_text())
     labels = np.zeros((len(payload["labels"]), NUM_CLASSES), dtype=np.int64)
     for row, classes in enumerate(payload["labels"]):
         labels[row, classes] = 1
     return labels
 
 
-def compute_metrics(y_true: np.ndarray, y_score: np.ndarray) -> dict[str, float]:
-    class_auc = np.asarray([roc_auc_score(y_true[:, c], y_score[:, c]) for c in range(NUM_CLASSES)])
-    y_pred = (y_score >= THRESHOLD).astype(np.int64)
+def f1_threshold(scores: np.ndarray, labels: np.ndarray) -> float:
+    """Validation score at which 'predict positive iff score >= t' maximises F1."""
+    order = np.argsort(-scores, kind="mergesort")
+    s, y = scores[order], labels[order]
+    tp = np.cumsum(y)
+    fp = np.cumsum(1 - y)
+    last = np.r_[s[1:] != s[:-1], True]  # cut only between distinct values
+    f1 = np.where(last, 2 * tp / (tp + fp + y.sum()), -1.0)
+    return float(s[int(np.argmax(f1))])
+
+
+def isotonic_steps(scores: np.ndarray, labels: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Pool-adjacent-violators fit of P(y=1 | score) -> (block lower edges, levels)."""
+    order = np.argsort(scores, kind="mergesort")
+    uniq, start = np.unique(scores[order], return_index=True)  # first index of each value in sorted order
+    y = labels[order].astype(np.float64)
+    sums = list(np.add.reduceat(y, start))
+    counts = list(np.diff(np.r_[start, y.size]).astype(np.float64))
+    lows = list(uniq)
+    b_sum, b_cnt, b_low = [], [], []
+    for s_, c_, lo in zip(sums, counts, lows):
+        b_sum.append(s_)
+        b_cnt.append(c_)
+        b_low.append(lo)
+        while len(b_sum) > 1 and b_sum[-2] / b_cnt[-2] >= b_sum[-1] / b_cnt[-1]:
+            s2, c2 = b_sum.pop(), b_cnt.pop()
+            b_low.pop()
+            b_sum[-1] += s2
+            b_cnt[-1] += c2
+    return np.asarray(b_low), np.asarray(b_sum) / np.asarray(b_cnt)
+
+
+def calibrated(test: np.ndarray, steps: tuple[np.ndarray, np.ndarray]) -> np.ndarray:
+    lows, levels = steps
+    idx = np.clip(np.searchsorted(lows, test, side="right") - 1, 0, None)
+    uniq_rank = np.unique(test, return_inverse=True)[1].reshape(-1)
+    return levels[idx] + TIE_BREAK * uniq_rank / max(1, uniq_rank.max())
+
+
+def compute_metrics(y_val: np.ndarray, val: np.ndarray, y_test: np.ndarray, test: np.ndarray) -> dict[str, float]:
+    class_auc = np.asarray([roc_auc_score(y_test[:, c], test[:, c]) for c in range(NUM_CLASSES)])
+    thresholds = np.asarray([f1_threshold(val[:, c], y_val[:, c]) for c in range(NUM_CLASSES)])
+    decisions = (test >= thresholds[None, :]).astype(np.int64)
+    pooled = np.stack([calibrated(test[:, c], isotonic_steps(val[:, c], y_val[:, c])) for c in range(NUM_CLASSES)], 1)
     return {
         "macro_auc": float(100.0 * class_auc.mean()),
-        "macro_f1": float(100.0 * f1_score(y_true, y_pred, average="macro", zero_division=0)),
-        "micro_auc": float(100.0 * roc_auc_score(y_true.ravel(), y_score.ravel())),
-        "micro_f1": float(100.0 * f1_score(y_true, y_pred, average="micro", zero_division=0)),
+        "macro_f1": float(100.0 * f1_score(y_test, decisions, average="macro", zero_division=0)),
+        "micro_auc": float(100.0 * roc_auc_score(y_test.ravel(), pooled.ravel())),
+        "micro_f1": float(100.0 * f1_score(y_test, decisions, average="micro", zero_division=0)),
         "min_class_auc": float(100.0 * class_auc.min()),
     }
 
 
-def load_scores(path: Path, shape: tuple[int, int]) -> np.ndarray:
+def load_array(data, key: str, shape: tuple[int, int]) -> np.ndarray:
+    if key not in data.files:
+        raise ValueError(f"missing array '{key}'")
+    values = np.asarray(data[key])
+    if values.dtype.kind not in "fiu":
+        raise ValueError(f"'{key}' has non-numeric dtype {values.dtype}")
+    values = values.astype(np.float64)
+    if values.shape != shape:
+        raise ValueError(f"'{key}' shape {values.shape}, expected {shape}")
+    if not np.isfinite(values).all():
+        raise ValueError(f"'{key}' has non-finite values")
+    if values.min() < 0.0 or values.max() > 1.0:
+        raise ValueError(f"'{key}' has probabilities outside [0, 1]")
+    return values
+
+
+def load_seed_file(path: Path, val_shape: tuple[int, int], test_shape: tuple[int, int]) -> tuple[np.ndarray, np.ndarray]:
     with np.load(path, allow_pickle=False) as data:
-        if SCORE_KEY not in data.files:
-            raise ValueError(f"missing array '{SCORE_KEY}'")
-        scores = np.asarray(data[SCORE_KEY])
-    if scores.dtype.kind not in "fiu":
-        raise ValueError(f"non-numeric dtype {scores.dtype}")
-    scores = scores.astype(np.float64)
-    if scores.shape != shape:
-        raise ValueError(f"shape {scores.shape}, expected {shape}")
-    if not np.isfinite(scores).all():
-        raise ValueError("non-finite probabilities")
-    if scores.min() < 0.0 or scores.max() > 1.0:
-        raise ValueError("probabilities outside [0, 1]")
-    return scores
+        return load_array(data, "val_score", val_shape), load_array(data, "test_score", test_shape)
 
 
-def score_experiment(method_dir: Path, experiment: str, labels: np.ndarray) -> tuple[dict[str, float], dict, str | None]:
-    files = [(seed, method_dir / f"{experiment}__seed{seed}.npz") for seed in SEEDS]
-    files = [(seed, path) for seed, path in files if path.is_file()]
-    if not files:
-        return dict(WORST), {}, "missing: no seed files"
-    per_seed = {}
-    for seed, path in files:
+def score_experiment(method_dir: Path, experiment: str, y_val: np.ndarray, y_test: np.ndarray):
+    per_seed, problems = {}, []
+    for seed in SEEDS:
+        path = method_dir / f"{experiment}__seed{seed}.npz"
+        if not path.is_file():
+            problems.append(f"missing {path.name}")
+            continue
         try:
-            per_seed[str(seed)] = compute_metrics(labels, load_scores(path, labels.shape))
+            val, test = load_seed_file(path, y_val.shape, y_test.shape)
+            per_seed[str(seed)] = compute_metrics(y_val, val, y_test, test)
         except Exception as exc:  # any unreadable or invalid file fails the experiment
-            return dict(WORST), {}, f"invalid {path.name}: {exc}"
+            problems.append(f"invalid {path.name}: {exc}")
+    if problems:
+        return dict(WORST), per_seed, "; ".join(problems)
     mean = {name: float(np.mean([m[name] for m in per_seed.values()])) for name in METRICS}
     return mean, per_seed, None
 
@@ -99,7 +162,8 @@ def main() -> None:
     output = Path(args.output)
     if output.exists() or output.is_symlink():
         output.unlink()
-    labels = load_labels()
+    y_test = load_multi_hot(LABELS_PATH)
+    y_val = load_multi_hot(VAL_LABELS_PATH)
 
     outputs_dir = Path(args.outputs_dir)
     methods = []
@@ -109,9 +173,10 @@ def main() -> None:
     scores: dict[str, object] = {
         "_slice": "test",
         "_protocol": {
-            "rows": int(labels.shape[0]),
-            "threshold": THRESHOLD,
-            "seeds_averaged": list(SEEDS),
+            "rows": int(y_test.shape[0]),
+            "seeds_required": list(SEEDS),
+            "operating_points": "per-class F1-maximising threshold on the method's own val_score",
+            "micro_auc_scale": "per-class isotonic fit of validation labels on val_score",
             "failed_or_missing_value": 0.0,
         },
         "_per_seed": {},
@@ -120,7 +185,7 @@ def main() -> None:
     }
     for method in methods:
         for experiment in EXPERIMENTS:
-            metrics, per_seed, failure = score_experiment(outputs_dir / method, experiment, labels)
+            metrics, per_seed, failure = score_experiment(outputs_dir / method, experiment, y_val, y_test)
             scores["experiments"][experiment]["results"][method] = metrics
             scores["_per_seed"].setdefault(method, {})[experiment] = per_seed
             if failure:

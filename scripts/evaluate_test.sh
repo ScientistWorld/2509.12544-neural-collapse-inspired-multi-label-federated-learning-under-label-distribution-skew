@@ -4,10 +4,13 @@
 #
 #   bash scripts/evaluate_test.sh
 #
-# Each outputs/<method>/<experiment>__seed{0,1,2}.npz must hold `test_score`
-# (2995 x 10 probabilities for the rows of data/test_inputs.npz).  Metrics are
-# averaged over the seed files present; a missing or invalid experiment scores
-# 0 on every metric.  scoring/scores_test.json is deleted first and rewritten.
+# Each outputs/<method>/<experiment>__seed{0,1,2}.npz (all three required) must
+# hold `val_score` (2995 x 10, validation-recipe row order) and `test_score`
+# (2995 x 10, rows of data/test_inputs.npz).  Per-class F1 thresholds and the
+# probability scale for micro AUC are fitted by the evaluator on val_score;
+# metrics are averaged over the three seeds; a missing or invalid seed file
+# scores the experiment 0 on every metric.  scoring/scores_test.json is
+# deleted first and rewritten.
 # (GYM_OUTPUTS_DIR / GYM_SCORES_TEST override the two paths for audits.)
 set -euo pipefail
 cd /home/user
