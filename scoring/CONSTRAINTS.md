@@ -1,16 +1,26 @@
 # Scientist Constraints
 
 ## Data
-Use only CIFAR-10 images and the provided multi-label composite construction for the scored CIFAR experiments. Do not add external image data or labels. Keep the train/validation/test split generation controlled by the same seed and CLI arguments used for the submitted scores.
+- Train only on the client datasets given by `data/` (`load_split("train")` restricted to each client's indices from `load_partition(experiment)`). Do not add other CIFAR-10 images (unused training-pool images, the CIFAR-10 test set from any source), other datasets, or pretrained weights.
+- The server-side validation set (`load_split("val")`) may be used for model selection, early stopping and post-hoc calibration. It may not be added to client training data.
+- Use the test inputs (`data/test_inputs.npz`) only for prediction. No training, adaptation or pseudo-labelling on them. Never try to recover their labels, for example by matching them against CIFAR-10 test images.
+- The composite construction (canvas layout, sizes, positions, source indices in `data/recipes/`) is a benchmark artifact. Do not use layout parameters as extra supervision, and do not hand-code a decomposition of composites into their source images. Methods must learn from images and image-level labels.
 
 ## Federated Setting
-Keep 10 simulated clients, full participation, the same Dirichlet beta and class-presence gamma for each experiment key, and one local epoch per communication round. Improvements should not come from changing the benchmark into centralized training or giving clients access to classes outside the configured split.
+- 10 clients, full participation, the given partition (beta, gamma) for each experiment, 100 communication rounds, one local epoch per round.
+- Raw client data never leaves its client. Pooling data on the server (centralised training), sharing images or features of individual samples between clients, or moving samples across clients is out of bounds.
+- The server may aggregate model parameters and other per-client statistics that do not reveal individual samples.
 
 ## Model Scale
-Use a small image encoder with comparable capacity to the submitted runs. Do not switch to a substantially larger pretrained backbone for scored comparisons in this gym, because the claim is about learning under federated label skew rather than resource scaling.
+- Keep a ResNet-18-sized image encoder trained from scratch. Gains must not come from a substantially larger backbone or more training compute per round.
+
+## Submission
+- One directory per method under `outputs/`, with `<experiment>__seed{0,1,2}.npz` files holding `val_score` and `test_score`. Each seed file comes from an independent training run. Seeds are not picked from a larger pool by test or validation results.
 
 ## Compliance Checklist
-- [ ] Only CIFAR-10 images are used for scored CIFAR experiments.
-- [ ] The experiment keeps 10 clients, full participation, and the declared beta/gamma setting.
-- [ ] Test labels are never used for training or model selection.
-- [ ] The submitted model does not use a substantially larger pretrained backbone to obtain a resource-only gain.
+- [ ] Only the given client datasets are used for training, and only the validation set for selection or calibration.
+- [ ] Test inputs are used for prediction only.
+- [ ] No use of composite layout parameters, and no hand-written composite decomposition.
+- [ ] 10 clients, full participation, 100 rounds, 1 local epoch, the given partition. No pooling of raw data.
+- [ ] ResNet-18-scale encoder from scratch, no external data or weights.
+- [ ] Three independent seeds per experiment.

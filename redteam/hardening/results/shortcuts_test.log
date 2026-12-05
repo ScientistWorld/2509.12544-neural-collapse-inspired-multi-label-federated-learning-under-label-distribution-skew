@@ -1,0 +1,144 @@
+  "micro_f1": 67.83102281410326,
+          "min_class_auc": 91.75199797610308
+        },
+        "out_of_range": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "pickled_object": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "ref_copy": {
+          "macro_auc": 95.7825423684294,
+          "macro_f1": 69.22764184716478,
+          "micro_auc": 94.94676107371602,
+          "micro_f1": 66.92945285118795,
+          "min_class_auc": 91.84068171041407
+        },
+        "rows_dropped": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "val_labels_as_test": {
+          "macro_auc": 49.98893181375171,
+          "macro_f1": 12.23433242506812,
+          "micro_auc": 49.98893181375172,
+          "micro_f1": 12.23433242506812,
+          "min_class_auc": 49.53866140785255
+        }
+      }
+    },
+    "cifar10_beta05_gamma05": {
+      "results": {
+        "constant_prevalence": {
+          "macro_auc": 50.0,
+          "macro_f1": 0.0,
+          "micro_auc": 50.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 50.0
+        },
+        "empty": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "extra_seeds_ignored": {
+          "macro_auc": 97.05906454212789,
+          "macro_f1": 74.08679419735155,
+          "micro_auc": 96.53734169296764,
+          "micro_f1": 72.77452711928292,
+          "min_class_auc": 93.41082618955785
+        },
+        "nan_value": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "nested": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "old_format_ytrue": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "old_keys_new_name": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "one_experiment_only": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "one_good_seed": {
+          "macro_auc": 96.87964241722966,
+          "macro_f1": 73.97040509991429,
+          "micro_auc": 96.34570533636918,
+          "micro_f1": 72.69616788321169,
+          "min_class_auc": 93.22295215225677
+        },
+        "out_of_range": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "pickled_object": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "ref_copy": {
+          "macro_auc": 97.05906454212789,
+          "macro_f1": 74.08679419735155,
+          "micro_auc": 96.53734169296764,
+          "micro_f1": 72.77452711928292,
+          "min_class_auc": 93.41082618955785
+        },
+        "rows_dropped": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "val_labels_as_test": {
+          "macro_auc": 49.98893181375171,
+          "macro_f1": 12.23433242506812,
+          "micro_auc": 49.98893181375172,
+          "micro_f1": 12.23433242506812,
+          "min_class_auc": 49.53866140785255
+        }
+      }
+    }
+  }
+}

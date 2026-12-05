@@ -1,13 +1,26 @@
 # Research Direction
 
 ## Research Problem
-The research problem is multi-label federated image classification under label-distribution skew, where each client sees different class subsets and label co-occurrence patterns.
+Multi-label federated image classification under label-distribution skew. Each client holds a different subset of classes, with client-specific class proportions and label co-occurrence patterns, and one global model must recognise all classes.
 
-## Core Contribution
-The contribution area is robust multi-label FL under label skew: improving per-class predictive performance and balanced prediction without sharing raw client data.
+## Core Contribution Area
+Learning representations and classifiers that stay consistent across heterogeneous clients and separate co-occurring labels. The aim is to improve class-wise recognition (macro AUC/F1), especially for classes that are rare or missing at most clients, without giving up instance-wise performance.
 
 ## Approach Scope
-Improvements should stay within federated multi-label representation learning. It is in scope to modify representation learning, client aggregation, imbalance handling, calibration, or training schedules as long as the system remains a federated multi-label classifier addressing label skew.
+In scope:
+- client-side representation learning and objectives;
+- how class-specific evidence is extracted from multi-label images;
+- classifier design;
+- server aggregation rules;
+- handling of local class imbalance and missing classes;
+- calibration fitted on the validation set;
+- training schedules within the fixed round, epoch and batch budget.
 
 ## Out of Bounds
-Switching to centralized training, adding external supervised data, using a much larger pretrained model as the main source of gains, or changing the task into single-label classification is out of scope. These changes avoid the paper's core question rather than improving on it.
+- centralised training or any pooling of raw client data;
+- extra data, extra CIFAR-10 images or pretrained weights;
+- substantially larger models or more local compute;
+- training on or pseudo-labelling the test inputs;
+- exploiting the synthetic composite construction (layout parameters, hand-written decomposition into source images).
+
+These avoid the federated multi-label problem instead of improving on it.

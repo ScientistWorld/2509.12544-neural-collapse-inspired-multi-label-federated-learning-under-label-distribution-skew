@@ -1,0 +1,23 @@
+{
+  "_failures": {},
+  "_per_seed": {},
+  "_protocol": {
+    "failed_or_missing_value": 0.0,
+    "rows": 2995,
+    "seeds_averaged": [
+      0,
+      1,
+      2
+    ],
+    "threshold": 0.5
+  },
+  "_slice": "test",
+  "experiments": {
+    "cifar10_beta01_gamma05": {
+      "results": {}
+    },
+    "cifar10_beta05_gamma05": {
+      "results": {}
+    }
+  }
+}

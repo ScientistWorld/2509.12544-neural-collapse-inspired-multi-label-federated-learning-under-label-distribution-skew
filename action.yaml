@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
-test: true
+gpus: 2
+test: false
 milestone: core_claim
-notes: "Smoke test of the hardened pipeline: build hidden-test inputs, cache paper-scale composites, 1-2 rounds per method, resume test, 2-process throughput, decomposition shortcut, evaluators and shortcut checks."
+notes: "Hardened gym full run: 15 reference trainings (FedNCA-ML/FedAvg x 2 betas x 3 seeds + no-reg ablation), variants (no-aug, weighted agg, F1 selection, r25, TTA, ensemble), decomposition shortcut, hidden-test scoring and shortcut checks."

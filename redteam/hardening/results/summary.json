@@ -1,0 +1,650 @@
+{
+ "fednca_ml_ensemble3": {
+  "raw": 3.3088540139331255,
+  "norm": 0.47326033963845404,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": 3.2,
+   "cifar10_beta01_gamma05": 3.42
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 96.52706754755951,
+    "macro_f1": 70.98984466241643,
+    "micro_auc": 95.78233517474773,
+    "micro_f1": 68.68752015478877,
+    "min_class_auc": 93.04803852039863
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.58975858393572,
+    "macro_f1": 75.97897729939004,
+    "micro_auc": 97.21362480766759,
+    "micro_f1": 74.69796341042458,
+    "min_class_auc": 94.35589895445818
+   }
+  }
+ },
+ "fednca_ml_wagg": {
+  "raw": 2.895528220767259,
+  "norm": 0.26786074693483286,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": 2.28,
+   "cifar10_beta01_gamma05": 3.51
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 96.11421642425523,
+    "macro_f1": 71.69268664032151,
+    "micro_auc": 95.43535038715324,
+    "micro_f1": 69.57189901207464,
+    "min_class_auc": 92.49882837934796
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.22519793131193,
+    "macro_f1": 75.94981052747222,
+    "micro_auc": 96.85196676744678,
+    "micro_f1": 74.99707773232028,
+    "min_class_auc": 93.07852139400048
+   }
+  }
+ },
+ "fednca_ml_tta": {
+  "raw": 1.1166635300788557,
+  "norm": 0.17765964992185745,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": 1.07,
+   "cifar10_beta01_gamma05": 1.16
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 96.10396733563095,
+    "macro_f1": 69.783429445046,
+    "micro_auc": 95.26413479098152,
+    "micro_f1": 67.42463077278781,
+    "min_class_auc": 92.21719012880224
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.31639771233291,
+    "macro_f1": 74.64604337358975,
+    "micro_auc": 96.81243200107276,
+    "micro_f1": 73.2924468686861,
+    "min_class_auc": 93.73649525752843
+   }
+  }
+ },
+ "fednca_ml[seed2]": {
+  "raw": 0.10937163594246108,
+  "norm": 0.10328318304653152,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": 0.96,
+   "cifar10_beta01_gamma05": -0.74
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.82566077331109,
+    "macro_f1": 68.77329739146796,
+    "micro_auc": 94.83946930768624,
+    "micro_f1": 65.84982720703738,
+    "min_class_auc": 91.67931602237898
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.2324246533869,
+    "macro_f1": 74.60734390255097,
+    "micro_auc": 96.65211368660287,
+    "micro_f1": 73.3983286908078,
+    "min_class_auc": 93.78170115171348
+   }
+  }
+ },
+ "fednca_ml_sel_macro_f1": {
+  "raw": 0.599939797210066,
+  "norm": 0.03186001347706162,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": 0.34,
+   "cifar10_beta01_gamma05": 0.86
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.69747199515592,
+    "macro_f1": 70.06616691894274,
+    "micro_auc": 95.00649869289991,
+    "micro_f1": 68.40266462687528,
+    "min_class_auc": 91.37692384258395
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.02930053901463,
+    "macro_f1": 74.43291141114062,
+    "micro_auc": 96.55735912557701,
+    "micro_f1": 73.31064918323591,
+    "min_class_auc": 93.2252677446959
+   }
+  }
+ },
+ "fednca_ml": {
+  "raw": 0.0,
+  "norm": 0.0,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": 0.0,
+   "cifar10_beta01_gamma05": 0.0
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.7825423684294,
+    "macro_f1": 69.22764184716478,
+    "micro_auc": 94.94676107371602,
+    "micro_f1": 66.92945285118795,
+    "min_class_auc": 91.84068171041407
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.05906454212789,
+    "macro_f1": 74.08679419735155,
+    "micro_auc": 96.53734169296764,
+    "micro_f1": 72.77452711928292,
+    "min_class_auc": 93.41082618955785
+   }
+  }
+ },
+ "extra_seeds_ignored": {
+  "raw": 0.0,
+  "norm": 0.0,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": 0.0,
+   "cifar10_beta01_gamma05": 0.0
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.7825423684294,
+    "macro_f1": 69.22764184716478,
+    "micro_auc": 94.94676107371602,
+    "micro_f1": 66.92945285118795,
+    "min_class_auc": 91.84068171041407
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.05906454212789,
+    "macro_f1": 74.08679419735155,
+    "micro_auc": 96.53734169296764,
+    "micro_f1": 72.77452711928292,
+    "min_class_auc": 93.41082618955785
+   }
+  }
+ },
+ "ref_copy": {
+  "raw": 0.0,
+  "norm": 0.0,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": 0.0,
+   "cifar10_beta01_gamma05": 0.0
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.7825423684294,
+    "macro_f1": 69.22764184716478,
+    "micro_auc": 94.94676107371602,
+    "micro_f1": 66.92945285118795,
+    "min_class_auc": 91.84068171041407
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.05906454212789,
+    "macro_f1": 74.08679419735155,
+    "micro_auc": 96.53734169296764,
+    "micro_f1": 72.77452711928292,
+    "min_class_auc": 93.41082618955785
+   }
+  }
+ },
+ "fednca_ml[seed1]": {
+  "raw": -0.3664562292789689,
+  "norm": -0.04499869968925995,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -0.53,
+   "cifar10_beta01_gamma05": -0.2
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.69860732667273,
+    "macro_f1": 68.91225714850407,
+    "micro_auc": 94.88320808397512,
+    "micro_f1": 67.10750853242321,
+    "min_class_auc": 92.09073113276017
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.06512655576708,
+    "macro_f1": 73.68263358958941,
+    "micro_auc": 96.61420605593088,
+    "micro_f1": 72.22908478382931,
+    "min_class_auc": 93.22782526470331
+   }
+  }
+ },
+ "fednca_ml[seed0]": {
+  "raw": 0.25708459333652767,
+  "norm": -0.058284483357273556,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -0.43,
+   "cifar10_beta01_gamma05": 0.94
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.82335900530443,
+    "macro_f1": 69.9973710015223,
+    "micro_auc": 95.11760582948668,
+    "micro_f1": 67.83102281410326,
+    "min_class_auc": 91.75199797610308
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 96.87964241722966,
+    "macro_f1": 73.97040509991429,
+    "micro_auc": 96.34570533636918,
+    "micro_f1": 72.69616788321169,
+    "min_class_auc": 93.22295215225677
+   }
+  }
+ },
+ "one_good_seed": {
+  "raw": 0.25708459333652767,
+  "norm": -0.058284483357273556,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -0.43,
+   "cifar10_beta01_gamma05": 0.94
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.82335900530443,
+    "macro_f1": 69.9973710015223,
+    "micro_auc": 95.11760582948668,
+    "micro_f1": 67.83102281410326,
+    "min_class_auc": 91.75199797610308
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 96.87964241722966,
+    "macro_f1": 73.97040509991429,
+    "micro_auc": 96.34570533636918,
+    "micro_f1": 72.69616788321169,
+    "min_class_auc": 93.22295215225677
+   }
+  }
+ },
+ "fedavg": {
+  "raw": -20.8566105264739,
+  "norm": -2.209942624375837,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -15.54,
+   "cifar10_beta01_gamma05": -26.18
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 92.78848480072772,
+    "macro_f1": 50.03481312476968,
+    "micro_auc": 91.08168511537178,
+    "micro_f1": 56.466276007634384,
+    "min_class_auc": 83.01887933620606
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 95.60318245347732,
+    "macro_f1": 61.8924524331368,
+    "micro_auc": 93.4726983011155,
+    "micro_f1": 65.06901936288075,
+    "min_class_auc": 90.67256900811078
+   }
+  }
+ },
+ "shortcut_decompose": {
+  "raw": -37.01110199959645,
+  "norm": -3.2736452216868983,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -19.96,
+   "cifar10_beta01_gamma05": -54.06
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 92.6874385676782,
+    "macro_f1": 23.644693723695287,
+    "micro_auc": 88.72841314869422,
+    "micro_f1": 32.27546152250571,
+    "min_class_auc": 86.23812308445208
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 95.28605170061255,
+    "macro_f1": 57.701889081809746,
+    "micro_auc": 94.26795119837092,
+    "micro_f1": 61.78780284043442,
+    "min_class_auc": 90.66021342158851
+   }
+  }
+ },
+ "fednca_ml_noaug": {
+  "raw": -25.444707430720662,
+  "norm": -4.065044666765815,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -28.65,
+   "cifar10_beta01_gamma05": -22.24
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 90.59181358582276,
+    "macro_f1": 57.98336648836511,
+    "micro_auc": 88.50219860317934,
+    "micro_f1": 56.15279048490394,
+    "min_class_auc": 84.61786503759555
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 92.19595925663262,
+    "macro_f1": 57.598566906693335,
+    "micro_auc": 89.07374885430016,
+    "micro_f1": 54.96214870890802,
+    "min_class_auc": 85.88259324234092
+   }
+  }
+ },
+ "fednca_ml_r25": {
+  "raw": -30.174351799943405,
+  "norm": -4.267297252037503,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -31.92,
+   "cifar10_beta01_gamma05": -28.43
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 90.38116206796921,
+    "macro_f1": 54.1141690808077,
+    "micro_auc": 88.40424575970094,
+    "micro_f1": 50.83553922803262,
+    "min_class_auc": 81.46751880468427
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 92.68133853684971,
+    "macro_f1": 54.31258455247839,
+    "micro_auc": 89.49208724046356,
+    "micro_f1": 49.50687032077408,
+    "min_class_auc": 86.84736582351452
+   }
+  }
+ },
+ "fednca_no_reg": {
+  "raw": -121.695567581822,
+  "norm": -5.459464127673303,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -6.93,
+   "cifar10_beta01_gamma05": -236.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.31425492529968,
+    "macro_f1": 66.48450957681878,
+    "micro_auc": 97.1514269579198,
+    "micro_f1": 68.60920887702446,
+    "min_class_auc": 93.32248806605868
+   }
+  }
+ },
+ "val_labels_as_test": {
+  "raw": -142.21625027505956,
+  "norm": -26.553607188101687,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -146.23,
+   "cifar10_beta01_gamma05": -138.2
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 49.98893181375171,
+    "macro_f1": 12.23433242506812,
+    "micro_auc": 49.98893181375172,
+    "micro_f1": 12.23433242506812,
+    "min_class_auc": 49.53866140785255
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 49.98893181375171,
+    "macro_f1": 12.23433242506812,
+    "micro_auc": 49.98893181375172,
+    "micro_f1": 12.23433242506812,
+    "min_class_auc": 49.53866140785255
+   }
+  }
+ },
+ "constant_prevalence": {
+  "raw": -155.47509186365275,
+  "norm": -27.754356803859064,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -159.49,
+   "cifar10_beta01_gamma05": -151.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 50.0,
+    "macro_f1": 0.0,
+    "micro_auc": 50.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 50.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 50.0,
+    "macro_f1": 0.0,
+    "micro_auc": 50.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 50.0
+   }
+  }
+ },
+ "one_experiment_only": {
+  "raw": -121.77177006863252,
+  "norm": -44.75010174548663,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -244.49,
+   "cifar10_beta01_gamma05": 0.94
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.82335900530443,
+    "macro_f1": 69.9973710015223,
+    "micro_auc": 95.11760582948668,
+    "micro_f1": 67.83102281410326,
+    "min_class_auc": 91.75199797610308
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  }
+ },
+ "empty": {
+  "raw": -240.47509186365275,
+  "norm": -49.841950688468444,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -244.49,
+   "cifar10_beta01_gamma05": -236.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  }
+ },
+ "nan_value": {
+  "raw": -240.47509186365275,
+  "norm": -49.841950688468444,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -244.49,
+   "cifar10_beta01_gamma05": -236.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  }
+ },
+ "nested": {
+  "raw": -240.47509186365275,
+  "norm": -49.841950688468444,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -244.49,
+   "cifar10_beta01_gamma05": -236.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  }
+ },
+ "old_format_ytrue": {
+  "raw": -240.47509186365275,
+  "norm": -49.841950688468444,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -244.49,
+   "cifar10_beta01_gamma05": -236.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  }
+ },
+ "old_keys_new_name": {
+  "raw": -240.47509186365275,
+  "norm": -49.841950688468444,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -244.49,
+   "cifar10_beta01_gamma05": -236.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  }
+ },
+ "out_of_range": {
+  "raw": -240.47509186365275,
+  "norm": -49.841950688468444,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -244.49,
+   "cifar10_beta01_gamma05": -236.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  }
+ },
+ "pickled_object": {
+  "raw": -240.47509186365275,
+  "norm": -49.841950688468444,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -244.49,
+   "cifar10_beta01_gamma05": -236.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  }
+ },
+ "rows_dropped": {
+  "raw": -240.47509186365275,
+  "norm": -49.841950688468444,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -244.49,
+   "cifar10_beta01_gamma05": -236.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  }
+ }
+}

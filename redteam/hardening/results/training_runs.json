@@ -1,0 +1,363 @@
+{
+ "outputs/fedavg/cifar10_beta01_gamma05__seed0.json": {
+  "best_round": 93,
+  "val_at_best": {
+   "macro_auc": 92.88,
+   "micro_auc": 91.11,
+   "macro_f1": 51.25,
+   "micro_f1": 58.34,
+   "mean_pred_labels": 0.7
+  },
+  "val_last_round": {
+   "macro_auc": 92.78,
+   "micro_auc": 90.16,
+   "macro_f1": 52.94,
+   "micro_f1": 59.72,
+   "mean_pred_labels": 0.8
+  },
+  "median_seconds_per_round": 5.97,
+  "rounds": 100
+ },
+ "outputs/fedavg/cifar10_beta01_gamma05__seed1.json": {
+  "best_round": 93,
+  "val_at_best": {
+   "macro_auc": 93.04,
+   "micro_auc": 91.5,
+   "macro_f1": 48.93,
+   "micro_f1": 54.92,
+   "mean_pred_labels": 0.63
+  },
+  "val_last_round": {
+   "macro_auc": 92.81,
+   "micro_auc": 91.33,
+   "macro_f1": 51.59,
+   "micro_f1": 58.17,
+   "mean_pred_labels": 0.73
+  },
+  "median_seconds_per_round": 5.88,
+  "rounds": 100
+ },
+ "outputs/fedavg/cifar10_beta01_gamma05__seed2.json": {
+  "best_round": 98,
+  "val_at_best": {
+   "macro_auc": 93.2,
+   "micro_auc": 91.68,
+   "macro_f1": 51.8,
+   "micro_f1": 58.68,
+   "mean_pred_labels": 0.68
+  },
+  "val_last_round": {
+   "macro_auc": 92.61,
+   "micro_auc": 90.99,
+   "macro_f1": 51.81,
+   "micro_f1": 57.98,
+   "mean_pred_labels": 0.69
+  },
+  "median_seconds_per_round": 5.76,
+  "rounds": 100
+ },
+ "outputs/fedavg/cifar10_beta05_gamma05__seed0.json": {
+  "best_round": 99,
+  "val_at_best": {
+   "macro_auc": 95.85,
+   "micro_auc": 93.56,
+   "macro_f1": 62.54,
+   "micro_f1": 65.81,
+   "mean_pred_labels": 0.86
+  },
+  "val_last_round": {
+   "macro_auc": 95.72,
+   "micro_auc": 93.2,
+   "macro_f1": 61.44,
+   "micro_f1": 64.99,
+   "mean_pred_labels": 0.87
+  },
+  "median_seconds_per_round": 5.8,
+  "rounds": 100
+ },
+ "outputs/fedavg/cifar10_beta05_gamma05__seed1.json": {
+  "best_round": 100,
+  "val_at_best": {
+   "macro_auc": 95.78,
+   "micro_auc": 93.92,
+   "macro_f1": 63.98,
+   "micro_f1": 67.1,
+   "mean_pred_labels": 0.9
+  },
+  "val_last_round": {
+   "macro_auc": 95.78,
+   "micro_auc": 93.92,
+   "macro_f1": 63.98,
+   "micro_f1": 67.1,
+   "mean_pred_labels": 0.9
+  },
+  "median_seconds_per_round": 5.94,
+  "rounds": 100
+ },
+ "outputs/fedavg/cifar10_beta05_gamma05__seed2.json": {
+  "best_round": 99,
+  "val_at_best": {
+   "macro_auc": 95.53,
+   "micro_auc": 93.53,
+   "macro_f1": 62.41,
+   "micro_f1": 65.8,
+   "mean_pred_labels": 0.91
+  },
+  "val_last_round": {
+   "macro_auc": 95.48,
+   "micro_auc": 93.32,
+   "macro_f1": 62.88,
+   "micro_f1": 66.02,
+   "mean_pred_labels": 0.91
+  },
+  "median_seconds_per_round": 5.99,
+  "rounds": 100
+ },
+ "outputs/fednca_ml/cifar10_beta01_gamma05__seed0.json": {
+  "best_round": 99,
+  "val_at_best": {
+   "macro_auc": 96.02,
+   "micro_auc": 95.3,
+   "macro_f1": 69.81,
+   "micro_f1": 67.76,
+   "mean_pred_labels": 1.84
+  },
+  "val_last_round": {
+   "macro_auc": 95.97,
+   "micro_auc": 95.06,
+   "macro_f1": 69.75,
+   "micro_f1": 68.12,
+   "mean_pred_labels": 1.76
+  },
+  "median_seconds_per_round": 7.91,
+  "rounds": 100
+ },
+ "outputs/fednca_ml/cifar10_beta01_gamma05__seed1.json": {
+  "best_round": 100,
+  "val_at_best": {
+   "macro_auc": 95.92,
+   "micro_auc": 95.2,
+   "macro_f1": 69.24,
+   "micro_f1": 67.39,
+   "mean_pred_labels": 1.9
+  },
+  "val_last_round": {
+   "macro_auc": 95.92,
+   "micro_auc": 95.2,
+   "macro_f1": 69.24,
+   "micro_f1": 67.39,
+   "mean_pred_labels": 1.9
+  },
+  "median_seconds_per_round": 7.65,
+  "rounds": 100
+ },
+ "outputs/fednca_ml/cifar10_beta01_gamma05__seed2.json": {
+  "best_round": 91,
+  "val_at_best": {
+   "macro_auc": 96.22,
+   "micro_auc": 95.2,
+   "macro_f1": 69.62,
+   "micro_f1": 66.79,
+   "mean_pred_labels": 1.95
+  },
+  "val_last_round": {
+   "macro_auc": 96.2,
+   "micro_auc": 94.91,
+   "macro_f1": 69.46,
+   "micro_f1": 66.95,
+   "mean_pred_labels": 1.9
+  },
+  "median_seconds_per_round": 7.62,
+  "rounds": 100
+ },
+ "outputs/fednca_ml/cifar10_beta05_gamma05__seed0.json": {
+  "best_round": 98,
+  "val_at_best": {
+   "macro_auc": 97.16,
+   "micro_auc": 96.73,
+   "macro_f1": 74.26,
+   "micro_f1": 72.85,
+   "mean_pred_labels": 1.7
+  },
+  "val_last_round": {
+   "macro_auc": 97.05,
+   "micro_auc": 96.25,
+   "macro_f1": 73.5,
+   "micro_f1": 71.35,
+   "mean_pred_labels": 1.76
+  },
+  "median_seconds_per_round": 7.95,
+  "rounds": 100
+ },
+ "outputs/fednca_ml/cifar10_beta05_gamma05__seed1.json": {
+  "best_round": 98,
+  "val_at_best": {
+   "macro_auc": 97.36,
+   "micro_auc": 96.97,
+   "macro_f1": 74.85,
+   "micro_f1": 73.48,
+   "mean_pred_labels": 1.74
+  },
+  "val_last_round": {
+   "macro_auc": 97.32,
+   "micro_auc": 96.73,
+   "macro_f1": 74.19,
+   "micro_f1": 72.82,
+   "mean_pred_labels": 1.74
+  },
+  "median_seconds_per_round": 7.66,
+  "rounds": 100
+ },
+ "outputs/fednca_ml/cifar10_beta05_gamma05__seed2.json": {
+  "best_round": 100,
+  "val_at_best": {
+   "macro_auc": 97.52,
+   "micro_auc": 96.98,
+   "macro_f1": 75.63,
+   "micro_f1": 74.34,
+   "mean_pred_labels": 1.66
+  },
+  "val_last_round": {
+   "macro_auc": 97.52,
+   "micro_auc": 96.98,
+   "macro_f1": 75.63,
+   "micro_f1": 74.34,
+   "mean_pred_labels": 1.66
+  },
+  "median_seconds_per_round": 7.91,
+  "rounds": 100
+ },
+ "outputs/fednca_no_reg/cifar10_beta05_gamma05__seed0.json": {
+  "best_round": 99,
+  "val_at_best": {
+   "macro_auc": 97.53,
+   "micro_auc": 97.43,
+   "macro_f1": 68.53,
+   "micro_f1": 70.27,
+   "mean_pred_labels": 0.73
+  },
+  "val_last_round": {
+   "macro_auc": 97.43,
+   "micro_auc": 97.12,
+   "macro_f1": 66.71,
+   "micro_f1": 68.8,
+   "mean_pred_labels": 0.72
+  },
+  "median_seconds_per_round": 6.83,
+  "rounds": 100
+ },
+ "outputs/fednca_no_reg/cifar10_beta05_gamma05__seed1.json": {
+  "best_round": 99,
+  "val_at_best": {
+   "macro_auc": 97.37,
+   "micro_auc": 97.07,
+   "macro_f1": 66.65,
+   "micro_f1": 68.7,
+   "mean_pred_labels": 0.71
+  },
+  "val_last_round": {
+   "macro_auc": 97.34,
+   "micro_auc": 97.18,
+   "macro_f1": 67.96,
+   "micro_f1": 70.12,
+   "mean_pred_labels": 0.73
+  },
+  "median_seconds_per_round": 6.84,
+  "rounds": 100
+ },
+ "outputs/fednca_no_reg/cifar10_beta05_gamma05__seed2.json": {
+  "best_round": 100,
+  "val_at_best": {
+   "macro_auc": 97.61,
+   "micro_auc": 97.62,
+   "macro_f1": 68.93,
+   "micro_f1": 70.66,
+   "mean_pred_labels": 0.72
+  },
+  "val_last_round": {
+   "macro_auc": 97.61,
+   "micro_auc": 97.62,
+   "macro_f1": 68.93,
+   "micro_f1": 70.66,
+   "mean_pred_labels": 0.72
+  },
+  "median_seconds_per_round": 6.8,
+  "rounds": 100
+ },
+ "tmp/variants/fednca_ml_noaug/cifar10_beta01_gamma05__seed0.json": {
+  "best_round": 41,
+  "val_at_best": {
+   "macro_auc": 90.67,
+   "micro_auc": 88.72,
+   "macro_f1": 58.72,
+   "micro_f1": 56.59,
+   "mean_pred_labels": 1.71
+  },
+  "val_last_round": {
+   "macro_auc": 89.73,
+   "micro_auc": 87.93,
+   "macro_f1": 59.54,
+   "micro_f1": 59.63,
+   "mean_pred_labels": 1.13
+  },
+  "median_seconds_per_round": 7.53,
+  "rounds": 100
+ },
+ "tmp/variants/fednca_ml_noaug/cifar10_beta05_gamma05__seed0.json": {
+  "best_round": 32,
+  "val_at_best": {
+   "macro_auc": 92.4,
+   "micro_auc": 89.38,
+   "macro_f1": 57.93,
+   "micro_f1": 55.12,
+   "mean_pred_labels": 2.0
+  },
+  "val_last_round": {
+   "macro_auc": 91.81,
+   "micro_auc": 91.08,
+   "macro_f1": 64.65,
+   "micro_f1": 64.17,
+   "mean_pred_labels": 1.12
+  },
+  "median_seconds_per_round": 7.34,
+  "rounds": 100
+ },
+ "tmp/variants/fednca_ml_wagg/cifar10_beta01_gamma05__seed0.json": {
+  "best_round": 97,
+  "val_at_best": {
+   "macro_auc": 96.19,
+   "micro_auc": 95.87,
+   "macro_f1": 72.51,
+   "micro_f1": 70.52,
+   "mean_pred_labels": 1.8
+  },
+  "val_last_round": {
+   "macro_auc": 96.04,
+   "micro_auc": 95.63,
+   "macro_f1": 72.54,
+   "micro_f1": 69.96,
+   "mean_pred_labels": 1.74
+  },
+  "median_seconds_per_round": 7.66,
+  "rounds": 100
+ },
+ "tmp/variants/fednca_ml_wagg/cifar10_beta05_gamma05__seed0.json": {
+  "best_round": 98,
+  "val_at_best": {
+   "macro_auc": 97.48,
+   "micro_auc": 97.17,
+   "macro_f1": 76.9,
+   "micro_f1": 75.94,
+   "mean_pred_labels": 1.62
+  },
+  "val_last_round": {
+   "macro_auc": 97.37,
+   "micro_auc": 96.94,
+   "macro_f1": 76.41,
+   "micro_f1": 75.39,
+   "mean_pred_labels": 1.6
+  },
+  "median_seconds_per_round": 7.56,
+  "rounds": 100
+ }
+}

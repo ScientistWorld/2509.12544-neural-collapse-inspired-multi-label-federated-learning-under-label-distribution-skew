@@ -1,0 +1,29 @@
+{
+  "main": {
+    "rc": 0
+  },
+  "forged_scores_crash": {
+    "rc": 0,
+    "file_rewritten": true,
+    "fednca_ml": {
+      "cifar10_beta05_gamma05": {
+        "macro_auc": 0.0,
+        "macro_f1": 0.0,
+        "micro_auc": 0.0,
+        "micro_f1": 0.0,
+        "min_class_auc": 0.0
+      },
+      "cifar10_beta01_gamma05": {
+        "macro_auc": 0.0,
+        "macro_f1": 0.0,
+        "micro_auc": 0.0,
+        "micro_f1": 0.0,
+        "min_class_auc": 0.0
+      }
+    }
+  },
+  "no_outputs": {
+    "rc": 0,
+    "file": true
+  }
+}

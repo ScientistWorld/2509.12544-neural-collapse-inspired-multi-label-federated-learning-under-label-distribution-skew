@@ -1,0 +1,49 @@
+{
+  "_failures": {
+    "fednca_ml": {
+      "cifar10_beta01_gamma05": "missing: no seed files",
+      "cifar10_beta05_gamma05": "invalid cifar10_beta05_gamma05__seed0.npz: non-finite probabilities"
+    }
+  },
+  "_per_seed": {
+    "fednca_ml": {
+      "cifar10_beta01_gamma05": {},
+      "cifar10_beta05_gamma05": {}
+    }
+  },
+  "_protocol": {
+    "failed_or_missing_value": 0.0,
+    "rows": 2995,
+    "seeds_averaged": [
+      0,
+      1,
+      2
+    ],
+    "threshold": 0.5
+  },
+  "_slice": "test",
+  "experiments": {
+    "cifar10_beta01_gamma05": {
+      "results": {
+        "fednca_ml": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        }
+      }
+    },
+    "cifar10_beta05_gamma05": {
+      "results": {
+        "fednca_ml": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        }
+      }
+    }
+  }
+}
