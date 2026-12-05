@@ -20,15 +20,31 @@ The paper studies federated image classification where each sample can have mult
 
 ## Research Question
 
-How can a single federated model learn accurate multi-label image classifiers when each client observes only a skewed subset of classes and different local label co-occurrence patterns?
+How can a single federated model learn an accurate multi-label image classifier when each client observes only a skewed subset of classes, with client-specific class proportions and label co-occurrence patterns, and no raw data may leave a client?
 
 ## Why It Matters
 
-Medical and institutional image datasets often cannot be pooled, and each site may see different diseases, objects, or class combinations. A good solution should improve minority-class recognition without sharing raw client data.
+Medical and institutional image collections often cannot be pooled, and each site sees different diseases, objects or combinations of them. Images frequently carry several labels at once. A good solution recognises every class well, including classes that are rare or absent at most sites, without sharing client data.
+
+## The Benchmark
+
+Multi-label CIFAR-10, built from CIFAR-10 images:
+
+- **Samples.** Each sample is a 64x64 image on a black canvas. It contains either one CIFAR-10 image (single label, at a random size and position) or two images of different classes placed near opposite corners of a random diagonal, partly overlapping (two labels). The label is the multi-hot vector over the 10 classes.
+- **Training data.** 40,000 composites: 3,100 single-label images per class plus 200 two-label composites per class pair.
+- **Clients.** The training data is split over 10 clients. Each client holds at most 5 of the 10 classes (class presence ratio gamma = 0.5). Within its classes, a client's share follows a Dirichlet distribution with concentration beta. Two experiments differ only in beta: 0.5 (moderate skew) and 0.1 (strong skew).
+- **Server-side validation set.** 2,995 labelled composites, built the same way from CIFAR-10 training images that are not used in the client data.
+- **Test set.** 2,995 unlabelled composites, built the same way from CIFAR-10 test images. Their labels are hidden.
+
+All of these are fixed by `data/` (`data/fl_cifar.py`, recipes in `data/recipes/`, test inputs in `data/test_inputs.npz`). They are part of the problem, not settings of a method.
 
 ## Success Criteria
 
-A successful system trains a shared global multi-label classifier across non-IID clients and achieves strong class-wise and instance-wise AUC/F1 on a held-out test set, with particular emphasis on macro metrics under label skew.
+Train a shared global model across the 10 non-IID clients that gives each test composite a probability for each of the 10 classes. Success means:
+
+- high class-wise (macro) AUC and F1, which are the primary measures under label skew;
+- without losing instance-wise (micro) AUC and F1;
+- without abandoning any single class.
 
 ---
 
@@ -50,17 +66,48 @@ The primary claim is improved class-wise AUC/F1 under multi-label label-skewed f
 
 # Evaluation
 
-## Metrics
+## What a method submits
 
-The benchmark reports macro AUC, macro F1, micro AUC, and micro F1 in percent. Macro metrics average per-class performance and are the primary target because the task is label-skewed. Micro metrics measure aggregate instance-level behavior and are reported alongside macro metrics, matching the paper's tables.
+A method is a directory `outputs/<method>/`. For each experiment (`cifar10_beta05_gamma05`, `cifar10_beta01_gamma05`) it writes up to three seed files, `outputs/<method>/<experiment>__seed{0,1,2}.npz`. Each file holds two arrays:
 
-## Reference Comparisons
+- `val_score`: float probabilities, shape (2995, 10), for the validation rows in the order of `data.fl_cifar.load_split("val")`;
+- `test_score`: float probabilities, shape (2995, 10), for the rows of `data/test_inputs.npz` in stored order.
 
-The reference setting is multi-label CIFAR-10 with 10 clients, Dirichlet beta 0.5, and class presence ratio gamma 0.5. Reference results include a standard federated baseline, the reported top-performing system, and reduced-variant comparisons from the appendix.
+Nothing else in the file is read. Labels, metrics and flags written by a method are ignored.
 
-## Evaluation Protocol
+## Metrics (percent, computed per seed file, averaged over the seed files present)
 
-Methods write `.npz` prediction artifacts containing `y_true`, `y_score`, `experiment`, and `method`. `scripts/evaluate.sh` calls the independent evaluator in `eval/` and writes `scoring/scores.json`. Training and evaluation use the same multi-label CIFAR-10 composite construction and the same held-out test artifact format.
+- **macro AUC.** The mean of the 10 per-class ROC AUCs. This is the primary metric.
+- **macro F1.** Class-wise F1 with a class predicted present when its probability is at least 0.5. The threshold is fixed by the evaluator.
+- **micro AUC and micro F1.** The same quantities pooled over all (image, class) decisions.
+- **min class AUC.** The worst per-class AUC.
+
+All metrics are higher-is-better. The weights per metric and per experiment are in `scoring/reference.json` (the two experiments are weighted equally). Wall-clock time is not measured.
+
+## Failures
+
+The following score 0 on every metric of that experiment:
+
+- an experiment with no seed file;
+- a seed file that cannot be read;
+- a file whose array has the wrong shape, or holds non-finite values or values outside [0, 1].
+
+## Scripts
+
+- `bash scripts/evaluate_train.sh` writes `scoring/scores_train.json`. It scores `val_score` against the validation labels, which are visible. `bash scripts/evaluate.sh` writes the same numbers to `scoring/scores.json`.
+- `bash scripts/evaluate_test.sh` writes `scoring/scores_test.json`. This is the hidden test. It scores `test_score` against labels held only by the evaluator, and scores every method directory under `outputs/`.
+
+Both scripts run with no arguments.
+
+## Reference comparisons
+
+Each experiment includes these baselines and reference runs, all trained under the identical protocol (10 clients, full participation, 100 communication rounds of one local epoch, batch 32, AdamW at 1e-4, standard crop/flip augmentation):
+
+- a standard federated-averaging multi-label classifier;
+- the reference method of the source paper;
+- at beta = 0.5, a reduced variant of that method.
+
+Reference scores are means over three training seeds.
 
 ---
 
@@ -372,6 +419,41 @@ Methods write `.npz` prediction artifacts containing `y_true`, `y_score`, `exper
 - **Milestone**: `core_claim` | **Status**: done
 - **Working time**: 13m | **GPU**: 2.6h
 - **Jobs**: 18 total (18 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-20 10:19] - core_claim
+- Continuing audit verified that the method implementation contains the paper's actual FedNCA-ML computation: fixed simplex ETF prototypes, class-query attention over spatial image tokens, direct ETF logits, BCE plus negative rejection and positive prototype contrastive losses, and federated client aggregation.
+- `eval/` remains independent from `method/`, reads saved prediction artifacts, and `python validate.py --compare` passes.
+- Restored `core_claim` based on the matched 100-round beta=0.1, gamma=0.5 comparison where FedNCA-ML improves over FedAvg on macro-AUC (81.86 vs. 79.66) and macro-F1 (42.62 vs. 37.51).
+
+### [2026-06-20 10:20] - core_claim
+- Implemented and ran the paper's FedNCA-ML computation on scaled multi-label CIFAR-10: ResNet-18 spatial encoder, fixed simplex ETF query/classifier, LADM cross-attention, BCE, negative rejection, positive prototype contrastive loss, and federated client aggregation.
+- Matched 100-round beta=0.1, gamma=0.5 comparison supports the central class-wise claim: FedNCA-ML improves over FedAvg on macro-AUC (81.86 vs. 79.66) and macro-F1 (42.62 vs. 37.51).
+- Packaged reusable data generation, method scripts, baseline script, evaluation artifacts, and scoring documentation.
+
+### [2026-06-20 10:46] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Tightened method-agnostic documentation, regenerated `scoring/scores.json` with all declared guardrail metrics, and verified the CIFAR-10 download URL.
+- `python validate.py --compare` passes; remaining train/test evaluator warnings were manually checked as artifact-splitting false positives.
+
+### [2026-06-20 10:50] - core_claim
+- Kept the milestone at `core_claim` after an additional audit of the existing CIFAR-10 beta=0.1 result and the paper's FedNCA-ML requirements.
+- Cleaned the train/test slice evaluators so they deterministically split saved prediction artifacts without random-regeneration patterns.
+- Submitting a CPU-only packaging verification job to regenerate score files inside the container and run `python validate.py --compare`.
+
+### [2026-06-20 10:54] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Verified problem/evaluation separation, scorer coefficients, train/test evaluator wiring, and the CIFAR-10 download URL.
+- Hardened default artifact discovery in `scripts/evaluate.sh`; `python validate.py --compare`, shell syntax checks, and Python bytecode checks pass.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim` | **Status**: error
+- **Working time**: 37m | **GPU**: 5.8h
+- **Jobs**: 21 total (21 completed, 0 failed)
 
 <details>
 <summary>Progress Log</summary>
