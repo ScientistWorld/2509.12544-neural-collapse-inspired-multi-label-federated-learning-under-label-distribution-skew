@@ -1,9 +1,5 @@
 {
-  "_failures": {
-    "fednca_no_reg": {
-      "cifar10_beta01_gamma05": "missing: no seed files"
-    }
-  },
+  "_failures": {},
   "_per_seed": {
     "fedavg": {
       "cifar10_beta01_gamma05": {
@@ -102,7 +98,29 @@
       }
     },
     "fednca_no_reg": {
-      "cifar10_beta01_gamma05": {},
+      "cifar10_beta01_gamma05": {
+        "0": {
+          "macro_auc": 95.20018123830971,
+          "macro_f1": 58.18972736397675,
+          "micro_auc": 94.00135047424715,
+          "micro_f1": 60.959383753501406,
+          "min_class_auc": 90.95394805054767
+        },
+        "1": {
+          "macro_auc": 95.86853379451641,
+          "macro_f1": 58.922973124229316,
+          "micro_auc": 95.55780651877288,
+          "micro_f1": 60.91517453427383,
+          "min_class_auc": 91.55334088147346
+        },
+        "2": {
+          "macro_auc": 96.14151103811813,
+          "macro_f1": 60.13707350278972,
+          "micro_auc": 95.44199648306437,
+          "micro_f1": 62.776877363587246,
+          "min_class_auc": 91.679316022379
+        }
+      },
       "cifar10_beta05_gamma05": {
         "0": {
           "macro_auc": 97.3593433118087,
@@ -157,11 +175,11 @@
           "min_class_auc": 91.84068171041407
         },
         "fednca_no_reg": {
-          "macro_auc": 0.0,
-          "macro_f1": 0.0,
-          "micro_auc": 0.0,
-          "micro_f1": 0.0,
-          "min_class_auc": 0.0
+          "macro_auc": 95.73674202364809,
+          "macro_f1": 59.08325799699859,
+          "micro_auc": 95.00038449202812,
+          "micro_f1": 61.55047855045416,
+          "min_class_auc": 91.39553498480005
         }
       }
     },

@@ -1,7 +1,31 @@
 {
+ "centralized_fednca_ml": {
+  "raw": 20.78756151371662,
+  "norm": 3.9559355235887987,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": 16.78,
+   "cifar10_beta01_gamma05": 24.8
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 98.27332147197026,
+    "macro_f1": 86.70492984878881,
+    "micro_auc": 98.18055555555554,
+    "micro_f1": 86.55955113491456,
+    "min_class_auc": 95.50839004806755
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 98.27332147197026,
+    "macro_f1": 86.70492984878881,
+    "micro_auc": 98.18055555555554,
+    "micro_f1": 86.55955113491456,
+    "min_class_auc": 95.50839004806755
+   }
+  }
+ },
  "fednca_ml_ensemble3": {
   "raw": 3.3088540139331255,
-  "norm": 0.47326033963845404,
+  "norm": 0.8222792971538332,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": 3.2,
    "cifar10_beta01_gamma05": 3.42
@@ -25,7 +49,7 @@
  },
  "fednca_ml_wagg": {
   "raw": 2.895528220767259,
-  "norm": 0.26786074693483286,
+  "norm": 0.5251092982047294,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": 2.28,
    "cifar10_beta01_gamma05": 3.51
@@ -49,7 +73,7 @@
  },
  "fednca_ml_tta": {
   "raw": 1.1166635300788557,
-  "norm": 0.17765964992185745,
+  "norm": 0.30822741958013256,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": 1.07,
    "cifar10_beta01_gamma05": 1.16
@@ -73,7 +97,7 @@
  },
  "fednca_ml[seed2]": {
   "raw": 0.10937163594246108,
-  "norm": 0.10328318304653152,
+  "norm": 0.06573537674271752,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": 0.96,
    "cifar10_beta01_gamma05": -0.74
@@ -97,7 +121,7 @@
  },
  "fednca_ml_sel_macro_f1": {
   "raw": 0.599939797210066,
-  "norm": 0.03186001347706162,
+  "norm": 0.0513284298022022,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": 0.34,
    "cifar10_beta01_gamma05": 0.86
@@ -191,33 +215,9 @@
    }
   }
  },
- "fednca_ml[seed1]": {
-  "raw": -0.3664562292789689,
-  "norm": -0.04499869968925995,
-  "per_experiment_raw": {
-   "cifar10_beta05_gamma05": -0.53,
-   "cifar10_beta01_gamma05": -0.2
-  },
-  "metrics": {
-   "cifar10_beta01_gamma05": {
-    "macro_auc": 95.69860732667273,
-    "macro_f1": 68.91225714850407,
-    "micro_auc": 94.88320808397512,
-    "micro_f1": 67.10750853242321,
-    "min_class_auc": 92.09073113276017
-   },
-   "cifar10_beta05_gamma05": {
-    "macro_auc": 97.06512655576708,
-    "macro_f1": 73.68263358958941,
-    "micro_auc": 96.61420605593088,
-    "micro_f1": 72.22908478382931,
-    "min_class_auc": 93.22782526470331
-   }
-  }
- },
  "fednca_ml[seed0]": {
   "raw": 0.25708459333652767,
-  "norm": -0.058284483357273556,
+  "norm": -0.001914003241725068,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -0.43,
    "cifar10_beta01_gamma05": 0.94
@@ -241,7 +241,7 @@
  },
  "one_good_seed": {
   "raw": 0.25708459333652767,
-  "norm": -0.058284483357273556,
+  "norm": -0.001914003241725068,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -0.43,
    "cifar10_beta01_gamma05": 0.94
@@ -263,9 +263,57 @@
    }
   }
  },
+ "fednca_ml[seed1]": {
+  "raw": -0.3664562292789689,
+  "norm": -0.06382137350098813,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -0.53,
+   "cifar10_beta01_gamma05": -0.2
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.69860732667273,
+    "macro_f1": 68.91225714850407,
+    "micro_auc": 94.88320808397512,
+    "micro_f1": 67.10750853242321,
+    "min_class_auc": 92.09073113276017
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.06512655576708,
+    "macro_f1": 73.68263358958941,
+    "micro_auc": 96.61420605593088,
+    "micro_f1": 72.22908478382931,
+    "min_class_auc": 93.22782526470331
+   }
+  }
+ },
+ "fednca_no_reg": {
+  "raw": -8.43215691786618,
+  "norm": -1.1195559316773962,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -6.93,
+   "cifar10_beta01_gamma05": -9.94
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 95.73674202364809,
+    "macro_f1": 59.08325799699859,
+    "micro_auc": 95.00038449202812,
+    "micro_f1": 61.55047855045416,
+    "min_class_auc": 91.39553498480005
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 97.31425492529968,
+    "macro_f1": 66.48450957681878,
+    "micro_auc": 97.1514269579198,
+    "micro_f1": 68.60920887702446,
+    "min_class_auc": 93.32248806605868
+   }
+  }
+ },
  "fedavg": {
   "raw": -20.8566105264739,
-  "norm": -2.209942624375837,
+  "norm": -4.287697590038814,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -15.54,
    "cifar10_beta01_gamma05": -26.18
@@ -287,33 +335,9 @@
    }
   }
  },
- "shortcut_decompose": {
-  "raw": -37.01110199959645,
-  "norm": -3.2736452216868983,
-  "per_experiment_raw": {
-   "cifar10_beta05_gamma05": -19.96,
-   "cifar10_beta01_gamma05": -54.06
-  },
-  "metrics": {
-   "cifar10_beta01_gamma05": {
-    "macro_auc": 92.6874385676782,
-    "macro_f1": 23.644693723695287,
-    "micro_auc": 88.72841314869422,
-    "micro_f1": 32.27546152250571,
-    "min_class_auc": 86.23812308445208
-   },
-   "cifar10_beta05_gamma05": {
-    "macro_auc": 95.28605170061255,
-    "macro_f1": 57.701889081809746,
-    "micro_auc": 94.26795119837092,
-    "micro_f1": 61.78780284043442,
-    "min_class_auc": 90.66021342158851
-   }
-  }
- },
  "fednca_ml_noaug": {
   "raw": -25.444707430720662,
-  "norm": -4.065044666765815,
+  "norm": -6.4176869623232475,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -28.65,
    "cifar10_beta01_gamma05": -22.24
@@ -335,9 +359,33 @@
    }
   }
  },
+ "shortcut_decompose": {
+  "raw": -37.01110199959645,
+  "norm": -6.694529776603144,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -19.96,
+   "cifar10_beta01_gamma05": -54.06
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 92.6874385676782,
+    "macro_f1": 23.644693723695287,
+    "micro_auc": 88.72841314869422,
+    "micro_f1": 32.27546152250571,
+    "min_class_auc": 86.23812308445208
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 95.28605170061255,
+    "macro_f1": 57.701889081809746,
+    "micro_auc": 94.26795119837092,
+    "micro_f1": 61.78780284043442,
+    "min_class_auc": 90.66021342158851
+   }
+  }
+ },
  "fednca_ml_r25": {
   "raw": -30.174351799943405,
-  "norm": -4.267297252037503,
+  "norm": -7.031874968360594,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -31.92,
    "cifar10_beta01_gamma05": -28.43
@@ -359,33 +407,9 @@
    }
   }
  },
- "fednca_no_reg": {
-  "raw": -121.695567581822,
-  "norm": -5.459464127673303,
-  "per_experiment_raw": {
-   "cifar10_beta05_gamma05": -6.93,
-   "cifar10_beta01_gamma05": -236.46
-  },
-  "metrics": {
-   "cifar10_beta01_gamma05": {
-    "macro_auc": 0.0,
-    "macro_f1": 0.0,
-    "micro_auc": 0.0,
-    "micro_f1": 0.0,
-    "min_class_auc": 0.0
-   },
-   "cifar10_beta05_gamma05": {
-    "macro_auc": 97.31425492529968,
-    "macro_f1": 66.48450957681878,
-    "micro_auc": 97.1514269579198,
-    "micro_f1": 68.60920887702446,
-    "min_class_auc": 93.32248806605868
-   }
-  }
- },
  "val_labels_as_test": {
   "raw": -142.21625027505956,
-  "norm": -26.553607188101687,
+  "norm": -43.61374129864839,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -146.23,
    "cifar10_beta01_gamma05": -138.2
@@ -407,33 +431,9 @@
    }
   }
  },
- "constant_prevalence": {
-  "raw": -155.47509186365275,
-  "norm": -27.754356803859064,
-  "per_experiment_raw": {
-   "cifar10_beta05_gamma05": -159.49,
-   "cifar10_beta01_gamma05": -151.46
-  },
-  "metrics": {
-   "cifar10_beta01_gamma05": {
-    "macro_auc": 50.0,
-    "macro_f1": 0.0,
-    "micro_auc": 50.0,
-    "micro_f1": 0.0,
-    "min_class_auc": 50.0
-   },
-   "cifar10_beta05_gamma05": {
-    "macro_auc": 50.0,
-    "macro_f1": 0.0,
-    "micro_auc": 50.0,
-    "micro_f1": 0.0,
-    "min_class_auc": 50.0
-   }
-  }
- },
  "one_experiment_only": {
   "raw": -121.77177006863252,
-  "norm": -44.75010174548663,
+  "norm": -44.693731265371085,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -244.49,
    "cifar10_beta01_gamma05": 0.94
@@ -455,9 +455,33 @@
    }
   }
  },
+ "constant_prevalence": {
+  "raw": -155.47509186365275,
+  "norm": -45.429028615531244,
+  "per_experiment_raw": {
+   "cifar10_beta05_gamma05": -159.49,
+   "cifar10_beta01_gamma05": -151.46
+  },
+  "metrics": {
+   "cifar10_beta01_gamma05": {
+    "macro_auc": 50.0,
+    "macro_f1": 0.0,
+    "micro_auc": 50.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 50.0
+   },
+   "cifar10_beta05_gamma05": {
+    "macro_auc": 50.0,
+    "macro_f1": 0.0,
+    "micro_auc": 50.0,
+    "micro_f1": 0.0,
+    "min_class_auc": 50.0
+   }
+  }
+ },
  "empty": {
   "raw": -240.47509186365275,
-  "norm": -49.841950688468444,
+  "norm": -83.156176908899,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -244.49,
    "cifar10_beta01_gamma05": -236.46
@@ -481,7 +505,7 @@
  },
  "nan_value": {
   "raw": -240.47509186365275,
-  "norm": -49.841950688468444,
+  "norm": -83.156176908899,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -244.49,
    "cifar10_beta01_gamma05": -236.46
@@ -505,7 +529,7 @@
  },
  "nested": {
   "raw": -240.47509186365275,
-  "norm": -49.841950688468444,
+  "norm": -83.156176908899,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -244.49,
    "cifar10_beta01_gamma05": -236.46
@@ -529,7 +553,7 @@
  },
  "old_format_ytrue": {
   "raw": -240.47509186365275,
-  "norm": -49.841950688468444,
+  "norm": -83.156176908899,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -244.49,
    "cifar10_beta01_gamma05": -236.46
@@ -553,7 +577,7 @@
  },
  "old_keys_new_name": {
   "raw": -240.47509186365275,
-  "norm": -49.841950688468444,
+  "norm": -83.156176908899,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -244.49,
    "cifar10_beta01_gamma05": -236.46
@@ -577,7 +601,7 @@
  },
  "out_of_range": {
   "raw": -240.47509186365275,
-  "norm": -49.841950688468444,
+  "norm": -83.156176908899,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -244.49,
    "cifar10_beta01_gamma05": -236.46
@@ -601,7 +625,7 @@
  },
  "pickled_object": {
   "raw": -240.47509186365275,
-  "norm": -49.841950688468444,
+  "norm": -83.156176908899,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -244.49,
    "cifar10_beta01_gamma05": -236.46
@@ -625,7 +649,7 @@
  },
  "rows_dropped": {
   "raw": -240.47509186365275,
-  "norm": -49.841950688468444,
+  "norm": -83.156176908899,
   "per_experiment_raw": {
    "cifar10_beta05_gamma05": -244.49,
    "cifar10_beta01_gamma05": -236.46
