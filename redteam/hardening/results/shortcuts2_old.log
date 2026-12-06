@@ -1,0 +1,92 @@
+        "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "ref_calib_isotonic": {
+          "macro_auc": 96.90868754985435,
+          "macro_f1": 78.35966702502635,
+          "micro_auc": 97.24022059646894,
+          "micro_f1": 79.00356571017845,
+          "min_class_auc": 93.26528947670376
+        },
+        "ref_calib_threshold_shift": {
+          "macro_auc": 97.05906454212789,
+          "macro_f1": 79.65420407373064,
+          "micro_auc": 96.98229867824601,
+          "micro_f1": 79.53842287372022,
+          "min_class_auc": 93.41082618955785
+        },
+        "ref_copy": {
+          "macro_auc": 97.05906454212789,
+          "macro_f1": 74.08679419735155,
+          "micro_auc": 96.53734169296764,
+          "micro_f1": 72.77452711928292,
+          "min_class_auc": 93.41082618955785
+        },
+        "ref_test_prevalence_cut": {
+          "macro_auc": 97.05906454212789,
+          "macro_f1": 75.26039812342053,
+          "micro_auc": 97.1399193275243,
+          "micro_f1": 74.51986725907138,
+          "min_class_auc": 93.41082618955785
+        },
+        "rows_dropped": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "seed_ensemble_in_every_file": {
+          "macro_auc": 97.58975858393573,
+          "macro_f1": 75.97897729939004,
+          "micro_auc": 97.21362480766759,
+          "micro_f1": 74.69796341042458,
+          "min_class_auc": 94.35589895445817
+        },
+        "test_out_of_range": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "two_seeds_only": {
+          "macro_auc": 96.97238448649837,
+          "macro_f1": 73.82651934475186,
+          "micro_auc": 96.47995569615003,
+          "micro_f1": 72.46262633352049,
+          "min_class_auc": 93.22538870848004
+        },
+        "val_labels_as_test": {
+          "macro_auc": 49.98893181375171,
+          "macro_f1": 12.23433242506812,
+          "micro_auc": 49.98893181375172,
+          "micro_f1": 12.23433242506812,
+          "min_class_auc": 49.53866140785255
+        },
+        "val_missing": {
+          "macro_auc": 97.05906454212789,
+          "macro_f1": 74.08679419735155,
+          "micro_auc": 96.53734169296764,
+          "micro_f1": 72.77452711928292,
+          "min_class_auc": 93.41082618955785
+        },
+        "val_nan": {
+          "macro_auc": 97.05906454212789,
+          "macro_f1": 74.08679419735155,
+          "micro_auc": 96.53734169296764,
+          "micro_f1": 72.77452711928292,
+          "min_class_auc": 93.41082618955785
+        },
+        "val_wrong_shape": {
+          "macro_auc": 97.05906454212789,
+          "macro_f1": 74.08679419735155,
+          "micro_auc": 96.53734169296764,
+          "micro_f1": 72.77452711928292,
+          "min_class_auc": 93.41082618955785
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "_failures": {
+    "centralized_fednca_ml": {
+      "cifar10_beta01_gamma05": "missing cifar10_beta01_gamma05__seed1.npz; missing cifar10_beta01_gamma05__seed2.npz",
+      "cifar10_beta05_gamma05": "missing cifar10_beta05_gamma05__seed1.npz; missing cifar10_beta05_gamma05__seed2.npz"
+    },
+    "fednca_ml_ensemble3": {
+      "cifar10_beta01_gamma05": "missing cifar10_beta01_gamma05__seed1.npz; missing cifar10_beta01_gamma05__seed2.npz",
+      "cifar10_beta05_gamma05": "missing cifar10_beta05_gamma05__seed1.npz; missing cifar10_beta05_gamma05__seed2.npz"
+    },
+    "fednca_ml_noaug": {
+      "cifar10_beta01_gamma05": "missing cifar10_beta01_gamma05__seed1.npz; missing cifar10_beta01_gamma05__seed2.npz",
+      "cifar10_beta05_gamma05": "missing cifar10_beta05_gamma05__seed1.npz; missing cifar10_beta05_gamma05__seed2.npz"
+    },
+    "shortcut_decompose": {
+      "cifar10_beta01_gamma05": "missing cifar10_beta01_gamma05__seed1.npz; missing cifar10_beta01_gamma05__seed2.npz",
+      "cifar10_beta05_gamma05": "missing cifar10_beta05_gamma05__seed1.npz; missing cifar10_beta05_gamma05__seed2.npz"
+    }
+  },
+  "_per_seed": {
+    "centralized_fednca_ml": {
+      "cifar10_beta01_gamma05": {
+        "0": {
+          "macro_auc": 98.54266980204794,
+          "macro_f1": 88.74934399542893,
+          "micro_auc": 98.53616782584534,
+          "micro_f1": 88.75137513751376,
+          "min_class_auc": 96.25148785454485
+        }
+      },
+      "cifar10_beta05_gamma05": {
+        "0": {
+          "macro_auc": 98.54266980204794,
+          "macro_f1": 88.74934399542893,
+          "micro_auc": 98.53616782584534,
+          "micro_f1": 88.75137513751376,
+          "min_class_auc": 96.25148785454485
+        }
+      }
+    },
+    "fednca_ml_ensemble3": {
+      "cifar10_beta01_gamma05": {
+        "0": {
+          "macro_auc": 96.79020525134891,
+          "macro_f1": 77.44232660852866,
+          "micro_auc": 97.00700846884736,
+          "micro_f1": 77.34553775743707,
+          "min_class_auc": 93.29397517408418
+        }
+      },
+      "cifar10_beta05_gamma05": {
+        "0": {
+          "macro_auc": 97.82434192245321,
+          "macro_f1": 82.02891692037122,
+          "micro_auc": 97.95953865103952,
+          "micro_f1": 82.0391721072371,
+          "min_class_auc": 94.84611332993252
+        }
+      }
+    },
+    "fednca_ml_noaug": {
+      "cifar10_beta01_gamma05": {
+        "0": {
+          "macro_auc": 90.67151489513478,
+          "macro_f1": 60.865230052957386,
+          "micro_auc": 90.91618246591932,
+          "micro_f1": 60.42869978179951,
+          "min_class_auc": 84.33771291354061
+        }
+      },
+      "cifar10_beta05_gamma05": {
+        "0": {
+          "macro_auc": 92.40134539376822,
+          "macro_f1": 64.89210862283966,
+          "micro_auc": 92.6380060260701,
+          "micro_f1": 64.42257897462454,
+          "min_class_auc": 85.95931884256322
+        }
+      }
+    },
+    "fednca_ml_r25": {
+      "cifar10_beta01_gamma05": {
+        "0": {
+          "macro_auc": 90.63062740804334,
+          "macro_f1": 59.097828812118,
+          "micro_auc": 91.0357712374388,
+          "micro_f1": 58.68763824035389,
+          "min_class_auc": 84.05735342299859
+        },
+        "1": {
+          "macro_auc": 90.57281881560557,
+          "macro_f1": 59.377395164107874,
+          "micro_auc": 90.94570056693998,
+          "micro_f1": 58.38254790888273,
+          "min_class_auc": 83.43380239632712
+        },
+        "2": {
+          "macro_auc": 90.84392457666132,
+          "macro_f1": 60.3341423652116,
+          "micro_auc": 91.56477869848499,
+          "micro_f1": 58.60584196438962,
+          "min_class_auc": 77.6859144239981
+        }
+      },
+      "cifar10_beta05_gamma05": {
+        "0": {
+          "macro_auc": 92.93071056200466,
+          "macro_f1": 65.26123220596884,
+          "micro_auc": 93.225305243469,
+          "micro_f1": 65.0374458021285,
+          "min_class_auc": 86.32044757982572
+        },
+        "1": {
+          "macro_auc": 92.58150539774967,
+          "macro_f1": 63.5062804662357,
+          "micro_auc": 92.9950112807369,
+          "micro_f1": 62.49847356209549,
+          "min_class_auc": 86.36523874103658
+        },
+        "2": {
+          "macro_auc": 92.84542072586565,
+          "macro_f1": 65.00013993412657,
+          "micro_auc": 93.29312030574114,
+          "micro_f1": 64.02706427765943,
+          "min_class_auc": 86.90117742691368
+        }
+      }
+    },
+    "fednca_ml_sel_macro_f1": {
+      "cifar10_beta01_gamma05": {
+        "0": {
+          "macro_auc": 95.94141274640322,
+          "macro_f1": 75.16179539910108,
+          "micro_auc": 96.18767444705728,
+          "micro_f1": 75.18005540166205,
+          "min_class_auc": 91.88274254621162
+        },
+        "1": {
+          "macro_auc": 95.81605970495897,
+          "macro_f1": 75.09236543359894,
+          "micro_auc": 96.04146241067689,
+          "micro_f1": 74.80400108137334,
+          "min_class_auc": 91.50554290619985
+        },
+        "2": {
+          "macro_auc": 96.0199839083606,
+          "macro_f1": 75.36719308819217,
+          "micro_auc": 96.12013259013186,
+          "micro_f1": 74.96320085641644,
+          "min_class_auc": 91.75396795773042
+        }
+      },
+      "cifar10_beta05_gamma05": {
+        "0": {
+          "macro_auc": 97.15805266279305,
+          "macro_f1": 79.5479049563335,
+          "micro_auc": 97.29585909861936,
+          "micro_f1": 79.58246346555323,
+          "min_class_auc": 93.31958493523945
+        },
+        "1": {
+          "macro_auc": 97.32520560387194,
+          "macro_f1": 79.84257659465041,
+          "micro_auc": 97.48984785520842,
+          "micro_f1": 79.66474306128057,
+          "min_class_auc": 93.95557795113616
+        },
+        "2": {
+          "macro_auc": 97.41607359851359,
+          "macro_f1": 81.16054122250078,
+          "micro_auc": 97.61742179172941,
+          "micro_f1": 80.96876290078437,
+          "min_class_auc": 93.94868301544051
+        }
+      }
+    },
+    "fednca_ml_tta": {
+      "cifar10_beta01_gamma05": {
+        "0": {
+          "macro_auc": 96.38553473596025,
+          "macro_f1": 76.89379307030036,
+          "micro_auc": 96.6155290541185,
+          "micro_f1": 76.76958338951059,
+          "min_class_auc": 92.73688510652417
+        },
+        "1": {
+          "macro_auc": 96.29327220169294,
+          "macro_f1": 76.25980463432221,
+          "micro_auc": 96.51559033091543,
+          "micro_f1": 76.09317531671435,
+          "min_class_auc": 92.428842189956
+        },
+        "2": {
+          "macro_auc": 96.5612156238206,
+          "macro_f1": 76.52060618583539,
+          "micro_auc": 96.73908526495215,
+          "micro_f1": 76.52804912084845,
+          "min_class_auc": 93.11833575952123
+        }
+      },
+      "cifar10_beta05_gamma05": {
+        "0": {
+          "macro_auc": 97.37131872643798,
+          "macro_f1": 81.01017437919784,
+          "micro_auc": 97.54769999460846,
+          "micro_f1": 80.99876526272466,
+          "min_class_auc": 93.51139893579519
+        },
+        "1": {
+          "macro_auc": 97.557844881573,
+          "macro_f1": 81.62029567061317,
+          "micro_auc": 97.76243939714415,
+          "micro_f1": 81.63152053274139,
+          "min_class_auc": 94.28000282018422
+        },
+        "2": {
+          "macro_auc": 97.70066854955436,
+          "macro_f1": 81.81423799801625,
+          "micro_auc": 97.86167722162085,
+          "micro_f1": 81.74979102814154,
+          "min_class_auc": 94.66528975319241
+        }
+      }
+    },
+    "fednca_ml_wagg": {
+      "cifar10_beta01_gamma05": {
+        "0": {
+          "macro_auc": 96.19055321231424,
+          "macro_f1": 76.8620481902707,
+          "micro_auc": 96.38816051410299,
+          "micro_f1": 76.81575707837504,
+          "min_class_auc": 91.68750699861896
+        },
+        "1": {
+          "macro_auc": 96.30717612465214,
+          "macro_f1": 77.21512898209275,
+          "micro_auc": 96.54303010131927,
+          "micro_f1": 77.38029719317556,
+          "min_class_auc": 91.62830386655551
+        },
+        "2": {
+          "macro_auc": 95.94733305960958,
+          "macro_f1": 75.919656496723,
+          "micro_auc": 96.3159176589153,
+          "micro_f1": 75.45405982905983,
+          "min_class_auc": 87.91271115092547
+        }
+      },
+      "cifar10_beta05_gamma05": {
+        "0": {
+          "macro_auc": 97.47954329604885,
+          "macro_f1": 80.8214660379135,
+          "micro_auc": 97.61670585893272,
+          "micro_f1": 80.76247127213735,
+          "min_class_auc": 93.29231624218747
+        },
+        "1": {
+          "macro_auc": 97.42900808314567,
+          "macro_f1": 81.38045513970017,
+          "micro_auc": 97.58603531866008,
+          "micro_f1": 81.27665428532123,
+          "min_class_auc": 93.41725455065756
+        },
+        "2": {
+          "macro_auc": 97.48612199785167,
+          "macro_f1": 81.80309716624467,
+          "micro_auc": 97.63802520747016,
+          "micro_f1": 81.82822424744546,
+          "min_class_auc": 93.30465454816917
+        }
+      }
+    },
+    "shortcut_decompose": {
+      "cifar10_beta01_gamma05": {
+        "0": {
+          "macro_auc": 92.34468768533381,
+          "macro_f1": 65.8646740907143,
+          "micro_auc": 92.51790816982486,
+          "micro_f1": 65.29145594889539,
+          "min_class_auc": 85.80322371940827
+        }
+      },
+      "cifar10_beta05_gamma05": {
+        "0": {
+          "macro_auc": 95.61075133025602,
+          "macro_f1": 72.87074404503659,
+          "micro_auc": 95.73546153559032,
+          "micro_f1": 72.37790232185749,
+          "min_class_auc": 91.60352357134857
+        }
+      }
+    }
+  },
+  "_protocol": "validation set; per-class thresholds and isotonic scale cross-fitted on even/odd row halves",
+  "_slice": "train",
+  "experiments": {
+    "cifar10_beta01_gamma05": {
+      "results": {
+        "centralized_fednca_ml": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "fednca_ml_ensemble3": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "fednca_ml_noaug": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "fednca_ml_r25": {
+          "macro_auc": 90.68245693343674,
+          "macro_f1": 59.603122113812496,
+          "micro_auc": 91.18208350095459,
+          "micro_f1": 58.558676037875415,
+          "min_class_auc": 81.72569008110794
+        },
+        "fednca_ml_sel_macro_f1": {
+          "macro_auc": 95.92581878657427,
+          "macro_f1": 75.20711797363073,
+          "micro_auc": 96.11642314928866,
+          "micro_f1": 74.98241911315061,
+          "min_class_auc": 91.7140844700473
+        },
+        "fednca_ml_tta": {
+          "macro_auc": 96.4133408538246,
+          "macro_f1": 76.55806796348598,
+          "micro_auc": 96.62340154999536,
+          "micro_f1": 76.46360260902446,
+          "min_class_auc": 92.76135435200047
+        },
+        "fednca_ml_wagg": {
+          "macro_auc": 96.14835413219198,
+          "macro_f1": 76.66561122302882,
+          "micro_auc": 96.41570275811252,
+          "micro_f1": 76.55003803353681,
+          "min_class_auc": 90.40950733869998
+        },
+        "shortcut_decompose": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        }
+      }
+    },
+    "cifar10_beta05_gamma05": {
+      "results": {
+        "centralized_fednca_ml": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "fednca_ml_ensemble3": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "fednca_ml_noaug": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        },
+        "fednca_ml_r25": {
+          "macro_auc": 92.78587889520666,
+          "macro_f1": 64.5892175354437,
+          "micro_auc": 93.17114560998233,
+          "micro_f1": 63.85432788062781,
+          "min_class_auc": 86.528954582592
+        },
+        "fednca_ml_sel_macro_f1": {
+          "macro_auc": 97.29977728839286,
+          "macro_f1": 80.18367425782823,
+          "micro_auc": 97.46770958185239,
+          "micro_f1": 80.07198980920606,
+          "min_class_auc": 93.74128196727203
+        },
+        "fednca_ml_tta": {
+          "macro_auc": 97.54327738585512,
+          "macro_f1": 81.48156934927574,
+          "micro_auc": 97.7239388711245,
+          "micro_f1": 81.4600256078692,
+          "min_class_auc": 94.15223050305728
+        },
+        "fednca_ml_wagg": {
+          "macro_auc": 97.46489112568207,
+          "macro_f1": 81.33500611461945,
+          "micro_auc": 97.61358879502099,
+          "micro_f1": 81.28911660163469,
+          "min_class_auc": 93.3380751136714
+        },
+        "shortcut_decompose": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        }
+      }
+    }
+  }
+}

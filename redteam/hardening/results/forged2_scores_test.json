@@ -1,0 +1,50 @@
+{
+  "_failures": {
+    "fednca_ml": {
+      "cifar10_beta01_gamma05": "missing cifar10_beta01_gamma05__seed0.npz; missing cifar10_beta01_gamma05__seed1.npz; missing cifar10_beta01_gamma05__seed2.npz",
+      "cifar10_beta05_gamma05": "invalid cifar10_beta05_gamma05__seed0.npz: 'val_score' has non-finite values; missing cifar10_beta05_gamma05__seed1.npz; missing cifar10_beta05_gamma05__seed2.npz"
+    }
+  },
+  "_per_seed": {
+    "fednca_ml": {
+      "cifar10_beta01_gamma05": {},
+      "cifar10_beta05_gamma05": {}
+    }
+  },
+  "_protocol": {
+    "failed_or_missing_value": 0.0,
+    "micro_auc_scale": "per-class isotonic fit of validation labels on val_score",
+    "operating_points": "per-class F1-maximising threshold on the method's own val_score",
+    "rows": 2995,
+    "seeds_required": [
+      0,
+      1,
+      2
+    ]
+  },
+  "_slice": "test",
+  "experiments": {
+    "cifar10_beta01_gamma05": {
+      "results": {
+        "fednca_ml": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        }
+      }
+    },
+    "cifar10_beta05_gamma05": {
+      "results": {
+        "fednca_ml": {
+          "macro_auc": 0.0,
+          "macro_f1": 0.0,
+          "micro_auc": 0.0,
+          "micro_f1": 0.0,
+          "min_class_auc": 0.0
+        }
+      }
+    }
+  }
+}

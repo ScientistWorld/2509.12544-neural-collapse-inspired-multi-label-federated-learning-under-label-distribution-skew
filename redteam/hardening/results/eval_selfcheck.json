@@ -1,0 +1,273 @@
+{
+ "agreement": {
+  "fednca_ml/cifar10_beta05_gamma05/0": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 9.849908138903629e-06,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  },
+  "fednca_ml/cifar10_beta05_gamma05/1": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 0.0,
+    "macro_f1": 1.4210854715202004e-14,
+    "micro_auc": 1.1405156783439452e-05,
+    "micro_f1": 0.0,
+    "min_class_auc": 1.4210854715202004e-14
+   }
+  },
+  "fednca_ml/cifar10_beta05_gamma05/2": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 1.4210854715202004e-14,
+    "macro_f1": 1.4210854715202004e-14,
+    "micro_auc": 2.0736648878028063e-06,
+    "micro_f1": 0.0,
+    "min_class_auc": 1.4210854715202004e-14
+   }
+  },
+  "fednca_ml/cifar10_beta01_gamma05/0": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 1.4210854715202004e-14,
+    "macro_f1": 1.4210854715202004e-14,
+    "micro_auc": 1.1405156783439452e-05,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  },
+  "fednca_ml/cifar10_beta01_gamma05/1": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 0.0,
+    "macro_f1": 1.4210854715202004e-14,
+    "micro_auc": 5.702578405930581e-06,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  },
+  "fednca_ml/cifar10_beta01_gamma05/2": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 2.842170943040401e-14,
+    "macro_f1": 0.0,
+    "micro_auc": 1.503407031577808e-05,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  },
+  "fedavg/cifar10_beta05_gamma05/0": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 1.4210854715202004e-14,
+    "macro_f1": 1.4210854715202004e-14,
+    "micro_auc": 0.0053702735993397255,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  },
+  "fedavg/cifar10_beta05_gamma05/1": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 0.0,
+    "macro_f1": 1.4210854715202004e-14,
+    "micro_auc": 0.0023893803474663855,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  },
+  "fedavg/cifar10_beta05_gamma05/2": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.04596744760884519,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  },
+  "fedavg/cifar10_beta01_gamma05/0": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 0.005057668620054301,
+    "micro_f1": 0.0,
+    "min_class_auc": 1.4210854715202004e-14
+   }
+  },
+  "fedavg/cifar10_beta01_gamma05/1": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 1.4210854715202004e-14,
+    "macro_f1": 1.4210854715202004e-14,
+    "micro_auc": 0.0014214972689927663,
+    "micro_f1": 0.0,
+    "min_class_auc": 1.4210854715202004e-14
+   }
+  },
+  "fedavg/cifar10_beta01_gamma05/2": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 2.842170943040401e-14,
+    "macro_f1": 0.0,
+    "micro_auc": 0.0023033232553331118,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  },
+  "fednca_no_reg/cifar10_beta05_gamma05/0": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 0.0,
+    "macro_f1": 1.4210854715202004e-14,
+    "micro_auc": 1.0368324353748903e-05,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  },
+  "fednca_no_reg/cifar10_beta05_gamma05/1": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 9.331491924058355e-06,
+    "micro_f1": 0.0,
+    "min_class_auc": 1.4210854715202004e-14
+   }
+  },
+  "fednca_no_reg/cifar10_beta05_gamma05/2": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 1.4210854715202004e-14,
+    "macro_f1": 1.4210854715202004e-14,
+    "micro_auc": 6.220994606565e-06,
+    "micro_f1": 0.0,
+    "min_class_auc": 1.4210854715202004e-14
+   }
+  },
+  "fednca_no_reg/cifar10_beta01_gamma05/0": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 0.0,
+    "macro_f1": 0.0,
+    "micro_auc": 1.7107735175159178e-05,
+    "micro_f1": 0.0,
+    "min_class_auc": 1.4210854715202004e-14
+   }
+  },
+  "fednca_no_reg/cifar10_beta01_gamma05/1": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 1.4210854715202004e-14,
+    "macro_f1": 0.0,
+    "micro_auc": 1.8144567604849726e-05,
+    "micro_f1": 0.0,
+    "min_class_auc": 0.0
+   }
+  },
+  "fednca_no_reg/cifar10_beta01_gamma05/2": {
+   "ok": true,
+   "max_abs_diff": {
+    "macro_auc": 1.4210854715202004e-14,
+    "macro_f1": 1.4210854715202004e-14,
+    "micro_auc": 2.0736648735919516e-06,
+    "micro_f1": 0.0,
+    "min_class_auc": 1.4210854715202004e-14
+   }
+  }
+ },
+ "invariance_test": {
+  "cifar10_beta05_gamma05/0": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  },
+  "cifar10_beta05_gamma05/1": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  },
+  "cifar10_beta05_gamma05/2": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  },
+  "cifar10_beta01_gamma05/0": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  },
+  "cifar10_beta01_gamma05/1": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  },
+  "cifar10_beta01_gamma05/2": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  }
+ },
+ "invariance_train": {
+  "cifar10_beta05_gamma05/0": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  },
+  "cifar10_beta05_gamma05/1": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  },
+  "cifar10_beta05_gamma05/2": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  },
+  "cifar10_beta01_gamma05/0": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  },
+  "cifar10_beta01_gamma05/1": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  },
+  "cifar10_beta01_gamma05/2": {
+   "macro_auc": 0.0,
+   "macro_f1": 0.0,
+   "micro_auc": 0.0,
+   "micro_f1": 0.0,
+   "min_class_auc": 0.0
+  }
+ },
+ "all_ok": true
+}

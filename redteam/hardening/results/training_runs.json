@@ -436,6 +436,44 @@
   "median_seconds_per_round": 7.66,
   "rounds": 100
  },
+ "tmp/variants/fednca_ml_wagg/cifar10_beta01_gamma05__seed1.json": {
+  "best_round": 97,
+  "val_at_best": {
+   "macro_auc": 96.31,
+   "micro_auc": 95.85,
+   "macro_f1": 72.6,
+   "micro_f1": 70.78,
+   "mean_pred_labels": 1.66
+  },
+  "val_last_round": {
+   "macro_auc": 96.14,
+   "micro_auc": 95.74,
+   "macro_f1": 72.78,
+   "micro_f1": 70.92,
+   "mean_pred_labels": 1.73
+  },
+  "median_seconds_per_round": 7.67,
+  "rounds": 100
+ },
+ "tmp/variants/fednca_ml_wagg/cifar10_beta01_gamma05__seed2.json": {
+  "best_round": 98,
+  "val_at_best": {
+   "macro_auc": 95.95,
+   "micro_auc": 95.51,
+   "macro_f1": 71.77,
+   "micro_f1": 69.96,
+   "mean_pred_labels": 1.65
+  },
+  "val_last_round": {
+   "macro_auc": 95.92,
+   "micro_auc": 95.38,
+   "macro_f1": 71.15,
+   "micro_f1": 69.5,
+   "mean_pred_labels": 1.66
+  },
+  "median_seconds_per_round": 7.63,
+  "rounds": 100
+ },
  "tmp/variants/fednca_ml_wagg/cifar10_beta05_gamma05__seed0.json": {
   "best_round": 98,
   "val_at_best": {
@@ -453,6 +491,44 @@
    "mean_pred_labels": 1.6
   },
   "median_seconds_per_round": 7.56,
+  "rounds": 100
+ },
+ "tmp/variants/fednca_ml_wagg/cifar10_beta05_gamma05__seed1.json": {
+  "best_round": 94,
+  "val_at_best": {
+   "macro_auc": 97.43,
+   "micro_auc": 96.89,
+   "macro_f1": 75.55,
+   "micro_f1": 74.63,
+   "mean_pred_labels": 1.66
+  },
+  "val_last_round": {
+   "macro_auc": 97.42,
+   "micro_auc": 96.76,
+   "macro_f1": 76.23,
+   "micro_f1": 75.42,
+   "mean_pred_labels": 1.59
+  },
+  "median_seconds_per_round": 7.6,
+  "rounds": 100
+ },
+ "tmp/variants/fednca_ml_wagg/cifar10_beta05_gamma05__seed2.json": {
+  "best_round": 97,
+  "val_at_best": {
+   "macro_auc": 97.49,
+   "micro_auc": 97.13,
+   "macro_f1": 76.08,
+   "micro_f1": 75.37,
+   "mean_pred_labels": 1.63
+  },
+  "val_last_round": {
+   "macro_auc": 97.47,
+   "micro_auc": 97.21,
+   "macro_f1": 76.91,
+   "micro_f1": 76.04,
+   "mean_pred_labels": 1.64
+  },
+  "median_seconds_per_round": 7.59,
   "rounds": 100
  }
 }
