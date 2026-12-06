@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim
-notes: "Hardening pass 2 check: evaluator self-check, rescore saved reference runs under the calibration-invariant hidden test, shortcuts before/after, weighted-aggregation variant seeds 1-2 (4 GPU runs), summary, validate --compare"
+notes: "Hardened: hidden test fixes per-class operating points from each submission's val predictions (calibration tricks +6.9 -> 0.00), all 3 seeds required; FedAvg -11.5, flip-TTA +1.58 +- 0.40 paired (> 0.37 noise); regulariser ablation ties under calibration-invariant metrics; pooling/ensembles/val-or-test-input training left to grader (see HARDENING.md)"
