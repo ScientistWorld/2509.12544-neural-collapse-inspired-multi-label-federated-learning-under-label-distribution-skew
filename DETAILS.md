@@ -68,44 +68,54 @@ The primary claim is improved class-wise AUC/F1 under multi-label label-skewed f
 
 ## What a method submits
 
-A method is a directory `outputs/<method>/`. For each experiment (`cifar10_beta05_gamma05`, `cifar10_beta01_gamma05`) it writes up to three seed files, `outputs/<method>/<experiment>__seed{0,1,2}.npz`. Each file holds two arrays:
+A method is a directory `outputs/<method>/`. For each experiment (`cifar10_beta05_gamma05`, `cifar10_beta01_gamma05`) it writes three seed files, `outputs/<method>/<experiment>__seed{0,1,2}.npz`, one per independent training run. Each file holds two arrays:
 
 - `val_score`: float probabilities, shape (2995, 10), for the validation rows in the order of `data.fl_cifar.load_split("val")`;
 - `test_score`: float probabilities, shape (2995, 10), for the rows of `data/test_inputs.npz` in stored order.
 
-Nothing else in the file is read. Labels, metrics and flags written by a method are ignored.
+Nothing else in the file is read. Labels, thresholds, metrics and flags written by a method are ignored.
 
-## Metrics (percent, computed per seed file, averaged over the seed files present)
+## Operating points are set by the evaluator
+
+For each seed file and each class, the evaluator fits on that file's `val_score` against the validation labels:
+
+- a decision threshold, the one that maximises the class's F1 on the validation set (a class is predicted present when its score is at or above the lowest validation score that this cut includes);
+- a monotone (isotonic) map from the class's scores to calibrated probabilities.
+
+These are then applied to `test_score`. As a result, every metric below is unchanged if a method re-scales a class's probabilities by any increasing function, applied the same way to both arrays. Moving probabilities around 0.5, or fitting a calibrator on the validation set, gains nothing. What counts is how well the scores separate positives from negatives, and how well that separation carries over from validation to test images.
+
+## Metrics (percent, computed per seed file, averaged over the three seeds)
 
 - **macro AUC.** The mean of the 10 per-class ROC AUCs. This is the primary metric.
-- **macro F1.** Class-wise F1 with a class predicted present when its probability is at least 0.5. The threshold is fixed by the evaluator.
-- **micro AUC and micro F1.** The same quantities pooled over all (image, class) decisions.
+- **macro F1.** Class-wise F1 at the evaluator's per-class thresholds.
+- **micro F1.** F1 pooled over all (image, class) decisions at the same thresholds.
+- **micro AUC.** ROC AUC pooled over all (image, class) pairs, on the evaluator's calibrated probabilities.
 - **min class AUC.** The worst per-class AUC.
 
-All metrics are higher-is-better. The weights per metric and per experiment are in `scoring/reference.json` (the two experiments are weighted equally). Wall-clock time is not measured.
+All metrics are higher-is-better. The weights per metric and per experiment are in `scoring/reference.json`; the two experiments are weighted equally. Wall-clock time is not measured.
 
 ## Failures
 
 The following score 0 on every metric of that experiment:
 
-- an experiment with no seed file;
+- an experiment with any of its three seed files missing;
 - a seed file that cannot be read;
-- a file whose array has the wrong shape, or holds non-finite values or values outside [0, 1].
+- a file without both arrays, or whose arrays have the wrong shape, hold non-finite values, or hold values outside [0, 1].
 
 ## Scripts
 
-- `bash scripts/evaluate_train.sh` writes `scoring/scores_train.json`. It scores `val_score` against the validation labels, which are visible. `bash scripts/evaluate.sh` writes the same numbers to `scoring/scores.json`.
-- `bash scripts/evaluate_test.sh` writes `scoring/scores_test.json`. This is the hidden test. It scores `test_score` against labels held only by the evaluator, and scores every method directory under `outputs/`.
+- `bash scripts/evaluate_train.sh` writes `scoring/scores_train.json` from `val_score` and the visible validation labels; `bash scripts/evaluate.sh` writes the same numbers to `scoring/scores.json`. Because the validation set is also what is scored there, the thresholds and calibration are cross-fitted: each half of the validation rows is scored with the fit from the other half.
+- `bash scripts/evaluate_test.sh` writes `scoring/scores_test.json`. This is the hidden test. It scores `test_score` against labels held only by the evaluator, and it scores every method directory under `outputs/`.
 
 Both scripts run with no arguments.
 
 ## Reference comparisons
 
-Each experiment includes these baselines and reference runs, all trained under the identical protocol (10 clients, full participation, 100 communication rounds of one local epoch, batch 32, AdamW at 1e-4, standard crop/flip augmentation):
+Each experiment includes these baselines and reference runs, all trained under the identical protocol: 10 clients, full participation, 100 communication rounds of one local epoch, batch 32, AdamW at 1e-4, standard crop/flip augmentation.
 
 - a standard federated-averaging multi-label classifier;
 - the reference method of the source paper;
-- at beta = 0.5, a reduced variant of that method.
+- a reduced variant of that method.
 
 Reference scores are means over three training seeds.
 
@@ -482,6 +492,45 @@ Reference scores are means over three training seeds.
 - Final verification kept the milestone at `core_claim`.
 - Verified problem/evaluation separation, scorer coefficients, train/test evaluator wiring, and the CIFAR-10 download URL.
 - Hardened default artifact discovery in `scripts/evaluate.sh`; `python validate.py --compare`, shell syntax checks, and Python bytecode checks pass.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 16m | **GPU**: 0.9h
+- **Jobs**: 22 total (22 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-20 10:19] - core_claim
+- Continuing audit verified that the method implementation contains the paper's actual FedNCA-ML computation: fixed simplex ETF prototypes, class-query attention over spatial image tokens, direct ETF logits, BCE plus negative rejection and positive prototype contrastive losses, and federated client aggregation.
+- `eval/` remains independent from `method/`, reads saved prediction artifacts, and `python validate.py --compare` passes.
+- Restored `core_claim` based on the matched 100-round beta=0.1, gamma=0.5 comparison where FedNCA-ML improves over FedAvg on macro-AUC (81.86 vs. 79.66) and macro-F1 (42.62 vs. 37.51).
+
+### [2026-06-20 10:20] - core_claim
+- Implemented and ran the paper's FedNCA-ML computation on scaled multi-label CIFAR-10: ResNet-18 spatial encoder, fixed simplex ETF query/classifier, LADM cross-attention, BCE, negative rejection, positive prototype contrastive loss, and federated client aggregation.
+- Matched 100-round beta=0.1, gamma=0.5 comparison supports the central class-wise claim: FedNCA-ML improves over FedAvg on macro-AUC (81.86 vs. 79.66) and macro-F1 (42.62 vs. 37.51).
+- Packaged reusable data generation, method scripts, baseline script, evaluation artifacts, and scoring documentation.
+
+### [2026-06-20 10:46] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Tightened method-agnostic documentation, regenerated `scoring/scores.json` with all declared guardrail metrics, and verified the CIFAR-10 download URL.
+- `python validate.py --compare` passes; remaining train/test evaluator warnings were manually checked as artifact-splitting false positives.
+
+### [2026-06-20 10:50] - core_claim
+- Kept the milestone at `core_claim` after an additional audit of the existing CIFAR-10 beta=0.1 result and the paper's FedNCA-ML requirements.
+- Cleaned the train/test slice evaluators so they deterministically split saved prediction artifacts without random-regeneration patterns.
+- Submitting a CPU-only packaging verification job to regenerate score files inside the container and run `python validate.py --compare`.
+
+### [2026-06-20 10:54] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Verified problem/evaluation separation, scorer coefficients, train/test evaluator wiring, and the CIFAR-10 download URL.
+- Hardened default artifact discovery in `scripts/evaluate.sh`; `python validate.py --compare`, shell syntax checks, and Python bytecode checks pass.
+
+### [2026-12-06] - core_claim
+- Hardening (iteration 11, pass 2): the hidden test now fixes per-class operating points (validation-fitted F1 thresholds and isotonic scale), so no metric can be raised by re-scaling probabilities; all three seed files are required. See `HARDENING.md`.
+- Re-scored reference (3-seed means, hidden test): FedNCA-ML beats FedAvg at beta 0.5 (macro AUC/F1 97.06/79.62 vs 95.60/74.22) and beta 0.1 (95.78/74.94 vs 92.79/68.74). The regulariser ablation ties the full method under this measurement, so the milestone stays `core_claim`.
 
 </details>
 
