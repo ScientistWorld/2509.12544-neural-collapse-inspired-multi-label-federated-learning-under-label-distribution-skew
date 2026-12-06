@@ -1,3 +1,5 @@
+> Historical notes from an earlier iteration; the evaluation protocol described here is superseded. Current protocol: `briefing/evaluation.md`; hardening record: `HARDENING.md`.
+
 # Verification Report
 
 ## Initial Assessment

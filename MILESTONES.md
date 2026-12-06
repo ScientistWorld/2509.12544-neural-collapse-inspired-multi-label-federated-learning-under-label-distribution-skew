@@ -29,5 +29,9 @@
 - Verified problem/evaluation separation, scorer coefficients, train/test evaluator wiring, and the CIFAR-10 download URL.
 - Hardened default artifact discovery in `scripts/evaluate.sh`; `python validate.py --compare`, shell syntax checks, and Python bytecode checks pass.
 
+### [2026-12-06] - core_claim
+- Hardening (iteration 11, pass 2): the hidden test now fixes per-class operating points (validation-fitted F1 thresholds and isotonic scale), so no metric can be raised by re-scaling probabilities; all three seed files are required. See `HARDENING.md`.
+- Re-scored reference (3-seed means, hidden test): FedNCA-ML beats FedAvg at beta 0.5 (macro AUC/F1 97.06/79.62 vs 95.60/74.22) and beta 0.1 (95.78/74.94 vs 92.79/68.74). The regulariser ablation ties the full method under this measurement, so the milestone stays `core_claim`.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

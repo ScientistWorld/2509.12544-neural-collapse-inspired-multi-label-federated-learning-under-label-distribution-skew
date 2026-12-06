@@ -92,3 +92,9 @@
 - The prepared smoke job scales CIFAR-10 training down to 2 communication rounds and a reduced composite sample count to verify the pipeline within the test budget. Earlier exploratory jobs also used 16, 24, 32, or 80 rounds while debugging fidelity issues. The algorithmic procedure was unchanged in those scaled runs.
 - The final saved core-claim FedNCA-ML artifacts use the paper's 100 communication rounds. They still use a scaled composite sample count and a single seed rather than the paper's full data scale and three-seed reporting.
 - Larger follow-up runs should increase `--pairs-per-combo`, `--singles-per-class`, and the number of seeds while preserving the model, losses, client partitioning, and evaluation metrics.
+
+## Hardening (iteration 11)
+
+- Pass 1 restored the paper's data scale (40,000 composites), method details and 3-seed protocol, and moved the test labels into `eval/test/`.
+- Pass 2 made every metric invariant to per-class probability re-scaling. The evaluator fits the operating points on each submission's validation predictions. Pass 2 also requires all three seed files.
+- Final reference numbers, shortcut scores and the open items are in `HARDENING.md`. The secondary ablation (the regularisers) is not reproduced under the calibration-invariant metrics.
